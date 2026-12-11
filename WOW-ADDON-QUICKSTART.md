@@ -199,6 +199,23 @@ end
   empties it within minutes; after that even a purchase waits the long second. Pace routine scanning to about
   one request per second and keep a reserve for what cannot wait.
 - No event ever pushes other players' new listings. **Seeing a new listing always costs a request.**
+- **[source] The game's own Sell tab greys Create Auction while the gate is closed.** `AuctionHouseSellFrameMixin:CanPostItem`
+  (Blizzard_AuctionHouseSellFrame.lua, `forever` branch) returns false with `ERR_GENERIC_THROTTLE` ("doing that too
+  fast") whenever `C_AuctionHouse.IsThrottledMessageSystemReady()` is false, re-checked at
+  `AUCTION_HOUSE_THROTTLED_SYSTEM_READY` and `AUCTION_HOUSE_THROTTLED_MESSAGE_SENT`. **[game]** So an addon that reads the
+  auction house in the background at the gate's pace (a whole-house browse paged out, one search after another) keeps
+  the player from posting by hand: the owner saw Create Auction stay grey while Item Sniper was idle but neutral
+  discovery scanned (2026-12-11). Background readers should stand back while the player uses the game's window. Item
+  Sniper's `Core.ByHand` (ItemSniper.lua, 1.148.0) takes three signs, each cheap: the frame under the mouse is inside
+  `AuctionHouseFrame` (`GetMouseFoci()[1]` on this client, `GetMouseFocus()` on older ones, walking `GetParent`),
+  the keyboard focus (`GetCurrentKeyBoardFocus()`) is inside it, or a hand action there in the last 10 s, from
+  `hooksecurefunc` on the frame's own methods **[source]**: `AuctionHouseFrame:SendBrowseQuery` (the search box and the
+  category list), `:SetPostItem` (an item into the Sell tab), `:StartCommoditiesPurchase`, `.CommoditiesSellFrame` /
+  `.ItemSellFrame` `:SetItem` and `:PostItem`, `.AuctionsFrame:CancelSelectedAuction`, `.ItemBuyFrame:PlaceBid` /
+  `:BuyoutAuction`, `.BuyDialog:BuyNow`. The frame exists only once `Blizzard_AuctionHouseUI` has loaded (on demand):
+  hook at `AUCTION_HOUSE_SHOW`, and only methods that exist (`hooksecurefunc` on a missing one errors). Not checked in
+  game yet: that `GetMouseFoci` is the call on this client (the code falls back to `GetMouseFocus`, then
+  `IsMouseOver`) **[unverified]**.
 - **Sharing the gate inside one addon** (what Item Sniper settled on): one part owns it (the scan), every other
   part asks for a turn. A part that has waited 2 to 3 s for a turn gets the next one: the scan stands back once
   (`Flip.holdScan` in Item Sniper), unless a purchase or a match needs it. A window that needs many requests in a row
