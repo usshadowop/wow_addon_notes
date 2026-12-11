@@ -1,0 +1,34 @@
+# Notes for Claude sessions working in this repository
+
+This repository is documentation only: the shared knowledge base every WoW addon project of this owner reads
+first. `README.md` says what is here and how addon projects use it.
+
+## Rules
+
+- **The game is World of Warcraft: Forever, not WoW Classic.** Do not search for, read, cite or reason from
+  Classic documentation, Classic forum posts, Classic addon guides or TradeSkillMaster's Classic data, and never
+  write any of it in here as how this game works. Go by what the owner reports from the game, the `forever` branch
+  of `Gethe/wow-ui-source`, and Forever addons that work. Name outside material as general and unchecked for Forever.
+- **Every claim about the game carries a confidence tag** (`README.md`, "Confidence tags"): [doc], [source],
+  [game], [sim] or [unverified]. A [game] fact names the client build it was seen on when that is known.
+- **Correct, don't duplicate.** When a finding changes something already written, edit the text in place. Keep one
+  statement of each fact.
+- **General only.** A fact about the client or its API belongs here. A fact about one addon's commands, settings
+  or code stays in that addon's repository; a link to the addon's file as a worked example is fine.
+- **Keep files readable in one sitting.** A new large subject gets its own file under `research/`, listed in the
+  README's table.
+- Plain words, written for the owner. No versions or changelog: this repository ships nothing.
+
+## Workflow
+
+Several chats, in several projects, may change this repository at the same time. Each works on its own
+`claude/...` branch and lands on `main`:
+
+1. `git fetch origin main` and base the branch on `origin/main` (rebase if behind).
+2. Commit, with a subject that says what was learned or changed, e.g. `Mailbox: TakeInboxItem fires BAG_UPDATE_DELAYED
+   once per mail [game, 1.60.1]`.
+3. `git fetch origin main`; if `origin/main` moved, `git rebase origin/main`; push the branch; then fast-forward
+   `main` with `git push origin HEAD:main`. Never force-push `main`. If the push to `main` is rejected, start from
+   step 1.
+
+The owner has approved fast-forwarding `main` this way for this repository.

@@ -1,0 +1,80 @@
+# Auction house speed research (World of Warcraft: Forever)
+
+What was found when Item Sniper went looking for ways to buy faster at the auction house. The detail that only
+matters to Item Sniper (its commands, its scan, its settings) stays in that repository's README ("How fast it is,
+and why it cannot be faster"). What is here holds for any addon that talks to `C_AuctionHouse`.
+
+Tags as in `WOW-ADDON-QUICKSTART.md`: **[doc]** Blizzard's API documentation, **[source]** Blizzard's UI code for
+this client, **[game]** measured in the game with traces, **[sim]** shown only by the fake client,
+**[unverified]** believed but not proven on a live server.
+
+## How the research was done
+
+A deep pass over Blizzard's UI source for this build (the `forever` branch of `Gethe/wow-ui-source`), auxForever's
+notes, and other snipers' code (Point Blank Sniper, AnS, Auctionator, AuctionFaster, TSM), with every finding then
+checked by an independent verifier against the primary sources: 45 findings kept, of which 16 confirmed, 20 likely
+and 9 only settleable on a live server. Everything was checked on one client build (1.60.1); check a new build's UI
+source before relying on a detail.
+
+## Findings
+
+- **One lever: batching. [doc, game]** `SearchForItemKeys` takes up to 100 keys for one throttle slot. That is how
+  Point Blank Sniper's Keys mode works, and it ships a Forever `.toc`. N items checked per request instead of one.
+  **[unverified]** Another author reports the first answer may carry zero quantities; handle it by asking again.
+- **The throttle is one shared gate [game]** for every auction house message: searches, posting, cancelling,
+  your auctions, and the commodity purchase request itself. Mixing message types gains nothing.
+- **No server event carries other players' new listings unsolicited.** Seeing a new listing always costs one
+  request.
+- **`SendSearchQuery` on a key the client already holds may answer from cache [source]**, so `Refresh*`
+  (`RefreshCommoditySearchResults`, `RefreshItemSearchResults`) is the only correct polling primitive.
+- **The request budget [game]** (five traces, 3,000 requests): each request costs one and one comes back per
+  second. With some left, the next request may go about 0.5 s after the answer. With the budget empty, that wait is
+  1.0 s two times in three, so exactly one request per second gets through. A purchase request waits the same way,
+  so with an empty budget its quote comes about half a second later. Pace routine scanning to about one request per
+  second and keep a reserve for what cannot wait. Item Sniper assumes a budget of 75 and lowers that when the game
+  shows it is smaller **[unverified]**.
+- **Cadence [game]** send-to-send about 0.58 to 0.65 s: the answer takes about 0.13 to 0.17 s and the gate reopens
+  about 0.4 to 0.5 s after it. The often-quoted 0.4 s is auxForever's measurement, not a Blizzard number; show the
+  live request rate in the addon so the player can see what their realm allows.
+- **Hardware events [doc, game]:** key press and key release are separate events (a `runOnUp="true"` binding gets
+  both); mouse wheel ticks are the highest-rate legitimate input; OS key auto-repeat does not generate repeated
+  events; firmware macro repeaters are a Terms of Service risk and are not used or recommended.
+- **The commodity confirm step** can fire on the frame the quote arrives, which is the earliest legal point
+  (`ConfirmCommoditiesPurchase` is not restricted). The remaining 0.2 to 0.4 s is one server round trip.
+- **The quote's unit price is most likely the average [source, unverified].** `COMMODITY_PRICE_UPDATED` delivers
+  `updatedUnitPrice` and `updatedTotalPrice`. Blizzard's documentation does not say what the unit price is;
+  Blizzard's own buy dialog compares it with total / quantity, so it is most likely the AVERAGE, which says nothing
+  about single units (94 at 1c and 6 at 20s average 1s21c). The total is the real guard: require both to be within
+  the limit before confirming.
+- **Client-side work is negligible** (well under 4% of a cycle). The only free wins were evaluating each server
+  answer once instead of two to four times, and keeping the client in the foreground at a high frame rate.
+- **Gear only:** after your own buyout the server re-sends that item's results for free
+  (`ITEM_SEARCH_RESULTS_UPDATED` with `newAuctionID`); skip your own refresh when that push has already landed.
+  Commodities get no such push.
+- **Mixed price tiers [game]:** a commodity row can contain your own units alongside other sellers'; the server
+  skips yours when you buy, so buy the remainder instead of skipping the whole row.
+- **Secret values:** if Forever ever marks auction prices as secret values (section 10 of the quick start), skip
+  the comparison and let the server decide, rather than erroring.
+- **Partial gold:** if the player's gold does not cover a whole purchase, the server fills what it covers, cheapest
+  units first.
+
+## Not verified in game
+
+- Whether the total listed in a batch answer grows by exactly the size of a new listing and equals the total of
+  the detailed search. (Item Sniper's whole-stack guess rests on it.)
+- Whether a batch answer for a long list is always complete.
+- Whether a post or a purchase request consumes a scan slot.
+- Whether a message sent while the gate is closed is queued or dropped.
+- Whether several `PlaceBid` calls in one press all go through.
+- Whether a gamepad stick held down counts as a continuous hardware event.
+- Whether a cancel sent before the game has confirmed the one before always goes through (**[sim]** only).
+
+Each has a short in-game experiment: send the request in a trace-enabled build, read the trace. When one is
+settled, move it up into Findings with the **[game]** tag and name the build.
+
+## Player-facing limits worth knowing
+
+- If an addon reports "loading item data" for an item forever, the client has never seen that item; open it once
+  in the auction house browse tab or mouse over it.
+- Key bindings use the modern `Bindings.xml` format with `category="ADDONS"`. If a binding does not appear under
+  Options > Keybindings > AddOns, bind it from code with `SetBinding`.
