@@ -123,6 +123,8 @@ they do nothing. On this client that includes:
 - `C_AuctionHouse.PostCommodity`
 - `C_AuctionHouse.PostItem`
 - `C_AuctionHouse.CancelAuction`
+- `C_ChatInfo.SendChatMessage` (all chat a player sends) and `C_Ping.SendMacroPing` (`/ping`); targeting
+  (`TargetUnit`) is protected outright and needs a secure button: `research/TARGET-AND-PING.md`
 
 `ConfirmCommoditiesPurchase` is **not** restricted, so it can run from the quote event.
 

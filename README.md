@@ -15,6 +15,7 @@ documentation, Classic forums, Classic addon guides or TradeSkillMaster's Classi
 | [`WOW-ADDON-QUICKSTART.md`](WOW-ADDON-QUICKSTART.md) | **The core file.** Before any addon work: the client, the addon skeleton, restricted calls, key bindings, the auction house, bank, mailbox, items, chat, UI, Lua 5.1 traps, the fake client for tests, and the way of working. |
 | [`research/AUCTION-HOUSE-SPEED.md`](research/AUCTION-HOUSE-SPEED.md) | Before building anything that searches or buys at the auction house: the throttle, the request budget, the one real speed lever, and the open questions. |
 | [`research/PROFESSIONS.md`](research/PROFESSIONS.md) | Before touching a profession window: reading recipes (`C_TradeSkillUI`), skill-up difficulty and icons, craftable counts, and the character's profession list without a window. |
+| [`research/TARGET-AND-PING.md`](research/TARGET-AND-PING.md) | Before helping the user find another player: targeting from a secure button, raid markers, `/ping`, surnames, and how to tell whether a ping went out. |
 | [`templates/CLAUDE-TEMPLATE.md`](templates/CLAUDE-TEMPLATE.md) | When starting a new addon repository: copy it to the new repository's `CLAUDE.md` and fill in the blanks. |
 | [`CLAUDE.md`](CLAUDE.md) | Rules for chats that change this repository. |
 
