@@ -1,18 +1,19 @@
-# Options menus: the cog button and the AddOns settings page
+# Options: the cog button, the addon's settings window and the AddOns settings page
 
 **The owner's standard for every addon.** Each addon offers its options in two places, and both show the same
 settings:
 
-1. **A cog button next to the close X** on the addon's main window. Clicking it opens a pop-up options menu
-   right there, without leaving the window.
+1. **A cog button next to the close X** on the addon's main window. Clicking it opens the **addon's own settings
+   window** (the one the addon builds itself) straight away; a second click closes it. Not a drop-down quick menu:
+   the owner's call, 13 Dec 2026, after Ench Seller Helper 0.49.0 tried one.
 2. **A page in the game's own options**: Game Menu (Escape) > Options > AddOns > the addon's name.
 
 A setting changed in one place shows its new value in the other at once. Both read and write the same saved
 variables table. An addon with no main window (a pure background helper) still has the AddOns page, and its
 slash command with no arguments opens that page.
 
-This file is general: it says how to build both on this client. What each addon puts in its menu stays in that
-addon's repository. Everything below was read on the `forever` branch of `Gethe/wow-ui-source`, client build
+This file is general: it says how to build both on this client. What each addon puts in its settings stays in
+that addon's repository. Everything below was read on the `forever` branch of `Gethe/wow-ui-source`, client build
 1.60.1 (71346), and is **not yet checked in the game** unless tagged [game].
 
 ## 1. The cog button by the X
@@ -25,12 +26,14 @@ same height, vertically centred on it, so the two read as one pair of window con
 is the cog on Blizzard's `UIPanelIconDropdownButtonTemplate` (`Blizzard_SharedXML/Mainline/SharedUIPanelTemplates.xml`)
 [source]. Either works; a plain texture file is the simpler choice.
 
-**The pop-up menu.** Build it with the Blizzard menu system (`Blizzard_Menu`, the 11.0 one, present on Forever)
-[source]. `MenuUtil.CreateContextMenu(owner, generator)` opens a menu anchored at the owner; the generator fills
-it with `CreateTitle`, `CreateCheckbox`, `CreateRadio`, `CreateButton` and `CreateDivider`
-(`Blizzard_Menu/11_0_0_MenuImplementationGuide.lua`) [source]. The menu closes itself when its owner hides, so
-closing the window closes the menu too [source]. Put the common, quick settings in the menu, and end it with an
-**"All options..."** button that opens the AddOns page for anything longer (sliders, text boxes, lists).
+**The settings window.** The cog toggles the addon's own settings window: a frame the addon builds, with every
+setting (tick boxes, text boxes, sliders), the same ones the AddOns page shows. Escape closes it like the addon's
+other windows. A slash command (`/myaddon settings`) may open it too.
+
+(For other menus, such as a right-click menu on a row: the Blizzard menu system, `Blizzard_Menu`, is present on
+Forever [source]. `MenuUtil.CreateContextMenu(owner, generator)` opens a menu at the owner; the generator fills it
+with `CreateTitle`, `CreateCheckbox`, `CreateRadio`, `CreateButton` and `CreateDivider`
+(`Blizzard_Menu/11_0_0_MenuImplementationGuide.lua`); it closes when its owner hides [source]. Not for the cog.)
 
 ```lua
 local cog = CreateFrame("Button", nil, frame)
@@ -42,15 +45,8 @@ cog:SetScript("OnEnter", function(self)
 	GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText("Options"); GameTooltip:Show()
 end)
 cog:SetScript("OnLeave", GameTooltip_Hide)
-cog:SetScript("OnClick", function(self)
-	MenuUtil.CreateContextMenu(self, function(owner, root)
-		root:CreateTitle("My Addon")
-		root:CreateCheckbox("Show minimap button",
-			function() return MyAddonDB.showMinimap end,
-			function() MyAddonDB.showMinimap = not MyAddonDB.showMinimap; MyAddon.ApplySettings() end)
-		root:CreateDivider()
-		root:CreateButton("All options...", function() MyAddon.OpenSettings() end)
-	end)
+cog:SetScript("OnClick", function()
+	if MyAddon.settingsWindow:IsShown() then MyAddon.settingsWindow:Hide() else MyAddon.settingsWindow:Show() end
 end)
 ```
 
@@ -95,8 +91,7 @@ end
 [sim], not yet seen in game). When the addon's own settings window exists first, do not write its settings twice:
 have each tick box declaration record its label, tooltip, get and set in a list, and build the page from that list
 with `Settings.RegisterProxySetting(category, "MYADDON_KEY", Settings.VarType.Boolean, label, default, get, set)` and
-`Settings.CreateCheckbox(category, setting, tooltip)`, the section headers from the same list. The cog's pop-up menu
-is built from the same list with `root:CreateCheckbox(shortText, isSelected, setSelected)`. The game's list has no
+`Settings.CreateCheckbox(category, setting, tooltip)`, the section headers from the same list. The game's list has no
 text box control [source: `Blizzard_SettingControls.lua` has checkbox, slider, dropdown and button only], so free-text
 and open-ended numbers stay in the addon's window; a `CreateSettingsButtonInitializer(name, buttonText, onClick,
 tooltip, true)` added to the layout opens it from the page (the last argument, search tags, is asserted non-nil
@@ -106,10 +101,11 @@ goes under the first with `Settings.RegisterVerticalLayoutSubcategory(parent, na
 setting's control read the value again after the addon changed it elsewhere [source: `Blizzard_Setting.lua`]. The
 page's Defaults button calls `set(default)` on every setting, so give each proxy the addon's own default [source].
 
-**Keeping the two in step.** The pop-up menu reads the saved table each time it opens, so it is always current.
-The settings page reads it when shown. If the cog menu changes a value while the page is open, a vertical-list
-setting created with `RegisterAddOnSetting` can be told with `setting:SetValue(newValue)` instead of writing the
-table directly [source]; a canvas page should refresh in `OnRefresh`.
+**Keeping the two in step.** The settings window should read the saved table each time it opens; the AddOns page
+reads it when shown. If the window changes a value while the page is open, a vertical-list setting created with
+`RegisterAddOnSetting` can be told with `setting:SetValue(newValue)` instead of writing the table directly
+[source]; a canvas page should refresh in `OnRefresh`. A canvas page can be the settings window's own controls
+built a second time by the same code (Ench Seller Helper's `Settings.lua` does this, [sim]).
 
 ## Open questions
 
@@ -120,6 +116,6 @@ table directly [source]; a canvas page should refresh in `OnRefresh`.
   Item Sniper 1.159.0 draws `Interface\WorldMap\GEAR_64GREY` at 16x16, `TOPRIGHT` -26, -7 of its window, so that
   the gear sits against the X's drawn glyph (the `UIPanelCloseButton` frame is 32x32, its X smaller); its collapse
   button moved one slot left. The first in-game look will say whether 16 px reads well.
-- Whether `MenuUtil.CreateContextMenu` from an addon's own button works unchanged on Forever: Item Sniper 1.159.0 is
-  the first of the owner's addons to use it (the Enchant feature's right-click menu is a frame of its own). It falls
-  back to opening its settings window where `MenuUtil` is missing.
+- Whether `MenuUtil.CreateContextMenu` from an addon's own button works unchanged on Forever is not seen in game
+  [unverified]. (Item Sniper 1.159.0 and Ench Seller Helper 0.49.0 used it for the cog before the owner chose the
+  settings window instead.)
