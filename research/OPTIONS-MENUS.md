@@ -91,6 +91,21 @@ function MyAddon.OpenSettings()
 end
 ```
 
+**A page built from a window the addon already has** (Item Sniper 1.159.0, `ItemSniper.Options` in `ItemSniper.lua`;
+[sim], not yet seen in game). When the addon's own settings window exists first, do not write its settings twice:
+have each tick box declaration record its label, tooltip, get and set in a list, and build the page from that list
+with `Settings.RegisterProxySetting(category, "MYADDON_KEY", Settings.VarType.Boolean, label, default, get, set)` and
+`Settings.CreateCheckbox(category, setting, tooltip)`, the section headers from the same list. The cog's pop-up menu
+is built from the same list with `root:CreateCheckbox(shortText, isSelected, setSelected)`. The game's list has no
+text box control [source: `Blizzard_SettingControls.lua` has checkbox, slider, dropdown and button only], so free-text
+and open-ended numbers stay in the addon's window; a `CreateSettingsButtonInitializer(name, buttonText, onClick,
+tooltip, true)` added to the layout opens it from the page (the last argument, search tags, is asserted non-nil
+[source]). Register the page after `ADDON_LOADED`, when the saved variables are in. A second page of the same addon
+goes under the first with `Settings.RegisterVerticalLayoutSubcategory(parent, name)`, with no
+`RegisterAddOnCategory` for it: the parent is the AddOns entry [source]. `setting:NotifyUpdate()` makes a proxy
+setting's control read the value again after the addon changed it elsewhere [source: `Blizzard_Setting.lua`]. The
+page's Defaults button calls `set(default)` on every setting, so give each proxy the addon's own default [source].
+
 **Keeping the two in step.** The pop-up menu reads the saved table each time it opens, so it is always current.
 The settings page reads it when shown. If the cog menu changes a value while the page is open, a vertical-list
 setting created with `RegisterAddOnSetting` can be told with `setting:SetValue(newValue)` instead of writing the
@@ -102,3 +117,9 @@ table directly [source]; a canvas page should refresh in `OnRefresh`.
   documentation [doc]. Whether an addon can open the page in combat, or only from a click, is not tested
   [unverified]. If it fails, open it only from a button click and out of combat.
 - Whether the cog atlas and texture above look right at 20x20 on Forever's window art has not been seen in game.
+  Item Sniper 1.159.0 draws `Interface\WorldMap\GEAR_64GREY` at 16x16, `TOPRIGHT` -26, -7 of its window, so that
+  the gear sits against the X's drawn glyph (the `UIPanelCloseButton` frame is 32x32, its X smaller); its collapse
+  button moved one slot left. The first in-game look will say whether 16 px reads well.
+- Whether `MenuUtil.CreateContextMenu` from an addon's own button works unchanged on Forever: Item Sniper 1.159.0 is
+  the first of the owner's addons to use it (the Enchant feature's right-click menu is a frame of its own). It falls
+  back to opening its settings window where `MenuUtil` is missing.
