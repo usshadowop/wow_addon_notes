@@ -243,6 +243,12 @@ end
     row has `itemKey`, `minPrice` and `totalQuantity`: the lowest price and the total listed, nothing more.
   - This is the one real speed lever: N items checked per request instead of one.
   - **[unverified]** The first answer may carry zero quantities (another author's report); ask again.
+  - **[source]** Blizzard's Browse tab shows whatever browse answer arrives: `AuctionHouseBrowseResultsFrame` listens to
+    `AUCTION_HOUSE_BROWSE_RESULTS_UPDATED` / `_ADDED` and reads `GetBrowseResults()` with no check of who asked
+    (Blizzard_AuctionHouseBrowseResultsFrame.lua, `forever` branch). So an addon's `SearchForItemKeys` replaces the
+    player's browse list with its own keys; tell the player, or send it when the list is empty (as the house opens).
+  - **[doc]** `C_AuctionHouse.HasFullBrowseResults()` says whether more pages are due (`RequestMoreBrowseResults`);
+    only then can a key missing from the answer be read as "none listed".
 - **Detailed search of one item** (every price row, with units):
   - First time: `SendSearchQuery(itemKey, sorts, separateOwnerItems)`.
   - After that: `RefreshCommoditySearchResults(itemID)` or `RefreshItemSearchResults(itemKey)`. `SendSearchQuery`
