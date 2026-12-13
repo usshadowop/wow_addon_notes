@@ -31,6 +31,8 @@ growing the quick start past what one chat can read in a sitting.
    For a Claude project: Project settings > Resources > add `usshadowop/wow_addon_notes`.
 2. **Point the addon's `CLAUDE.md` at it.** The template does this: the first step of any addon work is to read
    `WOW-ADDON-QUICKSTART.md` here, and the research file for the area being touched.
+   It also carries the owner's standing rules for every chat (Forever not Classic, no whisper sound, options in
+   two places, routine work handed to Haiku or Sonnet subagents to save tokens).
 3. **Commit new general findings back here**, in the same chat that learned them, with a confidence tag. If a
    finding corrects something written here, change the text rather than add a second version of it, and name the
    client build it was seen on.

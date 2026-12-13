@@ -6,7 +6,7 @@ API rules that are not obvious, auction house and mailbox behaviour measured in 
 (tests, versions, releases) that held up. When an addon project learns something general about the client or
 its API, it goes here, with the same tags (see `README.md`).
 
-**Three rules from the owner, for every addon and every chat:**
+**Four rules from the owner, for every addon and every chat:**
 - **This game is World of Warcraft: Forever, not WoW Classic.** Its items are vanilla-era, but its client and API
   are Forever's (interface 16001, the modern `C_AuctionHouse`). Do not search for, read, cite or reason from Classic
   documentation, Classic forum posts, Classic addon guides or TradeSkillMaster's Classic data. Go by this file, the
@@ -15,6 +15,10 @@ its API, it goes here, with the same tags (see `README.md`).
 - **Never use the whisper sound** (`SOUNDKIT.TELL_MESSAGE`) for anything: it makes the player think a whisper came in.
 - **Every addon has options in two places:** a cog button next to the X on its main window that opens a pop-up
   options menu, and a page under Options > AddOns. `research/OPTIONS-MENUS.md` says how to build both.
+- **Save tokens: hand routine work to cheaper models.** Give mechanical sub-work (bulk fetching, scraping, data
+  extraction, sweeps over many files, simple edits, format conversion) to Haiku or Sonnet subagents, with a clear,
+  narrow brief, and keep the main model for planning, design and hard debugging. Run a long browser lookup as one
+  script inside the page and check on it rarely, not every few minutes.
 
 How sure each point is:
 - **[doc]** from Blizzard's API documentation for this client.
@@ -619,7 +623,7 @@ To use it for another addon:
   entry's "Build" line links the zip of its commit
   (`https://github.com/<owner>/<repo>/archive/<hash>.zip`).
 - **Working with Claude chats** (`templates/CLAUDE-TEMPLATE.md` in this repository is the file to copy; Item Sniper's [`CLAUDE.md`](https://github.com/usshadowop/item_sniper/blob/main/CLAUDE.md) is it filled in):
-  - A `CLAUDE.md` at the top of the repository with the owner's rules (the two at the top of this file, versions,
+  - A `CLAUDE.md` at the top of the repository with the owner's rules (the four at the top of this file, versions,
     tests, speed) that sends every chat to this repository first. Every chat reads it by itself.
   - A map of the code ([`docs/CODE-OVERVIEW.md`](https://github.com/usshadowop/item_sniper/blob/main/docs/CODE-OVERVIEW.md)), where the last chat left off
     ([`docs/HANDOFF.md`](https://github.com/usshadowop/item_sniper/blob/main/docs/HANDOFF.md)), and ideas kept for later ([`docs/LATER.md`](https://github.com/usshadowop/item_sniper/blob/main/docs/LATER.md)).

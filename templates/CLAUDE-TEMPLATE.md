@@ -1,7 +1,7 @@
 # Notes for Claude sessions
 
 <!-- Template from usshadowop/wow_addon_notes/templates/CLAUDE-TEMPLATE.md. Copy it to the new addon repository
-     as CLAUDE.md, replace every <...>, and delete the parts that do not apply. Keep the two owner's rules. -->
+     as CLAUDE.md, replace every <...>, and delete the parts that do not apply. Keep the owner's rules. -->
 
 ## First: read the shared notes, and work on the latest code
 
@@ -35,6 +35,10 @@ left off. A chat that ends a stretch of work brings it up to date.
   any addon file plays it.
 - **Options in two places:** a cog button next to the X on the main window opens a pop-up options menu, and the
   same settings have a page under Options > AddOns. See `research/OPTIONS-MENUS.md` in `wow_addon_notes`.
+- **Save tokens: hand routine work to cheaper models.** Mechanical sub-work (bulk fetching, scraping, data
+  extraction, sweeps over many files, simple edits, format conversion) goes to Haiku or Sonnet subagents with a
+  clear, narrow brief; the main model keeps planning, design and hard debugging. Run a long browser lookup as one
+  script inside the page and check on it rarely, not every few minutes.
 - <Add the rules particular to this addon here, e.g. "sniping never gets slower".>
 
 ## Keep `main` in sync
