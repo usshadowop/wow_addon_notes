@@ -32,10 +32,12 @@ shows what).
 
 ## 1. The client
 
-- **Game:** World of Warcraft: Forever. Interface number **`16001`**, client build **1.60.1** (build 70862,
-  Nov 7 2026). Read the number in game with `/dump select(4, GetBuildInfo())`.
+- **Game:** World of Warcraft: Forever. Interface number **`16001`**, client build **1.60.1** (build 70862 on
+  Nov 7 2026; the owner's `Wow.exe` reads 1.60.1.71346 on Dec 13 2026, and `.flavor.info` says `wowf`) [game].
+  Read the number in game with `/dump select(4, GetBuildInfo())`.
 - **AddOns folder:** `World of Warcraft\_forever_\Interface\AddOns\<AddonName>\`. The folder name must equal the
-  `.toc` file's name.
+  `.toc` file's name. On the owner's PC that AddOns folder is a junction to `G:\My Drive\Wow Add Ons`, so writing
+  an addon folder there installs it [game].
 - **Lua 5.1.** There is no `goto` and no integer division `//`. Bit operations are in the `bit` library.
 - **Reference source:** the `forever` branch of `Gethe/wow-ui-source` on GitHub. It holds Blizzard's own UI code
   and the generated API documentation (`Blizzard_APIDocumentationGenerated`). Look there before guessing a
