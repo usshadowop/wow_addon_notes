@@ -273,6 +273,18 @@ end
   (a Seller column, yes), so it is most likely empty for other players' auctions **[unverified]**.
   `ItemSearchResultInfo` (gear) always has `timeLeft`, an `Enum.AuctionHouseTimeLeftBand` (Short, Medium, Long,
   VeryLong; `C_AuctionHouse.GetTimeLeftBandInfo(band)` gives its seconds), shown in Blizzard's gear buy list.
+  It also has `owners` and `totalNumberOfOwners`, with `buyoutAmount` for the whole stack (divide by `quantity` for
+  each). **[source]** Blizzard's gear buy list shows no Seller column, but its row tooltip lists sellers from
+  `owners` (`AuctionHouseUtil.AddSellersToTooltip`). Whether the server fills `owners` on every row is not checked
+  in game.
+- **[source] Blizzard's item page** (forever branch, `Blizzard_AuctionHouseUI`, load on demand): gear and recipes
+  open `AuctionHouseFrame.ItemBuyFrame` (its `itemKey` field is the item shown), stackables open
+  `AuctionHouseFrame.CommoditiesBuyFrame` (`:GetItemID()`). Both have a `.BackButton`, a good anchor for an addon's
+  button. The rows they hold can be read without a request. When the server sent only part of them,
+  `C_AuctionHouse.HasFull{Item,Commodity}SearchResults` is false, and `RequestMore{Item,Commodity}SearchResults`
+  asks for the next page (Blizzard's list does it when scrolled; answer `ITEM_SEARCH_RESULTS_ADDED` /
+  `COMMODITY_SEARCH_RESULTS_ADDED`). AH Cold Call's
+  [`Scan.lua`](https://github.com/usshadowop/AH_cold_call/blob/main/AHColdCall/Scan.lua) is a worked example.
 - **[doc] `C_AuctionHouse.ReplicateItems`** exists on Forever ("in place of an 'allItem' QueryAuctionItems"):
   every auction of the house, read with `GetNumReplicateItems` / `GetReplicateItemInfo(i)` (count, buyout, owner,
   itemID, no auction number) and `GetReplicateItemTimeLeft(i)` (a band). Its cooldown and size on Forever are not
@@ -392,6 +404,11 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
   sale when `PLAYER_MONEY` shows the gold, and returned items when `BAG_UPDATE_DELAYED` shows them in the bags.
   A refused take (bags full) then counts nothing, a double click counts once, and three identical mails count
   three times.
+- **[source] Filling in a mail** (forever branch, `Blizzard_MailFrame/MailFrame.lua`): `MailFrameTab_OnClick(nil, 2)`
+  opens the Send Mail tab; the boxes are `SendMailNameEditBox`, `SendMailSubjectEditBox` and `SendMailBodyEditBox`.
+  Its Send button calls `SendMail(name, subject, body)`, then `MAIL_SEND_SUCCESS` or `MAIL_FAILED`. Hook `SendMail`
+  and wait for `MAIL_SEND_SUCCESS` to know a mail really went out. Not yet checked in game (AH Cold Call
+  [`MailPanel.lua`](https://github.com/usshadowop/AH_cold_call/blob/main/AHColdCall/MailPanel.lua)).
 - Events: `MAIL_SHOW`, `MAIL_INBOX_UPDATE`, `MAIL_CLOSED`. The inbox is only readable while the mailbox is open,
   and a mail taken with the addon off is never seen.
 
