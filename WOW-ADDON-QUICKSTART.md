@@ -132,6 +132,13 @@ they do nothing. On this client that includes:
 
 `ConfirmCommoditiesPurchase` is **not** restricted, so it can run from the quote event.
 
+**[doc]** `C_PartyInfo.InviteUnit(name)` (and `ConfirmInviteUnit`) have **no** `HasRestrictions` in Forever's
+`PartyInfoDocumentation.lua` (only `RequiresValidInviteTarget`), so an addon may invite straight from a chat event
+with no click. Not yet seen working in game; Ench Seller Helper 0.52.0's auto invite is the first to rely on it
+([`Invite.lua`](https://github.com/usshadowop/Ench_seller_helper/blob/main/EnchSellerHelper/Invite.lua)). Any
+whisper that follows still needs its own key press or click. `SetPropagateKeyboardInput` is `HasRestrictions` and
+`EnableKeyboard` is protected, so a "send on the next key press anywhere" catch-all frame is not a safe shortcut.
+
 The design that follows: **the addon does everything up to the restricted call** (searching, deciding, caching
 the target), and **the user's press does only that call**, at once, reading the cached decision. Do not search
 inside the press.
