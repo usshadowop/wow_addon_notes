@@ -402,7 +402,15 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
   - **[game]** For an item already cached, `ITEM_DATA_LOAD_RESULT` fires **inside the request call**. A handler
     that asks again (e.g. for an item with no vendor price) recurses until "C stack overflow". Throttle requests
     per item (one per few seconds).
-  - `C_Item.GetItemInfoInstant(linkOrIdOrName)` needs no server data; it gives the itemID from a link.
+  - `C_Item.GetItemInfoInstant(linkOrIdOrName)` needs no server data; it gives the itemID from a link. Its 6th
+    return is the class: a quest item is `Enum.ItemClass.Questitem` (12) **[doc]**.
+- **Tooltip text without scanning a GameTooltip [doc]** (`TooltipInfoDocumentation.lua`, forever branch):
+  `C_TooltipInfo.GetBagItem(bag, slot)`, `C_TooltipInfo.GetHyperlink(link)` and `C_TooltipInfo.GetItemByID(id)`
+  each return a table whose `data.lines` have `leftText` and `type`. `Enum.TooltipDataLineType.FlavorText` (37) is
+  the yellow quoted flavour line; **[unverified in game]** that vanilla-era items set it, so a line wholly in quotes
+  is a safer sign. Other useful lines to match against the client's globals: `ITEM_READABLE` ("<Right Click to
+  Read>"), `ITEM_BIND_QUEST`, `ITEM_STARTS_QUEST`. Expect empty lines until the item's data has reached the client,
+  and try again a few seconds later. Worked example: My Little Library.
 - **[game]** Resolving thousands of names in one frame stalls the game and trips **Blizzard's per-addon
   execution limit**. Spread such work over frames (a few per `OnUpdate`), and filter or sort on what is already
   known.
