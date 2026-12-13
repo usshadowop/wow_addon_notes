@@ -284,8 +284,10 @@ end
   (a Seller column, yes), so it is most likely empty for other players' auctions **[unverified]**.
   `ItemSearchResultInfo` (gear) always has `timeLeft`, an `Enum.AuctionHouseTimeLeftBand` (Short, Medium, Long,
   VeryLong; `C_AuctionHouse.GetTimeLeftBandInfo(band)` gives its seconds), shown in Blizzard's gear buy list.
-  It also has `owners` and `totalNumberOfOwners`, with `buyoutAmount` for the whole stack (divide by `quantity` for
-  each). **[source]** Blizzard's gear buy list shows no Seller column, but its row tooltip lists sellers from
+  It also has `owners` and `totalNumberOfOwners`. **[game]** A row is one price with the pieces listed at it:
+  `quantity` is how many pieces, `owners` who listed them (4 pieces, 4 sellers on a Blueprint row), and
+  `buyoutAmount` is the price of **one** piece, as Blizzard's list shows it. Dividing it by `quantity` is wrong
+  (Item Sniper 1.74.0 and AH Cold Call 0.1.1 both fixed that). **[source]** Blizzard's gear buy list shows no Seller column, but its row tooltip lists sellers from
   `owners` (`AuctionHouseUtil.AddSellersToTooltip`). Whether the server fills `owners` on every row is not checked
   in game.
 - **[source] Blizzard's item page** (forever branch, `Blizzard_AuctionHouseUI`, load on demand): gear and recipes
