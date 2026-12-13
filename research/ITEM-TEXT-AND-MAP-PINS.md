@@ -43,12 +43,4 @@ is in the quick start, section 1.
 - [unverified] uiMapIDs for the old zones are the familiar numbers (Elwynn 1429, Stormwind 1453, Kalimdor 1414,
   Eastern Kingdoms 1415): Wowhead's Forever pages use these. Forever's new zones have their own (Riverglades 2548).
 
-## Getting game data from the web
-
-- [game, 2026-12-13] Wowhead answers 403 to scripts (PowerShell, curl) but works in a real browser. Its Forever
-  database exists: https://www.wowhead.com/forever/objects/books lists 176 book objects in
-  `g_listviews.objects.data` (id, name, location = area IDs). Each `/forever/object=ID` page has `g_mapperData`
-  with uiMapId and spawn coordinates, plus the book's pages. After about 90 page fetches in a row (one per 0.35 s),
-  Wowhead switches to a human check and every later fetch fails. Go slower, or ask the owner.
-- Many Forever objects appear twice on Wowhead, under the old ID ("unchanged") and a new Forever ID ("new"), often
-  at different spots. Trust Wowhead's Forever coordinates over the old ones, and the game over both.
+Where to find the books' text and spawn points outside the game: [`GAME-DATA-SOURCES.md`](GAME-DATA-SOURCES.md).
