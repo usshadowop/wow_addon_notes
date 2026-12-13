@@ -17,6 +17,7 @@ documentation, Classic forums, Classic addon guides or TradeSkillMaster's Classi
 | [`research/PROFESSIONS.md`](research/PROFESSIONS.md) | Before touching a profession window: reading recipes (`C_TradeSkillUI`), skill-up difficulty and icons, craftable counts, and the character's profession list without a window. |
 | [`research/ITEM-TEXT-AND-MAP-PINS.md`](research/ITEM-TEXT-AND-MAP-PINS.md) | Before reading books, plaques or letters (`ITEM_TEXT_*`), or putting pins on the world map (MapCanvas data providers, `C_Map`). |
 | [`research/GAME-DATA-SOURCES.md`](research/GAME-DATA-SOURCES.md) | Before pulling item, object or book data from the web: wago.tools' copy of the client tables (DB2), Wowhead's Forever pages, and how each treats scripts. |
+| [`research/OPTIONS-MENUS.md`](research/OPTIONS-MENUS.md) | Before building any addon's window or settings: the owner's standard of a cog by the X that opens a pop-up options menu, plus a page under Options > AddOns, and how to build both with Forever's `Settings` and menu APIs. |
 | [`research/TARGET-AND-PING.md`](research/TARGET-AND-PING.md) | Before helping the user find another player: targeting from a secure button, raid markers, `/ping`, surnames, and how to tell whether a ping went out. |
 | [`templates/CLAUDE-TEMPLATE.md`](templates/CLAUDE-TEMPLATE.md) | When starting a new addon repository: copy it to the new repository's `CLAUDE.md` and fill in the blanks. |
 | [`CLAUDE.md`](CLAUDE.md) | Rules for chats that change this repository. |

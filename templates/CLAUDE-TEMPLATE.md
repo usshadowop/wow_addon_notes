@@ -33,6 +33,8 @@ left off. A chat that ends a stretch of work brings it up to date.
 - **Never use the whisper / "pst" sound (`SOUNDKIT.TELL_MESSAGE`) for any feature of the addon.** It makes the
   owner think a whisper came in. Use another sound (a coin, the alarm clock, the raid warning). The tests fail if
   any addon file plays it.
+- **Options in two places:** a cog button next to the X on the main window opens a pop-up options menu, and the
+  same settings have a page under Options > AddOns. See `research/OPTIONS-MENUS.md` in `wow_addon_notes`.
 - <Add the rules particular to this addon here, e.g. "sniping never gets slower".>
 
 ## Keep `main` in sync
