@@ -14,8 +14,9 @@ its API, it goes here, with the same tags (see `README.md`).
   only source, say it is general and unchecked for Forever.
 - **Never use the whisper sound** (`SOUNDKIT.TELL_MESSAGE`) for anything: it makes the player think a whisper came in.
 - **Every addon has options in two places:** a cog button (the owner's yellow gear, `assets/Gear.tga`) next to the X
-  on its main window that opens the addon's settings window, and a page under Options > AddOns.
-  `research/OPTIONS-MENUS.md` says how to build both.
+  on its main window that opens the addon's settings window, and a page under Options > AddOns. The two match
+  exactly: the same options, order and sections, with a "?" help icon and hover tooltip by every option.
+  `research/OPTIONS-MENUS.md` says how to build both from one piece of code.
 - **Every addon shows its version in its settings window, and only there** (at the top, e.g. "My Addon v1.2.0"),
   not on the main window. Read it from the `.toc` so it never goes stale (section 2).
 - **Save tokens: hand routine work to cheaper models.** Give mechanical sub-work (bulk fetching, scraping, data

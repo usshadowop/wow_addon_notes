@@ -35,7 +35,8 @@ left off. A chat that ends a stretch of work brings it up to date.
   any addon file plays it.
 - **Options in two places:** a cog button (the yellow gear, `assets/Gear.tga` in `wow_addon_notes`, copied to
   `media\Gear.tga`) next to the X on the main window opens the addon's settings window, and the same settings have a
-  page under Options > AddOns. See `research/OPTIONS-MENUS.md` in `wow_addon_notes`.
+  page under Options > AddOns. The two match exactly (same options, order and sections) and every option has a "?"
+  help icon with a hover tooltip. See `research/OPTIONS-MENUS.md` in `wow_addon_notes`.
 - **Show the version in the settings window only**, at its top, not on the main window. Read it from the `.toc`
   with `C_AddOns.GetAddOnMetadata` so it always matches the build.
 - **Save tokens: hand routine work to cheaper models.** Mechanical sub-work (bulk fetching, scraping, data

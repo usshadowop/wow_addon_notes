@@ -69,7 +69,8 @@ Two ways to fill the page (`Blizzard_Settings_Shared/Blizzard_ImplementationRead
 - **Vertical list**: Blizzard draws the controls. `Settings.RegisterVerticalLayoutCategory(name)`, then a setting
   per option (`Settings.RegisterAddOnSetting`, which writes straight into the saved table, or
   `Settings.RegisterProxySetting` with your own get and set), then `Settings.CreateCheckbox`, `CreateSlider` or
-  `CreateDropdown`. Looks like the game's own options and takes little code. Prefer it.
+  `CreateDropdown`. Looks like the game's own options and takes little code, but it cannot put a "?" icon by each
+  option, so on its own it does not meet the owner's standard (see "The two must match" below).
 - **Canvas**: your own frame. `Settings.RegisterCanvasLayoutCategory(frame, name)`. The panel calls
   `frame:OnRefresh()` when shown, `frame:OnDefault()` for Defaults and `frame:OnCommit()` on Apply, if defined.
 
@@ -107,6 +108,64 @@ goes under the first with `Settings.RegisterVerticalLayoutSubcategory(parent, na
 `RegisterAddOnCategory` for it: the parent is the AddOns entry [source]. `setting:NotifyUpdate()` makes a proxy
 setting's control read the value again after the addon changed it elsewhere [source: `Blizzard_Setting.lua`]. The
 page's Defaults button calls `set(default)` on every setting, so give each proxy the addon's own default [source].
+
+**The two must match (owner's rule).** The AddOns page and the cog's settings window show **the same options, in
+the same order, under the same section headings**, and **every option has a "?" help icon** beside it whose
+tooltip says in plain words what the option does. A player who learns one knows the other.
+
+- The sure way is one builder for both: a function that takes a parent frame and lays out every section, control
+  and "?" icon, called once for the settings window and once for a canvas page,
+  `Settings.RegisterCanvasLayoutCategory(frame, name)` [source]. Any change to the options then lands in both.
+- A vertical-list page (above) has no place for an icon per option (its controls are Blizzard's: checkbox,
+  slider, dropdown, button [source]), which is why the canvas is the recommended way [unverified in game].
+- The "?" icon: a 14x14 button right of the option's label, using Blizzard's round help icon
+  `Interface\Common\help-i` (used 20+ times in Blizzard's UI [source]; My Little Library 0.7.10 uses it), with `OnEnter` showing a
+  `GameTooltip` (title = the option's name, then the explanation, wrapped) and `OnLeave` hiding it. Keep the help
+  text in the same list that declares the option, so both places show the same words.
+- A new option is added in that one list and appears in both places; never in one only.
+
+Worked example: My Little Library 0.7.10 builds both places from one `BuildControls(parent, x, y)` [sim, not yet
+seen in game]. In short:
+
+```lua
+local OPTIONS = {   -- one list: order, sections, labels and help text for both places
+	{ header = "Display" },
+	{ key = "showMinimap", label = "Show minimap button", help = "Shows the addon's button on the minimap." },
+}
+
+local function BuildControls(parent, x, y)
+	local boxes = {}
+	for _, o in ipairs(OPTIONS) do
+		if o.header then
+			local h = parent:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+			h:SetPoint("TOPLEFT", x, y); h:SetText(o.header); y = y - 22
+		else
+			local cb = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
+			cb:SetPoint("TOPLEFT", x, y); cb.text:SetText(o.label)
+			cb:SetScript("OnClick", function(self) MyAddonDB[o.key] = self:GetChecked(); MyAddon.ApplySettings() end)
+			local q = CreateFrame("Button", nil, parent)
+			q:SetSize(14, 14); q:SetPoint("LEFT", cb.text, "RIGHT", 4, 0)
+			q:SetNormalTexture([[Interface\Common\help-i]])
+			q:SetScript("OnEnter", function(self)
+				GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:SetText(o.label, 1, 1, 1)
+				GameTooltip:AddLine(o.help, nil, nil, nil, true); GameTooltip:Show()
+			end)
+			q:SetScript("OnLeave", GameTooltip_Hide)
+			boxes[o.key] = cb; y = y - 26
+		end
+	end
+	return function()   -- Refresh: read the saved table into the boxes
+		for key, cb in pairs(boxes) do cb:SetChecked(MyAddonDB[key]) end
+	end
+end
+
+-- the cog's settings window: settingsFrame.Refresh = BuildControls(settingsFrame, 16, -40)
+local page = CreateFrame("Frame")
+page.OnRefresh = BuildControls(page, 16, -16)
+page.OnDefault = function() MyAddon.ResetDefaults(); page.OnRefresh() end
+local category = Settings.RegisterCanvasLayoutCategory(page, "My Addon")
+Settings.RegisterAddOnCategory(category)
+```
 
 **Keeping the two in step.** The settings window should read the saved table each time it opens; the AddOns page
 reads it when shown. If the window changes a value while the page is open, a vertical-list setting created with
