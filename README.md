@@ -34,7 +34,7 @@ growing the quick start past what one chat can read in a sitting.
 2. **Point the addon's `CLAUDE.md` at it.** The template does this: the first step of any addon work is to read
    `WOW-ADDON-QUICKSTART.md` here, and the research file for the area being touched.
    It also carries the owner's standing rules for every chat (Forever not Classic, no whisper sound, options in
-   two places that match exactly, with a "?" help icon by every option, the version in the settings window only, routine work handed to Haiku or Sonnet subagents to save tokens).
+   two places that match exactly, with a "?" help icon by every option, the version in the settings window only, GitHub as the source of truth with deploys copied to the PC, routine work handed to Haiku or Sonnet subagents to save tokens).
 3. **Commit new general findings back here**, in the same chat that learned them, with a confidence tag. If a
    finding corrects something written here, change the text rather than add a second version of it, and name the
    client build it was seen on.

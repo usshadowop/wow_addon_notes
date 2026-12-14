@@ -39,6 +39,8 @@ left off. A chat that ends a stretch of work brings it up to date.
   help icon with a hover tooltip. See `research/OPTIONS-MENUS.md` in `wow_addon_notes`.
 - **Show the version in the settings window only**, at its top, not on the main window. Read it from the `.toc`
   with `C_AddOns.GetAddOnMetadata` so it always matches the build.
+- **This GitHub repository is the source of truth.** Work here, push to `main`, then deploy (copy) `<AddonName>/`
+  to the PC's live AddOns folder or the owner's Drive folder as needed. Never edit the live folder and back-port.
 - **Save tokens: hand routine work to cheaper models.** Mechanical sub-work (bulk fetching, scraping, data
   extraction, sweeps over many files, simple edits, format conversion) goes to Haiku or Sonnet subagents with a
   clear, narrow brief; the main model keeps planning, design and hard debugging. Run a long browser lookup as one
