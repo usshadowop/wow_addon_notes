@@ -509,6 +509,11 @@ if IsSecret(price) then --[[ skip the comparison; let the server decide ]] end
 
 None were seen on auction prices on this build, but code that compares prices must not error if they appear.
 
+The quest giver's GUID can be secret: `UnitGUID("questnpc") or UnitGUID("npc")` with a quest detail window open
+returned a value that raised "attempted to index a table that cannot be indexed with secret keys" when used as a
+table key [game, 1.60.1]. Treat a secret GUID or NPC name as missing (check `issecretvalue`, and `canaccessvalue`
+where it exists) before using it as a key, comparing it or splitting it.
+
 ## 11. UI building blocks
 
 - **Templates:** `UIPanelButtonTemplate` (button), `UICheckButtonTemplate` (tick box), `InputBoxTemplate` (edit
