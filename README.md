@@ -19,6 +19,7 @@ documentation, Classic forums, Classic addon guides or TradeSkillMaster's Classi
 | [`research/GAME-DATA-SOURCES.md`](research/GAME-DATA-SOURCES.md) | Before pulling item, object or book data from the web: wago.tools' copy of the client tables (DB2), Wowhead's Forever pages, and how each treats scripts. |
 | [`research/OPTIONS-MENUS.md`](research/OPTIONS-MENUS.md) | Before building any addon's window or settings: the owner's standard of a cog by the X that opens the addon's own settings window, plus a page under Options > AddOns with the same settings, and how to build both with Forever's `Settings` API. |
 | [`research/TARGET-AND-PING.md`](research/TARGET-AND-PING.md) | Before helping the user find another player: targeting from a secure button, raid markers, `/ping`, surnames, and how to tell whether a ping went out. |
+| [`assets/`](assets) | Shared art for every addon: `Gear.tga`, the owner's yellow gear for the options cog (copy it into each addon as `media\Gear.tga`), its preview `Gear.png`, and `make_gear.py`, which draws it. |
 | [`templates/CLAUDE-TEMPLATE.md`](templates/CLAUDE-TEMPLATE.md) | When starting a new addon repository: copy it to the new repository's `CLAUDE.md` and fill in the blanks. |
 | [`CLAUDE.md`](CLAUDE.md) | Rules for chats that change this repository. |
 
@@ -32,7 +33,7 @@ growing the quick start past what one chat can read in a sitting.
 2. **Point the addon's `CLAUDE.md` at it.** The template does this: the first step of any addon work is to read
    `WOW-ADDON-QUICKSTART.md` here, and the research file for the area being touched.
    It also carries the owner's standing rules for every chat (Forever not Classic, no whisper sound, options in
-   two places, the version at the top of the main window, routine work handed to Haiku or Sonnet subagents to save tokens).
+   two places, the version in the settings window only, routine work handed to Haiku or Sonnet subagents to save tokens).
 3. **Commit new general findings back here**, in the same chat that learned them, with a confidence tag. If a
    finding corrects something written here, change the text rather than add a second version of it, and name the
    client build it was seen on.

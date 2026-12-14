@@ -33,10 +33,11 @@ left off. A chat that ends a stretch of work brings it up to date.
 - **Never use the whisper / "pst" sound (`SOUNDKIT.TELL_MESSAGE`) for any feature of the addon.** It makes the
   owner think a whisper came in. Use another sound (a coin, the alarm clock, the raid warning). The tests fail if
   any addon file plays it.
-- **Options in two places:** a cog button next to the X on the main window opens a pop-up options menu, and the
-  same settings have a page under Options > AddOns. See `research/OPTIONS-MENUS.md` in `wow_addon_notes`.
-- **Show the version at the top of the main window**, in or beside the title, read from the `.toc` with
-  `C_AddOns.GetAddOnMetadata` so it always matches the build.
+- **Options in two places:** a cog button (the yellow gear, `assets/Gear.tga` in `wow_addon_notes`, copied to
+  `media\Gear.tga`) next to the X on the main window opens the addon's settings window, and the same settings have a
+  page under Options > AddOns. See `research/OPTIONS-MENUS.md` in `wow_addon_notes`.
+- **Show the version in the settings window only**, at its top, not on the main window. Read it from the `.toc`
+  with `C_AddOns.GetAddOnMetadata` so it always matches the build.
 - **Save tokens: hand routine work to cheaper models.** Mechanical sub-work (bulk fetching, scraping, data
   extraction, sweeps over many files, simple edits, format conversion) goes to Haiku or Sonnet subagents with a
   clear, narrow brief; the main model keeps planning, design and hard debugging. Run a long browser lookup as one

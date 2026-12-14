@@ -18,17 +18,20 @@ that addon's repository. Everything below was read on the `forever` branch of `G
 
 ## 1. The cog button by the X
 
-**Placement.** The X is `UIPanelCloseButton` at the window's top right. The cog sits immediately to its left, the
-same height, vertically centred on it, so the two read as one pair of window controls. Tooltip: "Options".
+**Placement.** The X is `UIPanelCloseButton` at the window's top right. The cog sits immediately to its left,
+16x16, vertically centred on the X, so the two read as one pair of window controls. Tooltip: "Options".
 
-**Texture.** Blizzard's own menu code uses `Interface\WorldMap\GEAR_64GREY` as its gear button
-(`MenuVariants.GearButtonTexture` in `Blizzard_Menu/MenuVariants.lua`) [source]. The atlas `questlog-icon-setting`
-is the cog on Blizzard's `UIPanelIconDropdownButtonTemplate` (`Blizzard_SharedXML/Mainline/SharedUIPanelTemplates.xml`)
-[source]. Either works; a plain texture file is the simpler choice.
+**Icon: the owner's yellow gear.** Every addon uses the same icon, `assets/Gear.tga` in this repository: a yellow,
+stylized gear, our own drawing (64x64, uncompressed 32-bit TGA with alpha, which the client loads as a texture).
+`assets/Gear.png` is a preview and `assets/make_gear.py` redraws it (`python -I make_gear.py Gear.tga`, standard
+library only). Copy `Gear.tga` into each addon as `media\Gear.tga`: each addon needs its own copy, because it cannot
+count on another addon's folder being installed. Blizzard's grey gear, `Interface\WorldMap\GEAR_64GREY`
+(`MenuVariants.GearButtonTexture`) [source], is only a stand-in until the addon has its copy.
 
 **The settings window.** The cog toggles the addon's own settings window: a frame the addon builds, with every
 setting (tick boxes, text boxes, sliders), the same ones the AddOns page shows. Escape closes it like the addon's
-other windows. A slash command (`/myaddon settings`) may open it too.
+other windows. A slash command (`/myaddon settings`) may open it too. Its top line shows the addon's version (`C_AddOns.GetAddOnMetadata(ADDON_NAME,
+"Version")`); this is the only place the version is shown, never the main window (owner's rule).
 
 (For other menus, such as a right-click menu on a row: the Blizzard menu system, `Blizzard_Menu`, is present on
 Forever [source]. `MenuUtil.CreateContextMenu(owner, generator)` opens a menu at the owner; the generator fills it
@@ -37,10 +40,11 @@ with `CreateTitle`, `CreateCheckbox`, `CreateRadio`, `CreateButton` and `CreateD
 
 ```lua
 local cog = CreateFrame("Button", nil, frame)
-cog:SetSize(20, 20)
-cog:SetPoint("RIGHT", frame.CloseButton, "LEFT", 2, 0)
-cog:SetNormalTexture([[Interface\WorldMap\GEAR_64GREY]])
-cog:SetHighlightTexture([[Interface\WorldMap\GEAR_64GREY]], "ADD")
+cog:SetSize(16, 16)
+cog:SetPoint("RIGHT", frame.CloseButton, "LEFT", 0, 0)
+cog:SetNormalTexture([[Interface\AddOns\MyAddon\media\Gear]])
+cog:SetHighlightTexture([[Interface\AddOns\MyAddon\media\Gear]], "ADD")
+cog:GetHighlightTexture():SetAlpha(0.4)
 cog:SetScript("OnEnter", function(self)
 	GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText("Options"); GameTooltip:Show()
 end)
@@ -112,7 +116,7 @@ built a second time by the same code (Ench Seller Helper's `Settings.lua` does t
 - `C_SettingsUtil.OpenSettingsPanel`, which `Settings.OpenToCategory` calls, is marked `HasRestrictions` in the API
   documentation [doc]. Whether an addon can open the page in combat, or only from a click, is not tested
   [unverified]. If it fails, open it only from a button click and out of combat.
-- Whether the cog atlas and texture above look right at 20x20 on Forever's window art has not been seen in game.
+- Whether the yellow gear looks right at 16x16 beside the X on Forever's window art has not been seen in game.
   Item Sniper 1.159.0 draws `Interface\WorldMap\GEAR_64GREY` at 16x16, `TOPRIGHT` -26, -7 of its window, so that
   the gear sits against the X's drawn glyph (the `UIPanelCloseButton` frame is 32x32, its X smaller); its collapse
   button moved one slot left. The first in-game look will say whether 16 px reads well.

@@ -13,10 +13,11 @@ its API, it goes here, with the same tags (see `README.md`).
   `forever` branch of `Gethe/wow-ui-source`, and what the owner reports from the game. When outside material is the
   only source, say it is general and unchecked for Forever.
 - **Never use the whisper sound** (`SOUNDKIT.TELL_MESSAGE`) for anything: it makes the player think a whisper came in.
-- **Every addon has options in two places:** a cog button next to the X on its main window that opens a pop-up
-  options menu, and a page under Options > AddOns. `research/OPTIONS-MENUS.md` says how to build both.
-- **Every addon shows its version at the top of its main window**, in or beside the title (e.g. "My Addon v1.2.0"),
-  read from the `.toc` so it never goes stale (section 2). A screenshot then always says which build is running.
+- **Every addon has options in two places:** a cog button (the owner's yellow gear, `assets/Gear.tga`) next to the X
+  on its main window that opens the addon's settings window, and a page under Options > AddOns.
+  `research/OPTIONS-MENUS.md` says how to build both.
+- **Every addon shows its version in its settings window, and only there** (at the top, e.g. "My Addon v1.2.0"),
+  not on the main window. Read it from the `.toc` so it never goes stale (section 2).
 - **Save tokens: hand routine work to cheaper models.** Give mechanical sub-work (bulk fetching, scraping, data
   extraction, sweeps over many files, simple edits, format conversion) to Haiku or Sonnet subagents, with a clear,
   narrow brief, and keep the main model for planning, design and hard debugging. Run a long browser lookup as one
@@ -82,9 +83,9 @@ Feature.lua
 ```
 
 - `## IconTexture` is the icon the AddOns list shows; any `Interface\Icons\...` path works.
-- `## Version` can be read in code: `C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version")` [doc]. Put it at the top of
-  the main window, in or beside the title (owner's rule), e.g.
-  `frame.Title:SetText(ADDON_TITLE .. " v" .. (C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version") or "?"))`.
+- `## Version` can be read in code: `C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version")` [doc]. Show it at the top of
+  the addon's settings window, never on the main window (owner's rule), e.g.
+  `settings.Title:SetText(ADDON_TITLE .. " v" .. (C_AddOns.GetAddOnMetadata(ADDON_NAME, "Version") or "?"))`.
   A `/myaddon version` command is a good extra.
 - Files load in `.toc` order, one after another, in one shared global space.
 
