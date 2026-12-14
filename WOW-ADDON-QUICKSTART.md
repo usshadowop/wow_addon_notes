@@ -527,6 +527,8 @@ where it exists) before using it as a key, comparing it or splitting it.
   `table.insert(UISpecialFrames, "MyAddonFrame")`.
 - **Tooltips:** `GameTooltip:SetOwner(self, "ANCHOR_TOP")`, `:SetText(title, 1, 1, 1, 1, true)` (true = wrap),
   `:AddLine(text, r, g, b, true)`, `:Show()`, and `GameTooltip:Hide()` in `OnLeave`.
+- **Rotated text:** `FontString:SetRotation(math.pi / 2)` works, but a rotated string that wraps itself cannot be
+  centred; lay out one rotated line per `FontString` instead. See `research/ROTATED-TEXT.md` [game, 1.60.1].
 - **Long one-line text:** `fs:SetWordWrap(false)` cuts it at the frame's edge. Put the whole text in a tooltip on
   a mouse-enabled frame over it.
 - **Minimap button** (the layout LibDBIcon and every other button uses):
