@@ -18,8 +18,11 @@ that addon's repository. Everything below was read on the `forever` branch of `G
 
 ## 1. The cog button by the X
 
-**Placement.** The X is `UIPanelCloseButton` at the window's top right. The cog sits immediately to its left,
-16x16, vertically centred on the X, so the two read as one pair of window controls. Tooltip: "Options".
+**Placement.** The X is `UIPanelCloseButton` at the window's top right. The cog sits to its left, 16x16,
+vertically centred on the X, with a **4 px gap** between the cog and the X's frame so it does not crowd the X (the
+owner saw a cog touching the X and asked for room). Any second title-bar button (collapse, help) goes 4 px left of
+the cog. The yellow gear does draw in game at 16x16 [game, owner's screenshot 2026-12-14]; the 4 px gap is not yet seen
+in game [unverified]. Tooltip: "Options".
 
 **Icon: the owner's yellow gear.** Every addon uses the same icon, `assets/Gear.tga` in this repository: a yellow,
 stylized gear, our own drawing (64x64, uncompressed 32-bit TGA with alpha, which the client loads as a texture).
@@ -41,7 +44,7 @@ with `CreateTitle`, `CreateCheckbox`, `CreateRadio`, `CreateButton` and `CreateD
 ```lua
 local cog = CreateFrame("Button", nil, frame)
 cog:SetSize(16, 16)
-cog:SetPoint("RIGHT", frame.CloseButton, "LEFT", 0, 0)
+cog:SetPoint("RIGHT", frame.CloseButton, "LEFT", -4, 0)   -- 4 px gap, on BasicFrameTemplateWithInset [unverified]
 cog:SetNormalTexture([[Interface\AddOns\MyAddon\media\Gear]])
 cog:SetHighlightTexture([[Interface\AddOns\MyAddon\media\Gear]], "ADD")
 cog:GetHighlightTexture():SetAlpha(0.4)
@@ -116,10 +119,10 @@ built a second time by the same code (Ench Seller Helper's `Settings.lua` does t
 - `C_SettingsUtil.OpenSettingsPanel`, which `Settings.OpenToCategory` calls, is marked `HasRestrictions` in the API
   documentation [doc]. Whether an addon can open the page in combat, or only from a click, is not tested
   [unverified]. If it fails, open it only from a button click and out of combat.
-- Whether the yellow gear looks right at 16x16 beside the X on Forever's window art has not been seen in game.
+- Whether the 4 px gap looks right beside the X on Forever's window art. (Earlier,
   Item Sniper 1.159.0 draws `Interface\WorldMap\GEAR_64GREY` at 16x16, `TOPRIGHT` -26, -7 of its window, so that
   the gear sits against the X's drawn glyph (the `UIPanelCloseButton` frame is 32x32, its X smaller); its collapse
-  button moved one slot left. The first in-game look will say whether 16 px reads well.
+  button moved one slot left.)
 - Whether `MenuUtil.CreateContextMenu` from an addon's own button works unchanged on Forever is not seen in game
   [unverified]. (Item Sniper 1.159.0 and Ench Seller Helper 0.49.0 used it for the cog before the owner chose the
   settings window instead.)
