@@ -39,8 +39,9 @@ A debug overlay drew the target centre, the intended centre of each line and the
 a script measured the drawn text against those marks on the owner's screenshots. That is how the drift and the
 fixed 4-unit offset showed up. The same overlay-and-screenshot method is worth repeating on any new rotated layout.
 
-Worked example: My Little Library 0.8.8, `Shelf.lua` (`SpineTitle`) and `tools/measure_shelfdebug.py` (the
-measuring script), in the owner's addon folder.
+Worked example: My Little Library (from 0.8.8), [`Shelf.lua`](https://github.com/usshadowop/my_little_library/blob/main/MyLittleLibrary/Shelf.lua)
+(`SpineTitle`) and [`tools/measure_shelfdebug.py`](https://github.com/usshadowop/my_little_library/blob/main/MyLittleLibrary/tools/measure_shelfdebug.py)
+(the measuring script).
 
 ## Open questions
 
