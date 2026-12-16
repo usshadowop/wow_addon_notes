@@ -37,6 +37,17 @@ What the Forever client hands an addon about recipes and professions, learned bu
   false)` (bags only), recounting on `BAG_UPDATE_DELAYED` and when its window opens, which keeps it off the frame
   loop. [sim]
 
+## Crafting stations and crafting from an addon
+
+- `C_TradeSkillUI.GetRecipeRequirements(recipeID)` returns a list of `{ name, met, type }`, `type` an
+  `Enum.RecipeRequirementType`: 0 SpellFocus (an anvil, forge, spinning wheel and the like), 1 Totem, 2 Area. [doc,
+  forever branch: `TradeSkillUIDocumentation.lua`, `TradeSkillUITypesDocumentation.lua`] Whether Forever's server
+  fills it for vanilla recipes is not yet seen in game. [unverified] `IsNearProfessionSpellFocus(profession)` is what
+  Blizzard's frame uses to enable the crafting orders tab. [source]
+- `C_TradeSkillUI.CraftRecipe(recipeSpellID, numCasts, craftingReagents, recipeLevel, orderID, applyConcentration)`
+  is documented without a protected flag, so an addon may call it. [doc] Whether it needs the profession window open
+  or a hardware event on Forever is not yet tested. [unverified]
+
 ## Your professions, without a window
 
 - `GetProfessions()` returns indices for the character's professions; on the forever branch Blizzard's own
