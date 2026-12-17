@@ -185,9 +185,10 @@ that box, and `ADDON_ACTION_BLOCKED` (same arguments) is the silent kind. Listen
 name in chat when `addonName` is yours, so the owner can paste it (Crafting Buddy 0.38.0 `Core.lua` does). The
 stack behind it: `/console taintLog 1`, /reload, reproduce, then read `_forever_\Logs\taint.log`; the file does not
 exist until that CVar is set. **[game, Forever, 2026-12-17]** A secure macro button (`SecureActionButtonTemplate`,
-`/cleartarget`, `/targetexact`, `/tm`, `/ping`) aimed at a **vendor NPC** showed that box in Crafting Buddy
-while the same macro aimed at players in Ench Seller Helper never has; the ping itself still went out ("On my way
-to: <vendor>" in chat). Which call it was is not known yet: the chat line above will say.
+`/cleartarget`, `/targetexact`, `/tm`, `/ping`) aimed at a **vendor NPC** showed that box in Crafting Buddy; the
+chat line named **`SetRaidTarget()`**: the `/tm` raid marker is blocked on a vendor NPC, even from a secure macro
+and with no group, while the target and the ping still went out. On players (Ench Seller Helper) `/tm` never showed
+it. So: no `/tm` in a macro aimed at an NPC; target and ping only (`research/TARGET-AND-PING.md`).
 
 **[doc]** `C_PartyInfo.InviteUnit(name)` (and `ConfirmInviteUnit`) have **no** `HasRestrictions` in Forever's
 `PartyInfoDocumentation.lua` (only `RequiresValidInviteTarget`), so an addon may invite straight from a chat event

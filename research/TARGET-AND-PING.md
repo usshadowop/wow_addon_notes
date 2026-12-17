@@ -39,6 +39,9 @@ Helper's answers box, [`EnchSellerHelper/Find.lua`](https://github.com/usshadowo
 - **[source]** `/ping` takes the numbers 1 to 6 for the ping types (`Enum.PingSubjectType`; 3 is On My Way). A
   number doesn't depend on the client's language. `/tm !n` never toggles the marker off.
 - **[game]** Pings and markers work with **no group**. They show to you and your group only.
+- **[game, Forever, 2026-12-17]** Not on an NPC: `/tm` aimed at a vendor NPC gets the "blocked from an action" box,
+  and `ADDON_ACTION_FORBIDDEN` names `SetRaidTarget()` (Crafting Buddy 0.38.0's vendor finder). The target and
+  `/ping` in the same macro still go through. A macro that finds an NPC targets and pings only.
 
 ## Surnames
 
