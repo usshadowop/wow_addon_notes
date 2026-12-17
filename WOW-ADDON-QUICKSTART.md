@@ -314,8 +314,8 @@ end
     server.**
   - **Refresh only what `C_AuctionHouse.HasSearchResults(itemKey)` says is held.** Having searched an item once
     is not enough: once anything else was searched (your own reader, another addon, the player), a refresh of the
-    old item got no answer at all, and an addon that waited for its rows waited for good (Crafting Buddy 0.12.1,
-    Wool Cloth) [game]. Item Sniper checks `HasSearchResults` first and searches otherwise [source]. Also give every
+    old item most likely got no answer at all: an addon that refreshed blindly and waited for its rows waited for
+    good (seen in game with Crafting Buddy 0.12.1 and Wool Cloth; the cause is inferred, not traced) [unverified]. Item Sniper checks `HasSearchResults` first and searches otherwise [source]. Also give every
     read a timeout: no answer in a few seconds, send a fresh `SendSearchQuery` and move on after a second miss.
   - `sorts = { { sortOrder = Enum.AuctionHouseSortOrder.Price, reverseSort = false } }`.
 - **Reading commodity rows:**
