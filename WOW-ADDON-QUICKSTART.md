@@ -24,8 +24,16 @@ its API, it goes here, with the same tags (see `README.md`).
 - **Every addon shows its version in its settings window, and only there** (at the top, e.g. "My Addon v1.2.0"),
   not on the main window. Read it from the `.toc` so it never goes stale (section 2).
 - **GitHub is the source of truth for every addon.** Work in the addon's repository, push to `main`, then deploy
-  (copy) the addon folder to the PC's live AddOns folder or the owner's Drive folder as needed. Do not edit the live
-  folder and copy changes back afterwards.
+  (copy) the addon folder to the owner's Drive folder, `G:\My Drive\Wow Add Ons\<Addon>` (the PC's AddOns folder
+  is a junction to it, section 1). Do not edit the live folder and copy changes back afterwards.
+- **Always push the newest version, without asking.** Whenever an addon changes, push it to the repository's `main`
+  at once, then give the owner the download link,
+  `https://github.com/usshadowop/<repo>/archive/refs/heads/main.zip`. The owner's call, 16 Dec 2026.
+- **Clean up old release zips after a version is deployed.** Cloud chats cannot delete files in the Drive folder
+  (device folder access cannot remove files there, and the Google Drive connector cannot trash files it did not
+  create), so keep release and CurseForge zips in the Claude project's files (`/mnt/project-files/`), never in the
+  Drive folder. If old zips turn up in the Drive folder, ask the owner to delete them by hand. The owner's call,
+  16 Dec 2026.
 - **Save tokens: hand routine work to cheaper models.** Give mechanical sub-work (bulk fetching, scraping, data
   extraction, sweeps over many files, simple edits, format conversion) to Haiku or Sonnet subagents, with a clear,
   narrow brief, and keep the main model for planning, design and hard debugging. Run a long browser lookup as one

@@ -42,7 +42,13 @@ left off. A chat that ends a stretch of work brings it up to date.
 - **Show the version in the settings window only**, at its top, not on the main window. Read it from the `.toc`
   with `C_AddOns.GetAddOnMetadata` so it always matches the build.
 - **This GitHub repository is the source of truth.** Work here, push to `main`, then deploy (copy) `<AddonName>/`
-  to the PC's live AddOns folder or the owner's Drive folder as needed. Never edit the live folder and back-port.
+  to `G:\My Drive\Wow Add Ons\<AddonName>` (the PC's AddOns folder points there). Never edit the live folder and
+  back-port.
+- **Always push the newest version, without asking**, whenever the addon changes, then give the owner the link
+  `https://github.com/usshadowop/<repo>/archive/refs/heads/main.zip`.
+- **Keep release zips out of the Drive folder.** Cloud chats cannot delete files there, so release and CurseForge
+  zips live in the Claude project's files (`/mnt/project-files/`). If old zips are in the Drive folder after a
+  deploy, ask the owner to delete them by hand.
 - **Save tokens: hand routine work to cheaper models.** Mechanical sub-work (bulk fetching, scraping, data
   extraction, sweeps over many files, simple edits, format conversion) goes to Haiku or Sonnet subagents with a
   clear, narrow brief; the main model keeps planning, design and hard debugging. Run a long browser lookup as one
