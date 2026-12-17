@@ -565,6 +565,17 @@ where it exists) before using it as a key, comparing it or splitting it.
   - Minimize: a title-bar button 4 px left of the cog (`research/OPTIONS-MENUS.md`) that hides the body, sets the
     frame's height to the title bar's and flips to a restore glyph; a second click brings the body back. Save the
     state per window. Item Sniper's `Windows.lua` (section 16) collapses its windows this way.
+  - **Stacking: the window in front hides the ones behind it.** Seen in game (Crafting Buddy 0.11.0, 2026-12-17):
+    several windows in the same strata at the same frame level drew their rows into each other, and a
+    semi-transparent backdrop (`UI-DialogBox-Background-Dark` at alpha 0.92) let the text behind show through. The
+    fix [game screenshot of the fault; the fix not yet seen in game, unverified]:
+    `f:SetToplevel(true)` (raised when clicked), `f:Raise()` in `OnShow`, `OnMouseDown` and `OnDragStart`, a
+    frame level of its own for each window when it is made (e.g. `10 + index * 40`), and a solid fill under
+    everything: a `BACKGROUND` texture at sublevel -8 with `SetColorTexture(0.05, 0.05, 0.06, 1)`, inset 3 px inside
+    the border. Prevention: build every window through one helper that does all of this, and let windows add
+    their own `OnShow` work through the helper (Crafting Buddy's `UI.OnShow(win, fn)`), because a later
+    `SetScript("OnShow")` replaces the handler and drops the raise (`HookScript` set before it is lost the same
+    way). Worked example: [`UI.lua`](https://github.com/usshadowop/crafting_buddy/blob/main/CraftingBuddy/UI.lua).
 - **Minimap button** (every addon has one, with a "Show minimap button" option; the layout LibDBIcon and every
   other button uses):
   - A 31x31 button, strata `MEDIUM`, level 8.
