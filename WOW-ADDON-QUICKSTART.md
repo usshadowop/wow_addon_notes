@@ -30,6 +30,10 @@ its API, it goes here, with the same tags (see `README.md`).
   window of the addon to its title bar (they all stay open and keep working); once everything open is collapsed it
   shows + and expands them all. Also `/<cmd> windows minimize | expand`. Section 11's note says how; Item Sniper
   1.168.0 is the worked example. The owner's call, 17 Dec 2026 (S16).
+- **No window runs off the screen.** A window is never taller than most of the screen; a list that grows (the
+  settings above all) scrolls. Section 11 says how. The owner's call, 17 Dec 2026 (S17).
+- **A saved window layout remembers each window minimized or expanded**, and loading it folds or expands each one
+  to match (`research/WINDOW-LAYOUTS.md`). The owner's call, 17 Dec 2026 (S18).
 - **Every addon shows its version in its settings window, and only there** (at the top, e.g. "My Addon v1.2.0"),
   not on the main window. Read it from the `.toc` so it never goes stale (section 2).
 - **GitHub is the source of truth for every addon.** Work in the addon's repository, push to `main`, then deploy
@@ -610,6 +614,14 @@ where it exists) before using it as a key, comparing it or splitting it.
     collapsed the button shows the + art and the click expands them all; refresh its look whenever any window
     collapses or expands, and on the same tick that watches windows opening by themselves. Closed windows are left
     alone. Item Sniper 1.168.0, `Windows.lua` "Minimize all" [sim: not yet seen in game].
+  - **A window never runs off the screen; a long list scrolls** (S17). [game, Crafting Buddy 0.33.0, 2026-12-17:
+    its settings window grew with every new option until the last section fell off the bottom of the screen.] Put
+    a list that grows (settings, rows) in a `ScrollFrame` with `UIPanelScrollFrameTemplate` and a content frame
+    as its scroll child (`sf:SetScrollChild(content)`); size the content to the list, and the window to
+    `min(list height + chrome, UIParent:GetHeight() * 0.85)`. Recompute on show. Do the same for the canvas page
+    under Options > AddOns. Mind the tests: controls built into the content frame are no longer the window's
+    direct children. Worked example: crafting_buddy `UI.Scroll` / `UI.MaxHeight` and `Options.lua` (0.33.1)
+    [the fix: sim, not yet seen in game].
   - **Never minimize by clipping (`SetClipsChildren`).** [game, Item Sniper 1.106.0 and again Crafting Buddy 0.12.6]
     Turning `f:SetClipsChildren(true)` on to fold a window and off to restore it can leave the window clipped to
     a strip where the title bar was: restored, it shows only a sliver until it is closed and opened again (or

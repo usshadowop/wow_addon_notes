@@ -19,9 +19,19 @@ Saved shape (Item Sniper 1.155.0, the worked example of 1 and 3; `ItemSniper/Win
 
 ```lua
 MyAddonDB.layouts[name] = { pos = { [frameName] = { left, top } }, open = { [frameName] = true } }
+-- or, per window (Crafting Buddy 0.25.0+): layouts[name][frameName] = { x, y, open = true, min = true }
 MyAddonDB.layout = name            -- the layout last saved or loaded, offered when Save asks for a name
 MyAddonDB.defaultLayout = { auctionHouse = name }   -- (2) the default per context
 ```
+
+**Minimized or expanded is part of a layout** (the owner, 17 Dec 2026; S18). Save stores, for every window, whether
+it is folded to its title bar, and Load folds or expands each window to match, including a window that is folded
+when the layout loads but was expanded when saved. Fold through the window's own minimize function so the state is
+saved like a hand click and the "no blink" guards apply (`WOW-ADDON-QUICKSTART.md` §11). Show it in the layout
+list: each row says how many windows it opens and how many of those are minimized, and its tooltip lists each open
+window as minimized or expanded. Crafting Buddy 0.35.0 (`CraftingBuddy/Layouts.lua`: `L.Save` keeps
+`{ x, y, open, min }` per window, `L.Load` calls `UI.Minimize(win, min)`, `L.States(name)` feeds the row)
+[sim, tests only, not yet seen in game].
 
 Saving takes an open window where it stands and a closed one where it is remembered. Loading moves every window
 to its place (remembered, as a drag would be), opens the ones that were open and closes the ones that were not; the
