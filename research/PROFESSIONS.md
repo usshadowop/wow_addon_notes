@@ -47,6 +47,12 @@ What the Forever client hands an addon about recipes and professions, learned bu
 - `C_TradeSkillUI.CraftRecipe(recipeSpellID, numCasts, craftingReagents, recipeLevel, orderID, applyConcentration)`
   is documented without a protected flag, so an addon may call it. [doc] Whether it needs the profession window open
   or a hardware event on Forever is not yet tested. [unverified]
+- **Do not call `CraftRecipe` again while your own batch is still casting.** Seen in game (Crafting Buddy 0.12.7):
+  a scroll-wheel button that called `CraftRecipe(id, 33)` on every tick made one Bolt of Woolen Cloth per tick. The
+  likely cause is that a call in the short gap between two casts, when `UnitCastingInfo` is nil, stopped the game's
+  repeat [unverified: inferred, not traced]. Keep a record of the batch you started (id, count), count its
+  `UNIT_SPELLCAST_SUCCEEDED`, end it on `UNIT_SPELLCAST_INTERRUPTED` / `_FAILED` or after a few seconds with no cast,
+  and ignore presses until then. Set the record *before* calling `CraftRecipe`, in case the events fire during it.
 
 ## Your professions, without a window
 
