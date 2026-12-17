@@ -26,6 +26,10 @@ its API, it goes here, with the same tags (see `README.md`).
   and back. Both the position and the minimized state are saved, and no setting turns either off. Section 11's
   "Draggable, minimizable windows" note says how. The window opened or clicked last comes to the front, with a
   solid background, so nothing behind it shows through (same note, "Stacking"). The owner's call, 17 Dec 2026.
+- **The main window has a Minimize all button.** Beside its own minimize button, one click collapses every open
+  window of the addon to its title bar (they all stay open and keep working); once everything open is collapsed it
+  shows + and expands them all. Also `/<cmd> windows minimize | expand`. Section 11's note says how; Item Sniper
+  1.168.0 is the worked example. The owner's call, 17 Dec 2026 (S16).
 - **Every addon shows its version in its settings window, and only there** (at the top, e.g. "My Addon v1.2.0"),
   not on the main window. Read it from the `.toc` so it never goes stale (section 2).
 - **GitHub is the source of truth for every addon.** Work in the addon's repository, push to `main`, then deploy
@@ -599,6 +603,13 @@ where it exists) before using it as a key, comparing it or splitting it.
   - Minimize: a title-bar button 4 px left of the cog (`research/OPTIONS-MENUS.md`) that hides the body, sets the
     frame's height to the title bar's and flips to a restore glyph; a second click brings the body back. Save the
     state per window. Item Sniper's `Windows.lua` (section 16) collapses its windows this way.
+  - **Minimize all** (S16): the main window's title bar gets a second button, 20 px left of its own minimize
+    button, tinted gold (`GetNormalTexture():SetVertexColor(1, 0.82, 0)`) so the two are told apart. Keep a list of
+    every window given a minimize button; the click collapses each one that is shown and not yet collapsed, through
+    the same per-window function, so each is saved as collapsed like a hand click. When every shown window is
+    collapsed the button shows the + art and the click expands them all; refresh its look whenever any window
+    collapses or expands, and on the same tick that watches windows opening by themselves. Closed windows are left
+    alone. Item Sniper 1.168.0, `Windows.lua` "Minimize all" [sim: not yet seen in game].
   - **Never minimize by clipping (`SetClipsChildren`).** [game, Item Sniper 1.106.0 and again Crafting Buddy 0.12.6]
     Turning `f:SetClipsChildren(true)` on to fold a window and off to restore it can leave the window clipped to
     a strip where the title bar was: restored, it shows only a sliver until it is closed and opened again (or

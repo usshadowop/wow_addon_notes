@@ -48,6 +48,9 @@ left off. A chat that ends a stretch of work brings it up to date.
   options places; turning it off hides the button at once and is saved.
 - **Every window can always be dragged and minimized:** drag by the title bar, a minimize button that collapses
   it to the title bar; position and minimized state saved; never optional.
+- **A Minimize all button on the main window**, beside its own minimize button: every open window down to its
+  title bar in one click (all stay open); + expands them all once everything open is down. Also
+  `/<cmd> windows minimize | expand`. Quick start §11, "Minimize all".
 - **A Pause switch**, the first option in the settings and `/<cmd> pause`: the whole addon off (no events, ticks,
   keys, hooks or windows) without the AddOns list and without a /reload; the settings stay within reach. See
   `research/OFF-SWITCH.md` and `templates/Pause.lua` in `wow_addon_notes`; the tests check every handler is guarded.
