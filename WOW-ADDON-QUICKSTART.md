@@ -599,6 +599,14 @@ where it exists) before using it as a key, comparing it or splitting it.
   - Minimize: a title-bar button 4 px left of the cog (`research/OPTIONS-MENUS.md`) that hides the body, sets the
     frame's height to the title bar's and flips to a restore glyph; a second click brings the body back. Save the
     state per window. Item Sniper's `Windows.lua` (section 16) collapses its windows this way.
+  - **Never minimize by clipping (`SetClipsChildren`).** [game, Item Sniper 1.106.0 and again Crafting Buddy 0.12.6]
+    Turning `f:SetClipsChildren(true)` on to fold a window and off to restore it can leave the window clipped to
+    a strip where the title bar was: restored, it shows only a sliver until it is closed and opened again (or
+    stays so). Instead hide every child and region except the title bar's (title, X, cog, the minimize button,
+    the solid fill), keep a short `OnUpdate` sweep (0.1 s) while folded that hides whatever the window's own code
+    shows meanwhile (a list repainting rows), and on restore show them again and run the window's redraw so rows
+    it does not need are hidden again. Worked example: `UI.Minimize` in crafting_buddy `UI.lua`; Item Sniper
+    `Windows.lua` (Hold/Release) does the same more thoroughly.
   - **Stacking: the window in front hides the ones behind it.** Seen in game (Crafting Buddy 0.11.0, 2026-12-17):
     several windows in the same strata at the same frame level drew their rows into each other, and a
     semi-transparent backdrop (`UI-DialogBox-Background-Dark` at alpha 0.92) let the text behind show through. The
