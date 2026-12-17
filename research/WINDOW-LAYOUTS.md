@@ -31,5 +31,10 @@ but not a load. [sim] (Item Sniper 1.155.0, its tests; the owner uses Save and L
 The default layout (2) applies when the context's "show" event comes (`AUCTION_HOUSE_SHOW`, `MAIL_SHOW`,
 `MERCHANT_SHOW`, `TRADE_SKILL_SHOW`) and the addon is not paused (`research/OFF-SWITCH.md`): load the layout, then
 let the windows that open at that place by themselves open as usual. Applying it a second time while the place
-is already open does nothing. Not yet built in any addon as of 17 Dec 2026 [unverified]: Item Sniper has Save and
-Load layout but no default per context; Crafting Buddy remembers each window's place but has no named layouts.
+is already open does nothing. Built 17 Dec 2026 [sim, tests only, not yet seen in game]: Item Sniper 1.167.0
+(`ItemSniper/Windows.lua`, "Default layouts": places `ah`, `mail`, `vendor`; AH/Mail/Vendor buttons on each row of
+Windows > Load layout, `/snipe layout default <name> [place]`) and Crafting Buddy 0.25.0 (`CraftingBuddy/Layouts.lua`:
+places `ah`, `prof`; a Layouts window with Save, a row per layout with AH/Prof buttons, `/cb layout ...`). Both
+apply the default once per opening and reset on the place's "closed" event. A caution from the Item Sniper build: a
+helper named `Win.place` collided with an existing function of that name and broke the Windows menu (fixed in
+1.167.1); give layout helpers names of their own.
