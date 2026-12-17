@@ -312,6 +312,11 @@ end
   - After that: `RefreshCommoditySearchResults(itemID)` or `RefreshItemSearchResults(itemKey)`. `SendSearchQuery`
     on a key the client already holds may answer from cache. **`Refresh*` is the call that goes back to the
     server.**
+  - **Refresh only what `C_AuctionHouse.HasSearchResults(itemKey)` says is held.** Having searched an item once
+    is not enough: once anything else was searched (your own reader, another addon, the player), a refresh of the
+    old item got no answer at all, and an addon that waited for its rows waited for good (Crafting Buddy 0.12.1,
+    Wool Cloth) [game]. Item Sniper checks `HasSearchResults` first and searches otherwise [source]. Also give every
+    read a timeout: no answer in a few seconds, send a fresh `SendSearchQuery` and move on after a second miss.
   - `sorts = { { sortOrder = Enum.AuctionHouseSortOrder.Price, reverseSort = false } }`.
 - **Reading commodity rows:**
   - Use `GetNumCommoditySearchResults(itemID)`, then `GetCommoditySearchResultInfo(itemID, i)`. Fields:
