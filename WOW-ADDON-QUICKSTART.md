@@ -6,7 +6,7 @@ API rules that are not obvious, auction house and mailbox behaviour measured in 
 (tests, versions, releases) that held up. When an addon project learns something general about the client or
 its API, it goes here, with the same tags (see `README.md`).
 
-**Seven rules from the owner, for every addon and every chat:**
+**Ten rules from the owner, for every addon and every chat:**
 - **This game is World of Warcraft: Forever, not WoW Classic.** Its items are vanilla-era, but its client and API
   are Forever's (interface 16001, the modern `C_AuctionHouse`). Do not search for, read, cite or reason from Classic
   documentation, Classic forum posts, Classic addon guides or TradeSkillMaster's Classic data. Go by this file, the
@@ -21,6 +21,10 @@ its API, it goes here, with the same tags (see `README.md`).
   default) in the settings, in both places like every other option; turning it off hides the button at once and
   the choice is saved. Build the button as in section 11's "Minimap button" note; the options code in
   `research/OPTIONS-MENUS.md` already carries the checkbox. The owner's call, 17 Dec 2026.
+- **Every window can always be dragged and minimized.** Every window an addon opens (main window, settings window,
+  any pop-up or list) can be dragged by its title bar and has a minimize button that collapses it to the title bar
+  and back. Both the position and the minimized state are saved, and no setting turns either off. Section 11's
+  "Draggable, minimizable windows" note says how. The owner's call, 17 Dec 2026.
 - **Every addon shows its version in its settings window, and only there** (at the top, e.g. "My Addon v1.2.0"),
   not on the main window. Read it from the `.toc` so it never goes stale (section 2).
 - **GitHub is the source of truth for every addon.** Work in the addon's repository, push to `main`, then deploy
@@ -554,6 +558,13 @@ where it exists) before using it as a key, comparing it or splitting it.
   centred; lay out one rotated line per `FontString` instead. See `research/ROTATED-TEXT.md` [game, 1.60.1].
 - **Long one-line text:** `fs:SetWordWrap(false)` cuts it at the frame's edge. Put the whole text in a tooltip on
   a mouse-enabled frame over it.
+- **Draggable, minimizable windows** (every window, the owner's rule):
+  - Drag: `f:SetMovable(true)`, `f:EnableMouse(true)`, `f:SetClampedToScreen(true)`, and on the title bar
+    `RegisterForDrag("LeftButton")` with `OnDragStart` calling `f:StartMoving()` and `OnDragStop` calling
+    `f:StopMovingOrSizing()`, then saving `f:GetPoint()` in the saved variables and restoring it on load.
+  - Minimize: a title-bar button 4 px left of the cog (`research/OPTIONS-MENUS.md`) that hides the body, sets the
+    frame's height to the title bar's and flips to a restore glyph; a second click brings the body back. Save the
+    state per window. Item Sniper's `Windows.lua` (section 16) collapses its windows this way.
 - **Minimap button** (every addon has one, with a "Show minimap button" option; the layout LibDBIcon and every
   other button uses):
   - A 31x31 button, strata `MEDIUM`, level 8.
@@ -662,7 +673,7 @@ To use it for another addon:
   entry's "Build" line links the zip of its commit
   (`https://github.com/<owner>/<repo>/archive/<hash>.zip`).
 - **Working with Claude chats** (`templates/CLAUDE-TEMPLATE.md` in this repository is the file to copy; Item Sniper's [`CLAUDE.md`](https://github.com/usshadowop/item_sniper/blob/main/CLAUDE.md) is it filled in):
-  - A `CLAUDE.md` at the top of the repository with the owner's rules (the seven at the top of this file, versions,
+  - A `CLAUDE.md` at the top of the repository with the owner's rules (the ten at the top of this file, versions,
     tests, speed) that sends every chat to this repository first. Every chat reads it by itself.
   - A map of the code ([`docs/CODE-OVERVIEW.md`](https://github.com/usshadowop/item_sniper/blob/main/docs/CODE-OVERVIEW.md)), where the last chat left off
     ([`docs/HANDOFF.md`](https://github.com/usshadowop/item_sniper/blob/main/docs/HANDOFF.md)), and ideas kept for later ([`docs/LATER.md`](https://github.com/usshadowop/item_sniper/blob/main/docs/LATER.md)).
