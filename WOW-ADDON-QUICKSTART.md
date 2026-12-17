@@ -603,9 +603,15 @@ where it exists) before using it as a key, comparing it or splitting it.
     Turning `f:SetClipsChildren(true)` on to fold a window and off to restore it can leave the window clipped to
     a strip where the title bar was: restored, it shows only a sliver until it is closed and opened again (or
     stays so). Instead hide every child and region except the title bar's (title, X, cog, the minimize button,
-    the solid fill), keep a short `OnUpdate` sweep (0.1 s) while folded that hides whatever the window's own code
-    shows meanwhile (a list repainting rows), and on restore show them again and run the window's redraw so rows
-    it does not need are hidden again. Worked example: `UI.Minimize` in crafting_buddy `UI.lua`; Item Sniper
+    the solid fill), and on restore show them again and run the window's redraw so rows it does not need are
+    hidden again.
+  - **A folded window must not blink.** [game, Crafting Buddy 0.12.7 to 0.22.0, 2026-12-17] A sweep alone (an
+    `OnUpdate` every 0.1 s that hides what the window's code shows meanwhile) is not enough: every redraw (after
+    each craft, on a 1-2 s timer at the auction house) calls `Show` on rows and texts, and they flash in until the
+    next sweep. While folded, also replace `Show` on each hidden child and region with a do-nothing function
+    (`obj.Show = NOSHOW`, an instance field over the widget's method), and on restore remove it (`obj.Show = nil`)
+    before showing them again. Keep the sweep for children created while folded. [the blink: game; the fix:
+    sim, not yet seen in game] Worked example: `UI.Minimize` in crafting_buddy `UI.lua`; Item Sniper
     `Windows.lua` (Hold/Release) does the same more thoroughly.
   - **Stacking: the window in front hides the ones behind it.** Seen in game (Crafting Buddy 0.11.0, 2026-12-17):
     several windows in the same strata at the same frame level drew their rows into each other, and a
