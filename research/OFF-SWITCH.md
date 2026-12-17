@@ -67,8 +67,10 @@ drop-in file (replace `MyAddon` / `MyAddonDB`); what it does not do is the sweep
    fake client and checks that an event, a timer, a key press and a window open do nothing, that a "closed" event
    gets through, and that resuming brings the windows back.
 
-Worked examples: Item Sniper 1.166.0 (`ItemSniper/Pause.lua`, 46 files swept) and Crafting Buddy 0.16.0
-(`CraftingBuddy/Core.lua`, "Pause"). Both [sim]: the owner has not yet tried them in game.
+Worked examples: Item Sniper 1.166.0 (`ItemSniper/Pause.lua`, 46 files swept), Crafting Buddy 0.16.0
+(`CraftingBuddy/Core.lua`, "Pause") and AH Cold Call 0.4.0 (`AHColdCall/Pause.lua`; an addon with one central
+dispatcher, `CC.On`, so the guard sits there and only its button, a deep-scan `OnUpdate`, a `hooksecurefunc` and the
+panel needed their own). All [sim]: the owner has not yet tried them in game.
 
 ## Open questions
 
