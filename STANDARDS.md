@@ -1,0 +1,30 @@
+# Standards and guidelines, in order
+
+The running list of what the owner has decided every addon should do, one numbered entry per decision, newest
+last. **Each addon repository keeps a marker of how far it has read this list** (its `CLAUDE.md`, "Notes read up
+to: S<n>"). A chat starting on an addon compares the marker with the newest number here, lists the entries the
+addon has not seen to the owner, and asks which to adopt **before changing anything**; then moves the marker.
+Adopting is the owner's call every time: an entry here is a standard, not an order to every addon at once.
+
+Whoever adds a rule, a standard or a guideline to this repository adds its entry here in the same commit
+(`CLAUDE.md`). An entry says: the date, the rule in one line, where to read it, and which addons had it when the
+entry was written. A change to a rule gets a new entry that names the one it replaces. The commit list
+(`git log --oneline`) is the finer record of what changed when.
+
+| # | Date | The rule, in one line | Read | Had it then |
+|---|---|---|---|---|
+| S1 | 2026-12-11 | The game is World of Warcraft: Forever, not Classic: no Classic sources, ever. | `README.md`, top | all |
+| S2 | 2026-12-11 | Never the whisper sound (`SOUNDKIT.TELL_MESSAGE`); the tests fail on it. | `templates/CLAUDE-TEMPLATE.md` | Item Sniper |
+| S3 | 2026-12-11 | Every change to an addon raises its version and gets a plain-words changelog entry with a Build zip link. | `WOW-ADDON-QUICKSTART.md` §17 | Item Sniper |
+| S4 | 2026-12-11 | Headless tests against the fake client before every push. | `WOW-ADDON-QUICKSTART.md` §15 | Item Sniper |
+| S5 | 2026-12-13 | Options in two places: a cog by the X opening the addon's own settings window, and a page under Options > AddOns. 2026-12-14: both show the same options, order and sections, a "?" help icon by every option, the yellow gear `assets/Gear.tga`. | `research/OPTIONS-MENUS.md` | Item Sniper 1.159.0, Ench Seller Helper, My Little Library |
+| S6 | 2026-12-13 | Routine sub-work goes to Haiku or Sonnet subagents; long browser lookups as one in-page script. | `templates/CLAUDE-TEMPLATE.md` | (a way of working) |
+| S7 | 2026-12-14 | The version is shown in the settings window only, at its top, read from the `.toc`. (Replaces the 2026-12-14 rule of showing it on the main window.) | `research/OPTIONS-MENUS.md` §1 | Item Sniper, Crafting Buddy |
+| S8 | 2026-12-14 | GitHub is the source of truth: push to `main`, then deploy a copy to `G:\My Drive\Wow Add Ons\<Addon>`; never edit the live folder and back-port. | `templates/CLAUDE-TEMPLATE.md` | Item Sniper, Crafting Buddy |
+| S9 | 2026-12-17 | A minimap button with a "Show minimap button" option (on by default) in both options places. | `templates/CLAUDE-TEMPLATE.md` | Item Sniper, Crafting Buddy |
+| S10 | 2026-12-17 | Always push the newest version without asking and give the `main.zip` link; release zips stay out of the Drive folder. | `templates/CLAUDE-TEMPLATE.md` | Item Sniper, Crafting Buddy |
+| S11 | 2026-12-17 | Every window can always be dragged and minimized to its title bar; place and state saved. | `templates/CLAUDE-TEMPLATE.md`, `WOW-ADDON-QUICKSTART.md` §11 | Item Sniper, Crafting Buddy |
+| S12 | 2026-12-17 | The window opened or clicked last is in front, and windows are opaque (no rows showing through). | `WOW-ADDON-QUICKSTART.md` §11 | Crafting Buddy 0.11.1 |
+| S13 | 2026-12-17 | A Pause switch, first in the settings and `/addon pause`: the whole addon off, no window opens, without the AddOns list and without a /reload; the settings stay within reach. | `research/OFF-SWITCH.md`, `templates/Pause.lua` | Item Sniper 1.166.0, Crafting Buddy 0.16.0 |
+| S14 | 2026-12-17 | An addon with several windows has Save layout / Load layout by name, and a Default layout per context (the auction house for an auction house addon) that opens and places its windows by itself when that place opens. | `research/WINDOW-LAYOUTS.md` | Save/Load: Item Sniper 1.155.0. Default per context: none yet |
+| S15 | 2026-12-17 | This list, and the marker: every addon's `CLAUDE.md` says how far it has read (`Notes read up to: S<n>`); a chat lists the newer entries to the owner and asks before adopting any; a new rule here gets an entry in the same commit. | this file, `templates/CLAUDE-TEMPLATE.md` | Item Sniper, Crafting Buddy |

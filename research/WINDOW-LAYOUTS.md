@@ -1,0 +1,35 @@
+# Window layouts: Save layout, and a Default layout that opens by itself
+
+**The owner's standard for every addon with more than one window** (17 Dec 2026; standard S14 in `STANDARDS.md`).
+
+1. **Save layout.** The player arranges the addon's windows (which are open, where each stands, minimized or not)
+   and saves that under a name. **Load layout** puts every window back where the layout has it, opens the windows
+   it had open and closes the ones it had closed. Any number of named layouts; delete one by name.
+2. **Default layout.** One saved layout can be marked the default **for a context**: the place where the addon
+   does its work. For an auction house addon the context is the auction house: when the auction house window
+   opens, the addon opens the windows of its default layout and places them as saved, by itself. Other contexts
+   are the mailbox, a vendor, a profession window, or "the addon's main window opens" for an addon with no such
+   place. A context with no default layout does nothing new: the windows stay as they were left.
+3. **Where it lives.** In the Windows menu (or wherever the addon lists its windows): Save layout, Load layout
+   (the saved names, the default marked), a "Default at <context>" choice beside each name, and Delete. Slash words
+   for the same: `/myaddon layout save|load|delete <name>`, `/myaddon layout default <name> [context]`. Saved in
+   the addon's settings table, so it holds over a /reload and on every character.
+
+Saved shape (Item Sniper 1.155.0, the worked example of 1 and 3; `ItemSniper/Windows.lua`, "Layouts"):
+
+```lua
+MyAddonDB.layouts[name] = { pos = { [frameName] = { left, top } }, open = { [frameName] = true } }
+MyAddonDB.layout = name            -- the layout last saved or loaded, offered when Save asks for a name
+MyAddonDB.defaultLayout = { auctionHouse = name }   -- (2) the default per context
+```
+
+Saving takes an open window where it stands and a closed one where it is remembered. Loading moves every window
+to its place (remembered, as a drag would be), opens the ones that were open and closes the ones that were not; the
+main window is moved but neither opened nor closed. A "lock windows" option, where the addon has one, stops drags
+but not a load. [sim] (Item Sniper 1.155.0, its tests; the owner uses Save and Load layout in game [game, 1.155.0+].)
+
+The default layout (2) applies when the context's "show" event comes (`AUCTION_HOUSE_SHOW`, `MAIL_SHOW`,
+`MERCHANT_SHOW`, `TRADE_SKILL_SHOW`) and the addon is not paused (`research/OFF-SWITCH.md`): load the layout, then
+let the windows that open at that place by themselves open as usual. Applying it a second time while the place
+is already open does nothing. Not yet built in any addon as of 17 Dec 2026 [unverified]: Item Sniper has Save and
+Load layout but no default per context; Crafting Buddy remembers each window's place but has no named layouts.
