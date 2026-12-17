@@ -18,6 +18,10 @@ first. `README.md` says what is here and how addon projects use it.
 - **Keep files readable in one sitting.** A new large subject gets its own file under `research/`, listed in the
   README's table.
 - Plain words, written for the owner. No versions or changelog: this repository ships nothing.
+- **Every new rule, standard or guideline gets a numbered entry in `STANDARDS.md` in the same commit** (date, the
+  rule in one line, where to read it, which addons had it). A change to a rule is a new entry naming the one it
+  replaces. Findings about the client (an API's behaviour, a quirk) are not standards and get no entry: the commit
+  subject records them.
 
 ## Workflow
 

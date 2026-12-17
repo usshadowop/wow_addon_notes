@@ -17,11 +17,14 @@ documentation, Classic forums, Classic addon guides or TradeSkillMaster's Classi
 | [`research/PROFESSIONS.md`](research/PROFESSIONS.md) | Before touching a profession window: reading recipes (`C_TradeSkillUI`), skill-up difficulty and icons, craftable counts, and the character's profession list without a window. |
 | [`research/ITEM-TEXT-AND-MAP-PINS.md`](research/ITEM-TEXT-AND-MAP-PINS.md) | Before reading books, plaques or letters (`ITEM_TEXT_*`), or putting pins on the world map (MapCanvas data providers, `C_Map`). |
 | [`research/GAME-DATA-SOURCES.md`](research/GAME-DATA-SOURCES.md) | Before pulling item, object or book data from the web: wago.tools' copy of the client tables (DB2), Wowhead's Forever pages, and how each treats scripts. |
+| [`STANDARDS.md`](STANDARDS.md) | **At the start of every chat on an addon:** the numbered, dated list of the owner's standards; compare it with the addon's "Notes read up to" marker, tell the owner what is new, ask before adopting. |
+| [`research/OFF-SWITCH.md`](research/OFF-SWITCH.md) | Before building any addon: the Pause switch every addon has (the whole addon off without the AddOns list or a /reload), what it stops, what it lets through, and the test that keeps every handler guarded. `templates/Pause.lua` is the drop-in file. |
+| [`research/WINDOW-LAYOUTS.md`](research/WINDOW-LAYOUTS.md) | Before an addon has a second window: Save layout / Load layout by name, and a Default layout per context (the auction house, say) that opens and places the windows by itself. |
 | [`research/OPTIONS-MENUS.md`](research/OPTIONS-MENUS.md) | Before building any addon's window or settings: the owner's standard of a cog by the X that opens the addon's own settings window, plus a page under Options > AddOns with the same settings, and how to build both with Forever's `Settings` API. |
 | [`research/ROTATED-TEXT.md`](research/ROTATED-TEXT.md) | Before turning text on its side (a book spine, a vertical label): why a wrapped rotated `FontString` cannot be centred, and the line-by-line way that can. |
 | [`research/TARGET-AND-PING.md`](research/TARGET-AND-PING.md) | Before helping the user find another player: targeting from a secure button, raid markers, `/ping`, surnames, and how to tell whether a ping went out. |
 | [`assets/`](assets) | Shared art for every addon: `Gear.tga`, the owner's yellow gear for the options cog (copy it into each addon as `media\Gear.tga`), its preview `Gear.png`, and `make_gear.py`, which draws it. |
-| [`templates/CLAUDE-TEMPLATE.md`](templates/CLAUDE-TEMPLATE.md) | When starting a new addon repository: copy it to the new repository's `CLAUDE.md` and fill in the blanks. |
+| [`templates/CLAUDE-TEMPLATE.md`](templates/CLAUDE-TEMPLATE.md) | When starting a new addon repository: copy it to the new repository's `CLAUDE.md` and fill in the blanks. `templates/Pause.lua` is the off switch to drop into an addon. |
 | [`CLAUDE.md`](CLAUDE.md) | Rules for chats that change this repository. |
 
 Add a file under `research/` for each large subject (the mailbox, a profession window, a UI library) rather than
@@ -33,12 +36,15 @@ growing the quick start past what one chat can read in a sitting.
    For a Claude project: Project settings > Resources > add `usshadowop/wow_addon_notes`.
 2. **Point the addon's `CLAUDE.md` at it.** The template does this: the first step of any addon work is to read
    `WOW-ADDON-QUICKSTART.md` here, and the research file for the area being touched.
-   It also carries the owner's standing rules for every chat (Forever not Classic, no whisper sound, options in
+   It also carries the owner's standing rules for every chat (Forever not Classic, no whisper sound, a Pause switch, saved and default window layouts, options in
    two places that match exactly, with a "?" help icon by every option, a minimap button the player can show or hide, every window draggable and minimizable, the version in the settings window only, GitHub as the source of truth with deploys copied to the PC, every change pushed at once with the `main.zip` link given, release zips kept out of the Drive folder, routine work handed to Haiku or Sonnet subagents to save tokens).
 3. **Commit new general findings back here**, in the same chat that learned them, with a confidence tag. If a
    finding corrects something written here, change the text rather than add a second version of it, and name the
    client build it was seen on.
-4. **Keep the addon's own detail in the addon's repository.** What belongs here is true for any addon on this
+4. **Keep up with the standards.** `STANDARDS.md` numbers every rule the owner has set. The addon's `CLAUDE.md`
+   carries `Notes read up to: S<n>`; a chat compares the two at its start, lists what is new to the owner, and
+   adopts nothing without the owner's yes; then moves the marker. (The owner's rule, 17 Dec 2026.)
+5. **Keep the addon's own detail in the addon's repository.** What belongs here is true for any addon on this
    client: an API's real behaviour, a client quirk, a way of working. What a particular addon does with it (its
    commands, its settings, its code map) stays with that addon.
 

@@ -18,6 +18,13 @@
    match the newest `main`. Do it again before each of those steps: other chats move `main` while you work. When
    you tell the owner what you looked at, name the version.
 
+4. **Check the standards list.** `STANDARDS.md` in `wow_addon_notes` numbers every rule the owner has set. This
+   repository has read it up to the marker below. If the list has newer entries, tell the owner what they are in
+   one line each and ask which to adopt here; change nothing for them until the owner says so. Then move the
+   marker (a documentation-only commit).
+
+   **Notes read up to: S<n> (<date>).**
+
 `docs/CODE-OVERVIEW.md` maps the code (files, saved data, main flows). `docs/HANDOFF.md` is where the last chat
 left off. A chat that ends a stretch of work brings it up to date.
 
@@ -41,6 +48,12 @@ left off. A chat that ends a stretch of work brings it up to date.
   options places; turning it off hides the button at once and is saved.
 - **Every window can always be dragged and minimized:** drag by the title bar, a minimize button that collapses
   it to the title bar; position and minimized state saved; never optional.
+- **A Pause switch**, the first option in the settings and `/<cmd> pause`: the whole addon off (no events, ticks,
+  keys, hooks or windows) without the AddOns list and without a /reload; the settings stay within reach. See
+  `research/OFF-SWITCH.md` and `templates/Pause.lua` in `wow_addon_notes`; the tests check every handler is guarded.
+- **Save layout and a Default layout** when the addon has more than one window: layouts by name, and a default per
+  context (the auction house for an auction house addon) that opens and places the windows by itself when that
+  place opens. See `research/WINDOW-LAYOUTS.md`.
 - **Show the version in the settings window only**, at its top, not on the main window. Read it from the `.toc`
   with `C_AddOns.GetAddOnMetadata` so it always matches the build.
 - **This GitHub repository is the source of truth.** Work here, push to `main`, then deploy (copy) `<AddonName>/`
