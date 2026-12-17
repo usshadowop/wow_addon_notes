@@ -24,7 +24,8 @@ its API, it goes here, with the same tags (see `README.md`).
 - **Every window can always be dragged and minimized.** Every window an addon opens (main window, settings window,
   any pop-up or list) can be dragged by its title bar and has a minimize button that collapses it to the title bar
   and back. Both the position and the minimized state are saved, and no setting turns either off. Section 11's
-  "Draggable, minimizable windows" note says how. The owner's call, 17 Dec 2026.
+  "Draggable, minimizable windows" note says how. The window opened or clicked last comes to the front, with a
+  solid background, so nothing behind it shows through (same note, "Stacking"). The owner's call, 17 Dec 2026.
 - **Every addon shows its version in its settings window, and only there** (at the top, e.g. "My Addon v1.2.0"),
   not on the main window. Read it from the `.toc` so it never goes stale (section 2).
 - **GitHub is the source of truth for every addon.** Work in the addon's repository, push to `main`, then deploy
