@@ -53,6 +53,10 @@ What the Forever client hands an addon about recipes and professions, learned bu
   repeat [unverified: inferred, not traced]. Keep a record of the batch you started (id, count), count its
   `UNIT_SPELLCAST_SUCCEEDED`, end it on `UNIT_SPELLCAST_INTERRUPTED` / `_FAILED` or after a few seconds with no cast,
   and ignore presses until then. Set the record *before* calling `CraftRecipe`, in case the events fire during it.
+- **Auction house buying and posting do not stop a craft.** Confirmed in game by the owner (Crafting Buddy 0.14.0,
+  2026-12-17): a commodity purchase and a post went through while a `CraftRecipe` batch was casting, and the batch
+  went on. [game] So an addon can buy and post during a batch; it only must not start another craft until the
+  batch is done (above).
 
 ## Your professions, without a window
 
