@@ -141,6 +141,15 @@ SlashCmdList.MYADDON = function(msg) --[[ parse msg ]] end
 
 - A newer build fills in settings an older one did not save, and an older build ignores keys it does not know.
   So adding a setting never breaks anyone. Renaming one or changing what a value means needs a migration step.
+- **Check every saved setting on load, not only fill in the missing ones.** Keep one list of options with their
+  kind (tick box, number, gold, text) and limits, and at `ADDON_LOADED` walk it: read a number saved as text as
+  a number, bring a value inside its limits, and put anything that cannot be read back to its default. A value
+  saved by an older build (minutes where seconds are now wanted, a string where a number is) then mends itself
+  instead of quietly doing the wrong thing. Worked example: `CB.CheckSettings` in crafting_buddy `Core.lua`. [sim]
+- **A filter must say when it is not applied.** If something stays listed in spite of a filter (Crafting Buddy keeps
+  ticked recipes in view so the queue is never hidden), mark it on the row and say why in its tooltip. Seen in
+  game: a ticked recipe at a loss still listed under "Min profit 10s" looked like a broken filter or a bad saved
+  value. [game]
 - Keep separate saved tables for big or separate data (a scan log, a trace), so the user can delete them on
   their own.
 - `PLAYER_LOGIN` fires after every addon has loaded. Set up the UI from saved settings there.
