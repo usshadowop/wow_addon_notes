@@ -247,6 +247,14 @@ end
   (`Flip.holdScan` in Item Sniper), unless a purchase or a match needs it. A window that needs many requests in a row
   (reading and cancelling your auctions) pauses everything else while it is open. Background readers check that
   nothing else is in flight before they send.
+- **Sharing the gate between two addons** (Crafting Buddy 0.2.0 standing back for Item Sniper): one addon can see
+  every auction house request another addon sends, without any interface between them, with `hooksecurefunc` on
+  the sending functions of `C_AuctionHouse` (`SendBrowseQuery`, `SearchForItemKeys`, `SendSearchQuery`,
+  `RefreshCommoditySearchResults`, `RefreshItemSearchResults`, `QueryOwnedAuctions`, `StartCommoditiesPurchase`,
+  `PlaceBid`, `PostCommodity`, `PostItem`, `CancelAuction`, ...). Set a flag around your own calls so the hook can
+  tell yours from theirs, and stand back for a few seconds after theirs (Crafting Buddy: 3 s). Secure hooks taint
+  nothing. **[sim]** in Crafting Buddy's tests; not yet seen in game **[unverified]**. Worked example:
+  [`Gate.lua`](https://github.com/usshadowop/crafting_buddy/blob/main/CraftingBuddy/Gate.lua).
 - A whole-house browse (`SendBrowseQuery`) and `SearchForItemKeys` both answer through `GetBrowseResults()`. Item
   Sniper treats it as one list that each answer replaces **[unverified]**, and never sends one while the other's
   pages may still arrive.
