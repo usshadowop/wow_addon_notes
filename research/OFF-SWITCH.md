@@ -72,6 +72,49 @@ Worked examples: Item Sniper 1.166.0 (`ItemSniper/Pause.lua`, 46 files swept), C
 dispatcher, `CC.On`, so the guard sits there and only its button, a deep-scan `OnUpdate`, a `hooksecurefunc` and the
 panel needed their own). All [sim]: the owner has not yet tried them in game.
 
+## Asleep: no window open, no auction house, no chat (S20)
+
+**The owner's rule for every addon** (17 Dec 2026, standard S20): **an addon with no window of its own open sends
+nothing to the auction house and says nothing in chat on its own.** It came from Item Sniper's chat spam while he
+used another addon at the auction house with Item Sniper's windows closed: its scroll-wheel binding pressed BUY on
+every tick, tried to post, and said "the auction house is busy" each time another addon held the throttle; a few of
+its readers sent requests with every window closed too. [game, 1.168.0]
+
+What it means, exactly:
+
+- **Open** is shown. A window collapsed to its title bar is open (the owner's decision: what it does goes on, as the
+  Minimize all rule S16 says). The settings window and the minimap button do not count: they hold the switches and do
+  no work.
+- Asleep, the addon sends no auction house request of any kind (no scan, no look, no list of your auctions, no auto
+  post round, no settling of cancels), binds no key or wheel of its own that would act at the auction house, and a
+  bound key that is still pressed does nothing, quietly.
+- Asleep, it prints nothing on its own. It still answers the player's own act: a slash command, an option ticked, and
+  what taking mail shows (a sale recorded, items back). A line is fine at the moment the last window closes if the
+  addon had to stop something ("every window closed: scanning stopped").
+- The first window opened while at the auction house starts whatever the addon starts when the auction house
+  opens (an auto start, a first reading, the wheel binding): the player opening a window there is the same as the
+  house opening with the window already up. The last window closing stops what runs.
+- Pause (S13) is stronger and separate: paused is asleep too, and no window opens.
+
+How to build it (Item Sniper 1.169.0 is the worked example, `Pause.lua` "Awake" and `tests/awake_tests.lua`):
+
+1. One boolean, `MyAddon.awake`, kept true to the windows by a poll a few times a second from an `OnUpdate` the
+   addon already runs (no hooks on every frame's OnShow/OnHide: windows made later would be missed), and refreshed at
+   once where the next moment matters (the auction house opening, Start from a command). Checking twenty frames'
+   `IsShown` four times a second costs nothing measurable (Item Sniper's bench, 1.169.0 against 1.168.0).
+2. On a change: awake → run the auction-house-open work if the house is open; asleep → stop the scan, clear the
+   wheel / key override bindings, drop a request not yet sent.
+3. The readers that ran with every window closed ask `MyAddon.awake` first: one line each. Most readers already need
+   their window (an addon with one central dispatcher and timer list, Crafting Buddy's `CB.On` / `CB.Every`, can gate
+   there once and be done).
+4. Chat: a `Print` that returns while asleep unless the line is inside an "ask" (a counter raised around the slash
+   handler, the option setters and the mail hooks), and a `Say` for the few lines that always speak (login).
+5. The test: 30 s at the auction house with every window closed sends nothing and says nothing; a BUY key or wheel
+   press does nothing; a window opening starts the auto start; the one window that does the work (the selling
+   window) alone reads what it needs; the last window closing stops the scan.
+
+[sim]: Item Sniper 1.169.0's test suite; not yet seen in game.
+
 ## Open questions
 
 - Whether `EnumerateFrames()` is present on Forever (it is in Blizzard's UI code [source]; Item Sniper only uses

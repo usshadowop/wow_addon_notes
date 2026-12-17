@@ -58,6 +58,9 @@ left off. A chat that ends a stretch of work brings it up to date.
 - **A Pause switch**, the first option in the settings and `/<cmd> pause`: the whole addon off (no events, ticks,
   keys, hooks or windows) without the AddOns list and without a /reload; the settings stay within reach. See
   `research/OFF-SWITCH.md` and `templates/Pause.lua` in `wow_addon_notes`; the tests check every handler is guarded.
+- **Asleep with every window closed:** with no window of the addon open (collapsed counts as open; the settings
+  window does not), nothing goes to the auction house, no key or wheel of the addon's acts, and nothing is printed
+  on its own (slash commands, option changes and mail taken still answer). See `research/OFF-SWITCH.md`, "Asleep".
 - **Save layout and a Default layout** when the addon has more than one window: layouts by name, and a default per
   context (the auction house for an auction house addon) that opens and places the windows by itself when that
   place opens. See `research/WINDOW-LAYOUTS.md`.
