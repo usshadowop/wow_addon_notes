@@ -179,6 +179,16 @@ they do nothing. On this client that includes:
 
 `ConfirmCommoditiesPurchase` is **not** restricted, so it can run from the quote event.
 
+**Which call was blocked?** The game's red box ("MyAddon has been blocked from an action only available to the
+Blizzard UI") never names the call. **[doc]** Two events do: `ADDON_ACTION_FORBIDDEN` (addonName, functionName) is
+that box, and `ADDON_ACTION_BLOCKED` (same arguments) is the silent kind. Listen for both and print the function
+name in chat when `addonName` is yours, so the owner can paste it (Crafting Buddy 0.38.0 `Core.lua` does). The
+stack behind it: `/console taintLog 1`, /reload, reproduce, then read `_forever_\Logs\taint.log`; the file does not
+exist until that CVar is set. **[game, Forever, 2026-12-17]** A secure macro button (`SecureActionButtonTemplate`,
+`/cleartarget`, `/targetexact`, `/tm`, `/ping`) aimed at a **vendor NPC** showed that box in Crafting Buddy
+while the same macro aimed at players in Ench Seller Helper never has; the ping itself still went out ("On my way
+to: <vendor>" in chat). Which call it was is not known yet: the chat line above will say.
+
 **[doc]** `C_PartyInfo.InviteUnit(name)` (and `ConfirmInviteUnit`) have **no** `HasRestrictions` in Forever's
 `PartyInfoDocumentation.lua` (only `RequiresValidInviteTarget`), so an addon may invite straight from a chat event
 with no click. Not yet seen working in game; Ench Seller Helper 0.52.0's auto invite is the first to rely on it
