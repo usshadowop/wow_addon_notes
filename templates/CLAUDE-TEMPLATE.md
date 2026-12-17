@@ -30,6 +30,10 @@ left off. A chat that ends a stretch of work brings it up to date.
 
 ## Owner's standing rules
 
+- **Ask before working on another addon.** Each project has one main addon. When the owner asks about a different
+  addon (a screenshot or question about it, a handoff from another project), ask first whether that addon is meant
+  for this project before reading its code, attaching its repository or changing anything: the message may have
+  been posted in the wrong project.
 - **This game is World of Warcraft: Forever, not WoW Classic.** (Interface 16001, the `_forever_` folder, the
   modern `C_AuctionHouse` API.) Its items are vanilla-era, but it is not Classic, Classic Era, Season of Discovery
   or any other Classic flavour. Do not search for, read, cite or reason from Classic documentation, Classic forum
