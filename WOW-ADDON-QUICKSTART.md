@@ -279,8 +279,17 @@ end
   `RefreshCommoditySearchResults`, `RefreshItemSearchResults`, `QueryOwnedAuctions`, `StartCommoditiesPurchase`,
   `PlaceBid`, `PostCommodity`, `PostItem`, `CancelAuction`, ...). Set a flag around your own calls so the hook can
   tell yours from theirs, and stand back for a few seconds after theirs (Crafting Buddy: 3 s). Secure hooks taint
-  nothing. **[sim]** in Crafting Buddy's tests; not yet seen in game **[unverified]**. Worked example:
-  [`Gate.lua`](https://github.com/usshadowop/crafting_buddy/blob/main/CraftingBuddy/Gate.lua).
+  nothing. Worked example: [`Gate.lua`](https://github.com/usshadowop/crafting_buddy/blob/main/CraftingBuddy/Gate.lua).
+  - **[game, Crafting Buddy 0.12.3]** The hook works, and it is too broad for anything the player is waiting on.
+    Another addon may send in the background the whole time the auction house is open, with its windows closed
+    (Item Sniper reads enchanting materials every 15 s, among others [source]). A Buy press that stood back for
+    *any* other request sat on "another addon is using the auction house" press after press.
+  - **Prevention:** stand back for "anyone sent lately" only in your own background work (price readers). A key
+    press, and the reads a press is waiting for, wait only for `IsThrottledMessageSystemReady()` and for the other
+    addon's real scan (ask it, e.g. `ItemSniper.IsScanning()`); never for its background requests.
+  - **Name who you wait for.** In the hook, `debugstack()` holds the caller's file path
+    (`Interface/AddOns/<Folder>/...`): take the first folder that is not yours (`Blizzard_*` is the game's own
+    window) and put it, with the call's name, in the "waiting" message. Then the player can say who it is.
 - A whole-house browse (`SendBrowseQuery`) and `SearchForItemKeys` both answer through `GetBrowseResults()`. Item
   Sniper treats it as one list that each answer replaces **[unverified]**, and never sends one while the other's
   pages may still arrive.
@@ -507,7 +516,17 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
   stack, as a right-click does. **[doc]** It has no `HasRestrictions` in Forever's API documentation; Item Sniper
   still starts selling from a click and sells one stack every quarter second **[unverified in game]**.
 - **Vendor purchases:** `hooksecurefunc("BuyMerchantItem", function(index, qty) ... end)` together with
-  `GetMerchantItemInfo(index)` and `GetMerchantItemID(index)`.
+  `C_MerchantFrame.GetItemInfo(index)` and `GetMerchantItemID(index)`.
+- **Reading a vendor's items: `C_MerchantFrame.GetItemInfo(index)`, never `GetMerchantItemInfo`.** It returns a
+  table: `name`, `texture`, `price` (of one purchase), `stackCount` (units per purchase), `numAvailable` (-1: no
+  limit), `isPurchasable`, `isUsable`, `hasExtendedCost`, `currencyID`, `spellID` [doc, forever branch
+  MerchantFrameDocumentation]. The old global `GetMerchantItemInfo` is still *there* on Forever, so a check like
+  `if GetMerchantItemInfo then` passes, but calling it fails: "attempt to call a nil value" [game, Crafting Buddy
+  0.12.4]. Item Sniper's `Craft.lua` and `Other.lua` still call the old one.
+- **Prevention for any API call:** look it up in the forever branch's `Blizzard_APIDocumentationGenerated` before
+  using it, not in older addons or memory. That a global exists does not prove it works. Prefer the `C_` namespaced
+  call, and guard an old global with `pcall`. Make the fake client match the game: there, `GetMerchantItemInfo`
+  raises the same error, so a test catches any use of it.
 - **Loot, crafting, quest rewards:** read `CHAT_MSG_LOOT` lines with patterns built from the client's globals:
   - Loot: `LOOT_ITEM_SELF`, `LOOT_ITEM_SELF_MULTIPLE`.
   - Pushed items: `LOOT_ITEM_PUSHED_SELF`, `LOOT_ITEM_PUSHED_SELF_MULTIPLE`.
