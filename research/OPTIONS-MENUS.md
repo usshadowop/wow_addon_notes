@@ -1,7 +1,8 @@
 # Options: the cog button, the addon's settings window and the AddOns settings page
 
 **The owner's standard for every addon.** Each addon offers its options in two places, and both show the same
-settings:
+settings. Every addon's settings include a "Show minimap button" checkbox (on by default), as in the examples
+below:
 
 1. **A cog button next to the close X** on the addon's main window. Clicking it opens the **addon's own settings
    window** (the one the addon builds itself) straight away; a second click closes it. Not a drop-down quick menu:

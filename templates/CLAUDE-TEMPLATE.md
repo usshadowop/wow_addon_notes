@@ -37,6 +37,8 @@ left off. A chat that ends a stretch of work brings it up to date.
   `media\Gear.tga`) next to the X on the main window opens the addon's settings window, and the same settings have a
   page under Options > AddOns. The two match exactly (same options, order and sections) and every option has a "?"
   help icon with a hover tooltip. See `research/OPTIONS-MENUS.md` in `wow_addon_notes`.
+- **A minimap button with an option to show or hide it:** a "Show minimap button" checkbox (on by default) in both
+  options places; turning it off hides the button at once and is saved.
 - **Show the version in the settings window only**, at its top, not on the main window. Read it from the `.toc`
   with `C_AddOns.GetAddOnMetadata` so it always matches the build.
 - **This GitHub repository is the source of truth.** Work here, push to `main`, then deploy (copy) `<AddonName>/`
