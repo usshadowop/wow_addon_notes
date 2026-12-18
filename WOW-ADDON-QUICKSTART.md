@@ -619,6 +619,11 @@ where it exists) before using it as a key, comparing it or splitting it.
     list instead: an empty frame shown with the window and hidden with it, whose `OnHide` hides the window when
     `InCombatLockdown()` is false and shows itself again when it is true (so the next Escape after the fight still
     works). Item Sniper's Disenchant window (`EnchantQueue.lua`, 1.170.0) is the worked example [sim].
+  - **Give every named frame a global name of its own.** A second `CreateFrame` with the same name takes over the
+    global, so Escape (which looks windows up by name) hides whatever frame took the name last. In Crafting Buddy
+    0.45.0 a new window named `CraftingBuddyStation` shared the name of the main window's Station filter button.
+    Escape then hid the button for good, and the owner saw the filter vanish [game, Crafting Buddy 0.45.0]. The test:
+    the fake client's `CreateFrame` notes a name that is already taken, and the suite fails on any.
   - The test: every top-level window of the addon is named in `UISpecialFrames` (or has a stand-in), and one
     simulated Escape leaves none shown (`tests/windows_tests.lua` in Item Sniper, "Escape closes every window").
 - **Tooltips:** `GameTooltip:SetOwner(self, "ANCHOR_TOP")`, `:SetText(title, 1, 1, 1, 1, true)` (true = wrap),
