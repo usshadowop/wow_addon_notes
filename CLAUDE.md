@@ -30,9 +30,11 @@ Several chats, in several projects, may change this repository at the same time.
 
 1. `git fetch origin main` and base the branch on `origin/main` (rebase if behind).
 2. Commit, with a subject that says what was learned or changed, e.g. `Mailbox: TakeInboxItem fires BAG_UPDATE_DELAYED
-   once per mail [game, 1.60.1]`.
-3. `git fetch origin main`; if `origin/main` moved, `git rebase origin/main`; push the branch; then fast-forward
-   `main` with `git push origin HEAD:main`. Never force-push `main`. If the push to `main` is rejected, start from
-   step 1.
+   once per mail [game, 1.60.1]`. Keep committing locally as the chat learns more; do not push after each commit
+   (S24: pushes cost free GitHub Actions minutes).
+3. At the end of the session, or when the owner asks for a push: `git fetch origin main`; if `origin/main` moved,
+   `git rebase origin/main`; push the branch; then fast-forward `main` with `git push origin HEAD:main`. Never
+   force-push `main`. If the push to `main` is rejected, start from step 1. Do not end a session with commits that
+   have not reached `main`: the container that holds them does not last.
 
 The owner has approved fast-forwarding `main` this way for this repository.
