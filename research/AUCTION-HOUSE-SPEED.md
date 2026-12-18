@@ -100,6 +100,18 @@ stack (the quote then reaches into dearer listings), and the next look comes too
 *average* is within the price limit keeps the purchase alive at the cost of some units at the ordinary price
 (Snipe Lite 0.10.0, "Grab stacks"; [sim] only so far). Single bait units at the same moment were won.
 
+**Where the time goes in a commodity purchase, and why a whole-stack request loses.** [game, Snipe Lite 0.10.0
+recording of 2026-12-18, 9 minutes on one item, 294 purchase requests, every step timed] From the press to the
+quote: median 0.70 s (0.60 to 0.88; it is the wait for the gate after the look that showed the lot). From the confirm
+to COMMODITY_PURCHASE_SUCCEEDED or _FAILED: 0.93 s median (0.82 to 1.5), the same for one unit and for 148. So a
+purchase started from a look lands about 1.6 s after the look; one whose quote was itself the look lands 0.9 s
+after. Requests for 7 units or more of a cheap stack: 21 sent, none bought. 12 were refused at the quote (the
+stack was already smaller, the total higher) and 9 were quoted at exactly the cheap price, confirmed on the same
+frame and still failed 0.9 s later (148, 127, 111, 36, 20, 20, 12, 10, 7 units). Single units in the same minutes:
+25 bought, 14 failed. The purchase is all or nothing at the quoted total, so a stack that anyone touches between
+quote and execution fails whole. Accepting a dearer average at the quote (see above) does not help against that:
+3 such quotes taken, 3 failed.
+
 ## Not verified in game
 
 - Whether the total listed in a batch answer grows by exactly the size of a new listing and equals the total of
