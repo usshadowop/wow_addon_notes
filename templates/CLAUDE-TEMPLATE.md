@@ -73,6 +73,10 @@ left off. A chat that ends a stretch of work brings it up to date.
   back-port.
 - **Always push the newest version, without asking**, whenever the addon changes, then give the owner the link
   `https://github.com/usshadowop/<repo>/archive/refs/heads/main.zip`.
+- **Ask before altering a feature that already exists.** A change that only adds (a new option, window or command) is
+  pushed at once. A change that would break or alter what the addon already does (how a feature works, how it is opened,
+  what a setting means, what a key or wheel does, a default) is shown to the owner first, in a line or two per feature:
+  what changes and why, and it is not pushed until he says so. The changelog entry names what was altered.
 - **Keep release zips out of the Drive folder.** Cloud chats cannot delete files there, so release and CurseForge
   zips live in the Claude project's files (`/mnt/project-files/`). If old zips are in the Drive folder after a
   deploy, ask the owner to delete them by hand.
