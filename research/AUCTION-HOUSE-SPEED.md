@@ -31,8 +31,16 @@ source before relying on a detail.
   second. With some left, the next request may go about 0.5 s after the answer. With the budget empty, that wait is
   1.0 s two times in three, so exactly one request per second gets through. A purchase request waits the same way,
   so with an empty budget its quote comes about half a second later. Pace routine scanning to about one request per
-  second and keep a reserve for what cannot wait. Item Sniper assumes a budget of 75 and lowers that when the game
-  shows it is smaller **[unverified]**.
+  second and keep a reserve for what cannot wait.
+  How sure each part is: the pace once empty (120 requests in 120 s in every stretch) and the two waits (about
+  0.5 s and 1.0 s after an answer) are **[game]**. The SIZE of the budget is **[unverified]**: it was never
+  measured from a known-full start. One session ran 149 requests before slowing, which with one back a second is
+  about 50; Item Sniper assumes 75 and lowers its estimate from the waits it sees, with 48 as the lowest it will
+  go, so a saved 48 is that floor, not a reading. That one comes back per second is read off the pace when empty,
+  not from a rest. No published number exists for either: the only figure Blizzard gives is the API file's
+  "Search queries are restricted to 100 calls per minute" **[doc]**, which fits the fast pace (a request every
+  0.6 s), not the budget. Snipe Lite's `/sl budget test` (in the item_sniper repository, `SnipeLite/`) measures
+  size, pace when empty and what a 30 s rest brings back; put its result here with **[game]** and the build.
   Where the idea comes from **[general, unchecked for Forever]**: Blizzard's hotfix note for the modern auction
   house of 2020-06-16 (retail, patch 8.3 era) says it "implemented a new system that effectively gives each player
   a 'budget' of AH actions per minute", aimed at addons that "run rapid queries to scan the AH" or "buy and relist
