@@ -77,7 +77,10 @@ left off. A chat that ends a stretch of work brings it up to date.
   asks for a push (any message with "push" in it is the request). Each push on these repositories costs free GitHub
   Actions minutes, so one push per session is the aim. When you do push, push the branch, fast-forward `main`
   (below), and give the owner the link `https://github.com/usshadowop/<repo>/archive/refs/heads/main.zip`. Until
-  then, tell the owner what is committed and waiting, and that a push is one word away.
+  then, tell the owner what is committed and waiting, and that a push is one word away. **The Drive folder does
+  not wait for the push:** after every commit that changes the addon, copy `<AddonName>/` from the local checkout
+  into `G:\My Drive\Wow Add Ons\<AddonName>` at once (replace the old one), so the owner can /reload and test
+  it. GitHub stays the source of truth (S8); only the order changed: commit, deploy, test, push later.
 - **Ask before altering a feature that already exists.** A change that only adds (a new option, window or command) needs
   no word from the owner. A change that would break or alter what the addon already does (how a feature works, how it is opened,
   what a setting means, what a key or wheel does, a default) is shown to the owner first, in a line or two per feature:
