@@ -47,7 +47,19 @@ source before relying on a detail.
   a fully empty budget (few of those waits were long); after 30 s without a request only 23 fast requests in
   16 s. With one back a second the first figure is a size of 71. The last two do not fit a bucket that fills at
   one a second (30 s of rest should bring 30 back), so the refill, or the whole bucket picture, is still open:
-  a limit counted over a longer rolling window would also fit. The reworked test keeps every wait for that.
+  a limit counted over a longer rolling window would also fit.
+  Second run **[game, 2026-12-18, build not noted]**, one commodity refreshed with `RefreshCommoditySearchResults`,
+  every wait between an answer and `AUCTION_HOUSE_THROTTLED_SYSTEM_READY` kept: 525 requests in 421 s (1.25 a
+  second), 30 s of rest, 112 in 91 s, 120 s of rest, 107 in 91 s; 422 waits recorded, all 0.50 to 0.53 s, not one
+  long. So 75 requests a minute for seven minutes cost nothing: the game gives back at least 1.25 a second or
+  holds well over 100, and November's "one a second once empty" does not describe this pace. The first run's
+  slowdown at the same pace was most likely that test's own misreading (an answer that never came is asked again
+  after 1 s, which looked like a long wait). Still open: what happens at the full pace of 0.65 s a request
+  (92 a minute), where November's sessions did slow down after about 150 requests.
+  Two side findings **[game]**: `AUCTION_HOUSE_THROTTLED_SYSTEM_READY` came for only about 57% of the requests
+  (a loop that polls `IsThrottledMessageSystemReady()` every frame caught the rest), so use both; and the waits
+  step by 33 ms, the frame time at 30 frames a second, with a whole request cycle of 0.80 s against 0.65 s:
+  a low or background frame rate costs scan pace directly.
   Where the idea comes from **[general, unchecked for Forever]**: Blizzard's hotfix note for the modern auction
   house of 2020-06-16 (retail, patch 8.3 era) says it "implemented a new system that effectively gives each player
   a 'budget' of AH actions per minute", aimed at addons that "run rapid queries to scan the AH" or "buy and relist
