@@ -33,6 +33,13 @@ source before relying on a detail.
   so with an empty budget its quote comes about half a second later. Pace routine scanning to about one request per
   second and keep a reserve for what cannot wait. Item Sniper assumes a budget of 75 and lowers that when the game
   shows it is smaller **[unverified]**.
+  Where the idea comes from **[general, unchecked for Forever]**: Blizzard's hotfix note for the modern auction
+  house of 2020-06-16 (retail, patch 8.3 era) says it "implemented a new system that effectively gives each player
+  a 'budget' of AH actions per minute", aimed at addons that "run rapid queries to scan the AH" or "buy and relist
+  huge quantities of items", with tuning values that were "a starting point". Blizzard gave no numbers, then or
+  since. This is what players call the "action and query budget" or the rolling per-minute limit. It says nothing
+  the traces above do not: one request back a second is 60 a minute, and the size of the budget has to be measured.
+  (Wowhead news 316474 and Icy Veins carry the note.)
 - **Cadence [game]** send-to-send about 0.58 to 0.65 s: the answer takes about 0.13 to 0.17 s and the gate reopens
   about 0.4 to 0.5 s after it. The often-quoted 0.4 s is auxForever's measurement, not a Blizzard number; show the
   live request rate in the addon so the player can see what their realm allows.
