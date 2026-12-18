@@ -92,6 +92,14 @@ source before relying on a detail.
 - **Partial gold:** if the player's gold does not cover a whole purchase, the server fills what it covers, cheapest
   units first.
 
+**A big cheap stack is taken in pieces by several buyers, so an exact-total purchase loses it.** [game, a 30 s
+screen recording of 2026-12-18, read from stills at 10 a second] 53 Runecloth at 1s33c were listed; about 1.3 s
+later 16 were left and about 1.5 s after that none. A second lot of 46 lasted about 2 s. A purchase that asks for
+the units seen and accepts the quote only at exactly their cost is refused as soon as anyone has taken part of the
+stack (the quote then reaches into dearer listings), and the next look comes too late. Accepting a quote whose
+*average* is within the price limit keeps the purchase alive at the cost of some units at the ordinary price
+(Snipe Lite 0.10.0, "Grab stacks"; [sim] only so far). Single bait units at the same moment were won.
+
 ## Not verified in game
 
 - Whether the total listed in a batch answer grows by exactly the size of a new listing and equals the total of
