@@ -23,6 +23,13 @@ What keeps working while paused, so that the switch stays within reach:
   `pause`, `settings`, `help` and `version` words. Any other command answers one line: "paused. /myaddon pause off
   (or untick Pause in the settings) resumes it." A bare `/myaddon` opens the settings instead of the main window.
 - The minimap button stays, and while paused either click opens the settings (its tooltip says so).
+- **The minimap button** wears a red X over its icon while paused (S23, Jon 2026-12-18), so the minimap says the
+  addon is off without opening anything. No texture file: two bars the addon draws on the button, OVERLAY layer one
+  sublevel under the ring, `SetColorTexture(1, 0.1, 0.1, 0.95)`, 24x4, centred, `SetRotation(math.rad(45))` and
+  `-45`; both hidden until the pause's refresh shows them, and hidden again on resume. Worked example: Item Sniper
+  1.171.0, `ItemSniper/Minimap.lua` (`btn.cross`, shown by `MM.refresh`, which `Pause.set` calls). [sim] in the fake
+  client only so far; not yet seen in game. Any texture's `SetRotation` turns it about its centre [doc, general,
+  unchecked for Forever].
 - The saved value: `paused` is a setting, so a paused addon stays paused over a /reload, and says so in chat at
   login (`PLAYER_ENTERING_WORLD`).
 
