@@ -43,3 +43,11 @@ sniping never gets slower).
 Crafting Buddy `CraftingBuddy/Log.lua` (0.27.0 on; kinds with tick boxes since 0.32.0): `Log.KINDS`, `Log.ORDER`,
 `Log.LABEL`, `Log.HELP`, the `/cb log` window, `CraftingBuddyDB.log`. [sim] as a design; the window has been used
 in game by the owner.
+
+Item Sniper `ItemSniper/Log.lua` (1.174.0): the same shape with sixteen kinds (buy, post, cancel, sale, back, gold,
+vendor, de, ah, mail, command, setting, pause, whisper, error, message), newest at the bottom, a Find box, Export
+into the addon's text window, Clear with a second click. Two choices worth copying: nothing is logged per auction
+house request (the sniper sends several a second; its trace has those), and `Log.add` only marks the window dirty,
+which repaints from its own OnUpdate at most five times a second. The gold kind logs every `PLAYER_MONEY` change
+with the new total ("+1g 23s 45c (now 1,234g)"), which is the cheapest way to meet "all money received". [sim]:
+not yet used in game.
