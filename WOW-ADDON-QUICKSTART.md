@@ -324,6 +324,11 @@ end
     thousands are up. Take the exact key from a batch answer, or build it with the item's level.
   - For gear, the cleared key with `SendSellSearchQuery` lists every random-suffix version, as Blizzard's Sell
     tab does.
+  - **Gear's rows can come after the first answer.** For an item that does not stack, `ITEM_SEARCH_RESULTS_UPDATED`
+    may come with `GetNumItemSearchResults` 0, and the rows follow with `ITEM_SEARCH_RESULTS_ADDED`. Listen to both,
+    and never conclude "none listed" from the first empty answer: wait a few seconds for the rows. [sim, from Item
+    Sniper's fake client; Crafting Buddy's cancel check counted nobody ahead of a Dreamweave Circlet until it waited,
+    game 0.45.3 → fix 0.45.4, fix not yet seen in game]
 - **Batch:** `C_AuctionHouse.SearchForItemKeys(keys, sorts)` takes **up to 100 keys for one throttle slot**.
   - Read the answer at `AUCTION_HOUSE_BROWSE_RESULTS_UPDATED` (also `..._ADDED`) with `GetBrowseResults()`. Each
     row has `itemKey`, `minPrice` and `totalQuantity`: the lowest price and the total listed, nothing more.
