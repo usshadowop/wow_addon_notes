@@ -58,6 +58,11 @@ left off. A chat that ends a stretch of work brings it up to date.
 - **A Pause switch**, the first option in the settings and `/<cmd> pause`: the whole addon off (no events, ticks,
   keys, hooks or windows) without the AddOns list and without a /reload; the settings stay within reach. See
   `research/OFF-SWITCH.md` and `templates/Pause.lua` in `wow_addon_notes`; the tests check every handler is guarded.
+- **A log window (S25):** a Log button on the main window and `/<cmd> log` open a timed record of everything the
+  addon does and everything into or out of it (auction house requests and results, buys, posts, mail and money
+  taken, whispers and chat read or written, settings changed, pause/sleep, errors), one kind per line with tick
+  boxes to filter, saved in the SavedVariables so a chat can read it from the WTF file. See
+  `research/ACTIVITY-LOG.md` in `wow_addon_notes`; Crafting Buddy's `Log.lua` is the worked example.
 - **Escape closes the addon:** every window, the main one too, is in `UISpecialFrames`, so one Escape closes them all
   (and the addon sleeps, below). A window holding a secure button gets a stand-in frame there. Quick start §11, "Escape".
 - **Asleep with every window closed:** with no window of the addon open (collapsed counts as open; the settings
