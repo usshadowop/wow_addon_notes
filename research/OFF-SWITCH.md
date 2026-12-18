@@ -124,6 +124,13 @@ How to build it (Item Sniper 1.169.0 is the worked example, `Pause.lua` "Awake" 
 
 [sim]: Item Sniper 1.169.0's test suite; not yet seen in game.
 
+A second worked example, smaller: Crafting Buddy 0.49.0 (`UI.lua` `CB.Awake`, `Gate.lua`, `tests/asleep_tests.lua`).
+It asks the windows live (no cached flag) wherever it matters, so the auction house opening with a window up works
+at once; refuses every request at the one gate (`G.Busy`/`G.Send`); keeps chat quiet unless the line comes in the
+same frame as the player's own act (`GetTime()` is one value within a frame, so marking the slash handler, the
+option setter, the key handlers and the mail, money, crafting and vendor events with that time needs no counter
+to undo on an error) [sim].
+
 ## Open questions
 
 - Whether `EnumerateFrames()` is present on Forever (it is in Blizzard's UI code [source]; Item Sniper only uses
