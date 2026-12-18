@@ -40,7 +40,14 @@ source before relying on a detail.
   not from a rest. No published number exists for either: the only figure Blizzard gives is the API file's
   "Search queries are restricted to 100 calls per minute" **[doc]**, which fits the fast pace (a request every
   0.6 s), not the budget. Snipe Lite's `/sl budget test` (in the item_sniper repository, `SnipeLite/`) measures
-  size, pace when empty and what a 30 s rest brings back; put its result here with **[game]** and the build.
+  size, pace when empty and what a 30 s rest brings back.
+  First run **[game, 2026-12-18, build not noted]**, 76 keys in one `SearchForItemKeys` request, started after a
+  pause: 345 requests in 274 s (1.26 a second, so a request cycle of 0.79 s, slower than the 0.6 s of a one-item
+  refresh) before two long waits came within three requests; then 1.17 a second over 30 s, which is too fast for
+  a fully empty budget (few of those waits were long); after 30 s without a request only 23 fast requests in
+  16 s. With one back a second the first figure is a size of 71. The last two do not fit a bucket that fills at
+  one a second (30 s of rest should bring 30 back), so the refill, or the whole bucket picture, is still open:
+  a limit counted over a longer rolling window would also fit. The reworked test keeps every wait for that.
   Where the idea comes from **[general, unchecked for Forever]**: Blizzard's hotfix note for the modern auction
   house of 2020-06-16 (retail, patch 8.3 era) says it "implemented a new system that effectively gives each player
   a 'budget' of AH actions per minute", aimed at addons that "run rapid queries to scan the AH" or "buy and relist
