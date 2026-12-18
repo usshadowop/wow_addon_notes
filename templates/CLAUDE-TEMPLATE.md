@@ -58,6 +58,8 @@ left off. A chat that ends a stretch of work brings it up to date.
 - **A Pause switch**, the first option in the settings and `/<cmd> pause`: the whole addon off (no events, ticks,
   keys, hooks or windows) without the AddOns list and without a /reload; the settings stay within reach. See
   `research/OFF-SWITCH.md` and `templates/Pause.lua` in `wow_addon_notes`; the tests check every handler is guarded.
+- **Escape closes the addon:** every window, the main one too, is in `UISpecialFrames`, so one Escape closes them all
+  (and the addon sleeps, below). A window holding a secure button gets a stand-in frame there. Quick start §11, "Escape".
 - **Asleep with every window closed:** with no window of the addon open (collapsed counts as open; the settings
   window does not), nothing goes to the auction house, no key or wheel of the addon's acts, and nothing is printed
   on its own (slash commands, option changes and mail taken still answer). See `research/OFF-SWITCH.md`, "Asleep".

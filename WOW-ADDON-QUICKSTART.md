@@ -603,8 +603,24 @@ where it exists) before using it as a key, comparing it or splitting it.
 - **Options:** a cog by the X opening a pop-up menu (`MenuUtil.CreateContextMenu`), and a page under Options >
   AddOns (`Settings.RegisterVerticalLayoutCategory`, `Settings.RegisterAddOnCategory`). Every addon has both; see
   `research/OPTIONS-MENUS.md`. Forever has no `InterfaceOptions_AddCategory` [source].
-- **Escape closes a window** once its name is in `UISpecialFrames`:
-  `table.insert(UISpecialFrames, "MyAddonFrame")`.
+- **Escape closes the addon** (S21, the owner's rule for every addon): every window the addon has, the main one
+  too, is in `UISpecialFrames` (`table.insert(UISpecialFrames, "MyAddonFrame")`), so one press of Escape closes them
+  all and, by S20, the addon goes to sleep. Escape is how the owner leaves the auction house; what the addon was
+  doing (a scan, a reading) stops with its windows, as the Asleep rule says.
+  - One press hides every shown frame named in `UISpecialFrames` (the game's `CloseSpecialWindows`), not one at a
+    time; each frame's `OnHide` runs [doc, general; sim]. Item Sniper's windows that were in the list closed on
+    Escape in game [game, 1.146.0]. Child frames (a drop-down parented to a window) hide with their parent: only
+    top-level windows (parent `UIParent`) need the entry.
+  - A window that remembers whether it was open (shown again at login) must forget it in `OnHide` too, not only in
+    its X button, or Escape leaves it coming back at the next login. Keep the pause's hiding apart from it (a paused
+    addon hides its windows and brings them back on resume).
+  - A window that holds a **secure button** (one that casts) cannot be in the list: the game would try to hide it in
+    combat and refuse ("blocked from an action only available to the Blizzard UI"). Put a **stand-in** frame in the
+    list instead: an empty frame shown with the window and hidden with it, whose `OnHide` hides the window when
+    `InCombatLockdown()` is false and shows itself again when it is true (so the next Escape after the fight still
+    works). Item Sniper's Disenchant window (`EnchantQueue.lua`, 1.170.0) is the worked example [sim].
+  - The test: every top-level window of the addon is named in `UISpecialFrames` (or has a stand-in), and one
+    simulated Escape leaves none shown (`tests/windows_tests.lua` in Item Sniper, "Escape closes every window").
 - **Tooltips:** `GameTooltip:SetOwner(self, "ANCHOR_TOP")`, `:SetText(title, 1, 1, 1, 1, true)` (true = wrap),
   `:AddLine(text, r, g, b, true)`, `:Show()`, and `GameTooltip:Hide()` in `OnLeave`.
 - **Rotated text:** `FontString:SetRotation(math.pi / 2)` works, but a rotated string that wraps itself cannot be

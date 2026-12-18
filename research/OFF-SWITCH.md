@@ -95,6 +95,8 @@ What it means, exactly:
   opens (an auto start, a first reading, the wheel binding): the player opening a window there is the same as the
   house opening with the window already up. The last window closing stops what runs.
 - Pause (S13) is stronger and separate: paused is asleep too, and no window opens.
+- Escape (S21) is the usual way to get there: every window of the addon is in `UISpecialFrames`, so one press closes
+  them all and the addon sleeps. The owner leaves the auction house with Escape, so a scan ends that way too.
 
 How to build it (Item Sniper 1.169.0 is the worked example, `Pause.lua` "Awake" and `tests/awake_tests.lua`):
 
