@@ -174,6 +174,9 @@ they do nothing. On this client that includes:
 - `C_AuctionHouse.PostCommodity`
 - `C_AuctionHouse.PostItem`
 - `C_AuctionHouse.CancelAuction`
+- `C_PartyInfo.UninviteUnit`, `C_PartyInfo.ConvertToRaid`; `AddTradeMoney`, `SetTradeMoney`, `PickupTradeMoney`
+  (`C_TradeInfo`). `AcceptTrade` is a global the game's Trade button calls [source]; it is not in the generated
+  docs, so treat it as needing a press too [unverified]
 - `C_ChatInfo.SendChatMessage` (all chat a player sends) and `C_Ping.SendMacroPing` (`/ping`); targeting
   (`TargetUnit`) is protected outright and needs a secure button: `research/TARGET-AND-PING.md`
 
@@ -192,7 +195,8 @@ it. So: no `/tm` in a macro aimed at an NPC; target and ping only (`research/TAR
 
 **[doc]** `C_PartyInfo.InviteUnit(name)` (and `ConfirmInviteUnit`) have **no** `HasRestrictions` in Forever's
 `PartyInfoDocumentation.lua` (only `RequiresValidInviteTarget`), so an addon may invite straight from a chat event
-with no click. Not yet seen working in game; Ench Seller Helper 0.52.0's auto invite is the first to rely on it
+with no click. **[doc]** `C_PartyInfo.UninviteUnit` and `ConvertToRaid` **are** `HasRestrictions`: removing a member
+or making a raid needs a key press, click or wheel tick. Invite not yet seen working in game; Ench Seller Helper 0.52.0's auto invite is the first to rely on it
 ([`Invite.lua`](https://github.com/usshadowop/Ench_seller_helper/blob/main/EnchSellerHelper/Invite.lua)). Any
 whisper that follows still needs its own key press or click. `SetPropagateKeyboardInput` is `HasRestrictions` and
 `EnableKeyboard` is protected, so a "send on the next key press anywhere" catch-all frame is not a safe shortcut.
@@ -697,7 +701,8 @@ where it exists) before using it as a key, comparing it or splitting it.
   - Ring `Interface\Minimap\MiniMap-TrackingBorder` 50x50, anchored `TOPLEFT` to the button's `TOPLEFT`.
   - Highlight `Interface\Minimap\UI-Minimap-ZoomButton-Highlight`.
   - Place it by an angle around the minimap and save the angle.
-- **Sounds:** `pcall(PlaySound, SOUNDKIT.RAID_WARNING, "Master")`. Others: `ALARM_CLOCK_WARNING_3`,
+- **Sounds:** `pcall(PlaySound, SOUNDKIT.RAID_WARNING, "Master")`. Others: `PVP_THROUGH_QUEUE` (8459, the
+  battleground "ready" sound) [source], `ALARM_CLOCK_WARNING_3`,
   `LOOT_WINDOW_COIN_SOUND`. **Never use `SOUNDKIT.TELL_MESSAGE`** (the whisper "pst"): it makes the player think
   a whisper came in.
 - **Flash the taskbar icon:** `(C_Client and C_Client.FlashClientIcon or FlashClientIcon)()`.
