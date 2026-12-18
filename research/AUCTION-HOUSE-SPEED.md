@@ -112,6 +112,13 @@ frame and still failed 0.9 s later (148, 127, 111, 36, 20, 20, 12, 10, 7 units).
 quote and execution fails whole. Accepting a dearer average at the quote (see above) does not help against that:
 3 such quotes taken, 3 failed.
 
+**A blind request for 20 units does land stacks.** [game, Snipe Lite 0.10.0 recording of 2026-12-18, about 24
+minutes on one item] Every press asked for 20 units without a look and confirmed on the quote's frame when the
+total was within 20 x the price limit: 1,053 requests (one every 0.70 s, the quote 0.63 s after the press), 35
+quotes within the price, 19 bought (380 units at 3s17c on average, market near 5s), 16 failed 0.9 s later. In the
+same minutes purchases for a lot that a look had shown: 65 sent, 12 bought (61 units). Single cheap units are
+passed over this way (their average with 19 ordinary units is over the limit).
+
 ## Not verified in game
 
 - Whether the total listed in a batch answer grows by exactly the size of a new listing and equals the total of
