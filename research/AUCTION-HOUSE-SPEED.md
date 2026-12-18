@@ -68,6 +68,13 @@ source before relying on a detail.
 - Whether several `PlaceBid` calls in one press all go through.
 - Whether a gamepad stick held down counts as a continuous hardware event.
 - Whether a cancel sent before the game has confirmed the one before always goes through (**[sim]** only).
+- Whether the purchase request can be the poll for one focused commodity **[unverified]**: on a press with nothing
+  matched, `StartCommoditiesPurchase(itemID, n)` (restricted, so it needs the press), read `COMMODITY_PRICE_UPDATED`,
+  confirm on that frame when the total is within the limit, otherwise `CancelCommoditiesPurchase()`. If it works it
+  removes the wait between the answer that shows a lot and the purchase request (0.5 s with budget left, 1.0 s
+  without, plus the quote's 0.15 s). To settle in a trace: whether a cancelled quote costs one request like a
+  search, whether quote after quote is answered at the normal cadence with no error or lock-out, and whether the
+  quote is as fresh as a `Refresh*` answer. It sees one item only, so the other watched items go unchecked meanwhile.
 
 Each has a short in-game experiment: send the request in a trace-enabled build, read the trace. When one is
 settled, move it up into Findings with the **[game]** tag and name the build.
