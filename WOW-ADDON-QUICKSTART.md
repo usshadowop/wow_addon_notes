@@ -329,6 +329,11 @@ end
     and never conclude "none listed" from the first empty answer: wait a few seconds for the rows. [sim, from Item
     Sniper's fake client; Crafting Buddy's cancel check counted nobody ahead of a Dreamweave Circlet until it waited,
     game 0.45.3 → fix 0.45.4, fix not yet seen in game]
+  - **An addon's search of the key the game's window is showing blanks that list.** In the game's Auctions tab, a
+    Crafting Buddy search of the same gear key emptied the list (the first answer has no rows), and hovering it
+    raised `Blizzard_AuctionHouseUtil.lua:53: attempt to index local 'rowData' (a nil value)` [game, Crafting Buddy
+    0.45.4]. While `AuctionHouseFrame.AuctionsFrame` / `ItemBuyFrame` is shown and `HasSearchResults(key)` is true,
+    read the rows the client already holds instead of searching again.
 - **Batch:** `C_AuctionHouse.SearchForItemKeys(keys, sorts)` takes **up to 100 keys for one throttle slot**.
   - Read the answer at `AUCTION_HOUSE_BROWSE_RESULTS_UPDATED` (also `..._ADDED`) with `GetBrowseResults()`. Each
     row has `itemKey`, `minPrice` and `totalQuantity`: the lowest price and the total listed, nothing more.
