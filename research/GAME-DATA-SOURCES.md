@@ -29,3 +29,23 @@ rather than a game tag; claims about what the game's data means carry the usual 
   by itself. Go slowly, or ask the owner.
 - Many Forever objects appear twice, under the old ID ("unchanged") and a new Forever ID ("new"), often at different
   spots. Trust Wowhead's Forever coordinates over the old ones, and the game over both.
+
+## The art of a world object (wanted posters, signs)
+
+Seen while adding wanted posters to My Little Library (2026-12-19, build 1.60.1.71542).
+
+- An addon cannot ask the game for a game object's model or texture. Go through the files instead: Wowhead's
+  `/forever/object=ID` page carries the object's display ID (`data-mv-display-id`, the "View in 3D" button);
+  wago.tools' `GameObjectDisplayInfo` CSV turns the display ID into the model's file ID (`FileDataID`).
+- wago.tools serves any client file by ID: `https://wago.tools/api/casc/<fileID>?download`. A model (`.m2`) is a
+  chunked file (`MD21`, ..., `TXID`); the `TXID` chunk is a list of 32-bit texture file IDs. `/api/files?search=<id or
+  words>` gives file names. It worked from a browser page; the cloud sandbox's network does not reach wago.tools.
+- Object textures are usually atlases (the poster, its wooden board and the post on one sheet), so an addon shows a
+  part of one with `SetTexCoord`. The model's vertices hold the UVs of each part (`vertices` count and offset at
+  bytes 60 and 64 after the `MD20` header; 48 bytes per vertex, the first UV at byte 32).
+- [unverified] `Texture:SetTexture(fileID)` draws a world texture (not under `Interface\`) in Forever. My Little
+  Library 1.2 relies on it for its wanted board
+  ([`Shelf.lua`](https://github.com/usshadowop/my_little_library/blob/main/MyLittleLibrary/Shelf.lua), `FillWanted`).
+- [unverified] With a quest offer open from an object, `UnitGUID("questnpc")` / `UnitGUID("npc")` reads
+  `GameObject-0-<server>-<instance>-<zone>-<objectID>-<spawn>` (it may be secret; see the quick start, section 10).
+- Wowhead's human check tripped again after about 10 object pages at one per 2.5 s; one every 7 s got 28 pages through.
