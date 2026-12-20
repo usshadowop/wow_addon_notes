@@ -188,11 +188,18 @@ Blizzard UI") never names the call. **[doc]** Two events do: `ADDON_ACTION_FORBI
 that box, and `ADDON_ACTION_BLOCKED` (same arguments) is the silent kind. Listen for both and print the function
 name in chat when `addonName` is yours, so the owner can paste it (Crafting Buddy 0.38.0 `Core.lua` does). The
 stack behind it: `/console taintLog 1`, /reload, reproduce, then read `_forever_\Logs\taint.log`; the file does not
-exist until that CVar is set. **[game, Forever, 2026-12-17]** A secure macro button (`SecureActionButtonTemplate`,
-`/cleartarget`, `/targetexact`, `/tm`, `/ping`) aimed at a **vendor NPC** showed that box in Crafting Buddy; the
-chat line named **`SetRaidTarget()`**: the `/tm` raid marker is blocked on a vendor NPC, even from a secure macro
-and with no group, while the target and the ping still went out. On players (Ench Seller Helper) `/tm` never showed
-it. So: no `/tm` in a macro aimed at an NPC; target and ping only (`research/TARGET-AND-PING.md`).
+exist until that CVar is set.
+
+**Never assign a Blizzard global, not even to itself.** **[game, Forever, 2026-12-20]** Crafting Buddy up to 0.49.0
+had `SlashCmdList = SlashCmdList or {}`. That one line taints the game's slash command table, and every macro the
+game runs afterwards looks its commands up there, so **another addon's** secure macro button (Ench Seller Helper's
+Find: `/cleartarget`, `/targetexact`, `/tm`, `/ping` on a player) showed the red box **naming CraftingBuddy**. The box
+names whoever tainted the path, not the addon whose button was clicked. Only add your key
+(`SlashCmdList.MYADDON = ...`); the same goes for `UISpecialFrames`, `StaticPopupDialogs` and any other game table
+(`table.insert` or a key, never `X = X or {}`). Crafting Buddy 0.49.1 fixed it (owner's screenshot; the fix itself
+not yet seen in game). **[unverified]** Crafting Buddy's earlier finding (2026-12-17) that `/tm` on a **vendor NPC**
+is blocked (`SetRaidTarget()` named) was most likely this same taint, not a rule about NPCs; the Vendor finder
+still leaves the star off until that is tried again (`research/TARGET-AND-PING.md`).
 
 **[doc]** `C_PartyInfo.InviteUnit(name)` (and `ConfirmInviteUnit`) have **no** `HasRestrictions` in Forever's
 `PartyInfoDocumentation.lua` (only `RequiresValidInviteTarget`), so an addon may invite straight from a chat event
