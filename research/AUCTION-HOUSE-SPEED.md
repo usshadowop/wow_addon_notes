@@ -119,6 +119,17 @@ quotes within the price, 19 bought (380 units at 3s17c on average, market near 5
 same minutes purchases for a lot that a look had shown: 65 sent, 12 bought (61 units). Single cheap units are
 passed over this way (their average with 19 ordinary units is over the limit).
 
+**A cheap listing says another one is coming, for about 5 seconds.** [game, 1.60.1; Snipe Lite recordings of
+2026-12-18 to 21, 49 minutes on one commodity (Runecloth), listings at or below its vendor price, six cheapest
+rows] 45 times a lot of 1 to 4 cheap units appeared where nothing cheap stood (38 of them a single unit). A
+stack of 5 or more followed within 5 s in 15 cases (33%; chance from the plain rate of 1.9 stacks a minute:
+14%), every one at exactly the first lot's price, 1.4 to 4.9 s later (median 2.6 s), 7 to 126 units (median 28).
+From 5 s on there is nothing left of it: within 45 s 72% against 76% by chance. The same holds after a stack: another within 5 s in 43% of cases
+against 14%. Sellers post in bursts; a single cheap unit is the first lot of one in a third of the cases, and
+nothing tells it from a lure (no seller names on commodities). So a scan that stays on an item after a
+cheap listing is worth about 5 s, not longer, and after a stack as much as after a single unit. Only 16% of the
+cheap stacks had such a small lot ahead of them. One item, one realm, a few evenings: check it again on others.
+
 ## Not verified in game
 
 - Whether the total listed in a batch answer grows by exactly the size of a new listing and equals the total of
