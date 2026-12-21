@@ -278,8 +278,9 @@ end
   gate reopens about 0.4 to 0.5 s after it.
 - **[game]** There is a **budget** behind it (five traces, 3,000 requests). Each request costs one and one comes
   back per second. With some left, the next request may go about 0.5 s after the answer. With the budget empty,
-  that wait is 1.0 s two times in three, so exactly one request per second gets through. Scanning flat out
-  empties it within minutes; after that even a purchase waits the long second. Pace routine scanning to about
+  that wait is 1.0 s two times in three, so exactly one request per second gets through. It holds about 220 to
+  250 when full (`research/AUCTION-HOUSE-SPEED.md`, the third run), so scanning flat out empties it in about
+  seven minutes; after that even a purchase waits the long second. Pace routine scanning to about
   one request per second and keep a reserve for what cannot wait.
 - No event ever pushes other players' new listings. **Seeing a new listing always costs a request.**
 - **[source] The game's own Sell tab greys Create Auction while the gate is closed.** `AuctionHouseSellFrameMixin:CanPostItem`

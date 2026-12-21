@@ -33,8 +33,8 @@ source before relying on a detail.
   so with an empty budget its quote comes about half a second later. Pace routine scanning to about one request per
   second and keep a reserve for what cannot wait.
   How sure each part is: the pace once empty (120 requests in 120 s in every stretch) and the two waits (about
-  0.5 s and 1.0 s after an answer) are **[game]**. The SIZE of the budget is **[unverified]**: it was never
-  measured from a known-full start. One session ran 149 requests before slowing, which with one back a second is
+  0.5 s and 1.0 s after an answer) are **[game]**. The SIZE of the budget is about 220 to 250 **[game]** (the third run
+  below, the only one from a known-full start). One earlier session ran 149 requests before slowing, which with one back a second is
   about 50; Item Sniper assumes 75 and lowers its estimate from the waits it sees, with 48 as the lowest it will
   go, so a saved 48 is that floor, not a reading. That one comes back per second is read off the pace when empty,
   not from a rest. No published number exists for either: the only figure Blizzard gives is the API file's
@@ -54,8 +54,19 @@ source before relying on a detail.
   long. So 75 requests a minute for seven minutes cost nothing: the game gives back at least 1.25 a second or
   holds well over 100, and November's "one a second once empty" does not describe this pace. The first run's
   slowdown at the same pace was most likely that test's own misreading (an answer that never came is asked again
-  after 1 s, which looked like a long wait). Still open: what happens at the full pace of 0.65 s a request
-  (92 a minute), where November's sessions did slow down after about 150 requests.
+  after 1 s, which looked like a long wait).
+  Third run **[game, 1.60.1, 2026-12-21]**, the full pace at last: 140 to 170 frames a second, 74 keys in one
+  `SearchForItemKeys` request, started after hours away from the auction house, every wait kept. 623 requests in
+  407 s (1.53 a second; the wait after an answer 0.40 s, the cycle 0.65 s) before the first long wait; from then
+  on every wait but a few was 1.00 s and 0.9 to 1.0 requests a second got through. After 30 s of rest: 72 fast
+  requests in 50 s, then long waits again. After 120 s of rest: 139 requests in 90 s, not one long wait. One
+  picture fits all three and the second run too: **the bucket holds about 220 to 250 requests and 0.9 to 1.0
+  comes back a second, at rest as well as while scanning** (623 - 407 = 216 at one a second; 30 s of rest gave
+  back 22 to 26; 120 s gave at least the 49 to 56 that run needed; the second run needed only 104 of the bucket).
+  So the refill of one a second stands, 1.25 a second does not (Snipe Lite's own count, started at 1.25, had
+  lowered itself to 1.00 in real sessions), and the size is three times what was assumed: from full, flat-out
+  scanning lasts nearly seven minutes, and every second of rest buys about two seconds of it. The sizes of 50
+  and 71 read earlier came from starts that were not full, or from other addons spending the same budget.
   Two side findings **[game]**: `AUCTION_HOUSE_THROTTLED_SYSTEM_READY` came for only about 57% of the requests
   (a loop that polls `IsThrottledMessageSystemReady()` every frame caught the rest), so use both; and the waits
   step by 33 ms, the frame time at 30 frames a second, with a whole request cycle of 0.80 s against 0.65 s:
