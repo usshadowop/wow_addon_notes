@@ -434,7 +434,9 @@ end
     commodity purchase shows the RIGHT quantity but a STALE item name and total, taken from an earlier purchase:
     three 1-unit Runecloth buys right after 46 Raptor Hide for 91s68c printed as "[Raptor Hide]x1 for 91s68c";
     a Thick Spider's Silk for 6s after 12 Lesser Moonstone for 72s printed as "[Lesser Moonstone]x1 for 72s";
-    three single Small Lustrous Pearls at 2s each after a 3-stack for 6s printed as "x1 for 6s 00c". The addon's
+    three single Small Lustrous Pearls at 2s each after a 3-stack for 6s printed as "x1 for 6s 00c"; four 20-stacks
+    of Runecloth bought at 84s40c each printed as "x20 for 1g 00s" (the total of a quote that was REFUSED just
+    before: the line can carry a cancelled quote's total). The addon's
     log, the gold and the mails (one "Auction won" mail per purchase) showed the real purchases. Count purchases
     and prices from your own events, never from that line.
 - **Gear:** `PlaceBid(auctionID, buyoutAmount)` buys the exact listing. `AUCTION_HOUSE_PURCHASE_COMPLETED(auctionID)`
