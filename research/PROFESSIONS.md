@@ -47,6 +47,12 @@ What the Forever client hands an addon about recipes and professions, learned bu
 - `C_TradeSkillUI.CraftRecipe(recipeSpellID, numCasts, craftingReagents, recipeLevel, orderID, applyConcentration)`
   is documented without a protected flag, so an addon may call it. [doc] Whether it needs the profession window open
   or a hardware event on Forever is not yet tested. [unverified]
+- **Opening a profession from an addon can raise a silent `ADDON_ACTION_BLOCKED` for `UNKNOWN()`.** Seen in game
+  (Crafting Buddy 0.53.0, 2026-12-21): the next-step key opened Enchanting with `C_TradeSkillUI.OpenTradeSkill` while
+  Tailoring had been open; the event named the addon and `UNKNOWN()`, and the window opened and the craft went
+  through anyway. [game] That the refused call is inside Blizzard's own window code, run from the addon's call, is
+  inferred from the timing, not traced. [unverified] Crafting Buddy 0.53.1 logs it as a note within a few seconds of
+  its own open instead of reporting it as an error.
 - **Do not call `CraftRecipe` again while your own batch is still casting.** Seen in game (Crafting Buddy 0.12.7):
   a scroll-wheel button that called `CraftRecipe(id, 33)` on every tick made one Bolt of Woolen Cloth per tick. The
   likely cause is that a call in the short gap between two casts, when `UnitCastingInfo` is nil, stopped the game's
