@@ -596,10 +596,17 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
   whose arguments addons may not read (`canaccessvalue`).
 - **[source]** Forever's UI code never prints "A buyer has been found for your auction of ..." itself
   (`ChatFrameUtil.GetAuctionHouseNotificationText` is defined but unused), so it most likely comes as
-  `CHAT_MSG_SYSTEM`. A won commodity is written with `ChatFrameUtil.AddSystemMessage`, which is
-  `DEFAULT_CHAT_FRAME:AddMessage`. 1.59.1 assumed these are written straight into the windows; not confirmed in game.
-  Item Sniper does both (the filter, and a wrapper on each chat frame's `AddMessage`, put on again if something
-  replaces it); `/snipe chat test` says which way the lines really came.
+  `CHAT_MSG_SYSTEM`. **[source]** The "You won an auction for ..." line for a commodity is the game's own
+  AuctionHouseFrame: on the event `AUCTION_HOUSE_SHOW_COMMODITY_WON_NOTIFICATION` (args: name, quantity) it writes
+  `ERR_AUCTION_COMMODITY_WON_S` with `ChatFrameUtil.AddSystemMessage`, which is `DEFAULT_CHAT_FRAME:AddMessage`
+  (`Blizzard_AuctionHouseFrame.lua`, `AuctionHouseFrameMixin:OnEvent`). That event is in the frame's OnShow list
+  and is unregistered in OnHide, so the line is printed only while the game's auction house window is shown: a
+  notification that arrives after it closed prints nothing, and no addon sees it unless it registers the event
+  itself. **[game, 2026-12-21]** The line is written straight into the window (not a system message): with chat
+  time stamps off it reads "You won an auction for [Raptor Hide]x46 for 91s 68c", and one purchase can print
+  several lines, some repeating the quantity and total. Item Sniper does both (the filter, and a wrapper on each
+  chat frame's `AddMessage`, put on again if something replaces it); `/snipe chat test` says which way the lines
+  really came.
 - **Game text as patterns.** The globals hold format strings: `ERR_AUCTION_SOLD_S`, `ERR_AUCTION_WON_S`,
   `ERR_AUCTION_OUTBID_S`, `ERR_AUCTION_EXPIRED_S`, `ERR_AUCTION_STARTED`, `ERR_AUCTION_REMOVED`, `LOOT_ITEM_*`.
   To turn one into a pattern:
