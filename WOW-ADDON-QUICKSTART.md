@@ -430,6 +430,12 @@ end
     one. Keep a list of open purchases.
   - A purchase is a throttled message: no search goes out while its quote is on the way.
   - Your gold may cover only part; buy what it covers.
+  - **[game, 2026-12-21, two cases]** The chat line "You won an auction for [item]xN for <total>" is not to be
+    trusted for commodities bought one after another: it shows the NEW purchase's quantity with the PREVIOUS
+    purchase's item name and total. 46 Raptor Hide for 91s68c followed by three 1-unit Runecloth buys printed as
+    "[Raptor Hide]x1 for 91s68c" three times; 12 Lesser Moonstone for 72s followed by one Thick Spider's Silk
+    for 6s printed as "[Lesser Moonstone]x1 for 72s". The addon's own log, the gold and the mailbox all showed
+    one purchase each. Count purchases from your own events, never from that line.
 - **Gear:** `PlaceBid(auctionID, buyoutAmount)` buys the exact listing. `AUCTION_HOUSE_PURCHASE_COMPLETED(auctionID)`
   follows.
 - The game's own "won" line for a commodity has name and quantity only (`ERR_AUCTION_COMMODITY_WON_S`).
