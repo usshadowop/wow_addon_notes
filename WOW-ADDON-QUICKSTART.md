@@ -430,12 +430,13 @@ end
     one. Keep a list of open purchases.
   - A purchase is a throttled message: no search goes out while its quote is on the way.
   - Your gold may cover only part; buy what it covers.
-  - **[game, 2026-12-21]** A commodity purchase filled from several sellers' listings brings ONE "Auction won"
-    mail per listing (46 Raptor Hide: mails of 43, 1, 1, 1; 6 Small Lustrous Pearl: 3, 1, 1, 1), and the client
-    prints one "You won an auction for [item]xN for <total>" chat line per mail: N is that listing's units, the
-    total is the WHOLE purchase's. The mails can land seconds apart, each with the coin sound, so the lines look
-    like repeated purchases. They are not: the addon's log, the gold and the mailbox showed one purchase each.
-    Count purchases from your own events, never from those lines.
+  - **[game, 2026-12-21, three cases]** The chat line "You won an auction for [item]xN for <total>" after a
+    commodity purchase shows the RIGHT quantity but a STALE item name and total, taken from an earlier purchase:
+    three 1-unit Runecloth buys right after 46 Raptor Hide for 91s68c printed as "[Raptor Hide]x1 for 91s68c";
+    a Thick Spider's Silk for 6s after 12 Lesser Moonstone for 72s printed as "[Lesser Moonstone]x1 for 72s";
+    three single Small Lustrous Pearls at 2s each after a 3-stack for 6s printed as "x1 for 6s 00c". The addon's
+    log, the gold and the mails (one "Auction won" mail per purchase) showed the real purchases. Count purchases
+    and prices from your own events, never from that line.
 - **Gear:** `PlaceBid(auctionID, buyoutAmount)` buys the exact listing. `AUCTION_HOUSE_PURCHASE_COMPLETED(auctionID)`
   follows.
 - The game's own "won" line for a commodity has name and quantity only (`ERR_AUCTION_COMMODITY_WON_S`).
