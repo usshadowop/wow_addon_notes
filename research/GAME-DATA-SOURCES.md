@@ -13,6 +13,11 @@ rather than a game tag; claims about what the game's data means carry the usual 
 - [unverified] `ItemSparse` (19,403 items for Forever) has `Display_lang` (name), `Description_lang` (flavour text),
   `PageID` (above 0 means readable), `Bonding` (4 = quest), `StartQuestID`, `ExpansionID` and more. `Item` has
   `ClassID` and `SubclassID` (class 12 = quest item).
+- [unverified] Quest-starting items: 560 rows of build 1.60.1.71542's `ItemSparse` have `StartQuestID` set (21 Dec 2026).
+  Many written ones have `PageID` 0 and no `Description_lang`, so a filter on pages or flavour text misses them.
+  [game] The Damp Note (item 16790, quest 6564) is one: its tooltip says "This Item Begins a Quest", and using it
+  opens the quest offer, whose text is the note (Jon's screenshot, 21 Dec 2026, build not noted). Worked example:
+  `tools/gen_items.py` in usshadowop/my_little_library.
 - [unverified] What is not there: `PageText` (the text of books) is kept by the server, not the client; wago answered
   400 for it. Server-spawned game objects (world books, plaques) are not in `GameObjects.db2` either, which holds
   only client-side spawns. Use Wowhead for those.
@@ -39,7 +44,8 @@ Seen while adding wanted posters to My Little Library (2026-12-19, build 1.60.1.
   wago.tools' `GameObjectDisplayInfo` CSV turns the display ID into the model's file ID (`FileDataID`).
 - wago.tools serves any client file by ID: `https://wago.tools/api/casc/<fileID>?download`. A model (`.m2`) is a
   chunked file (`MD21`, ..., `TXID`); the `TXID` chunk is a list of 32-bit texture file IDs. `/api/files?search=<id or
-  words>` gives file names. It worked from a browser page; the cloud sandbox's network does not reach wago.tools.
+  words>` gives file names. It worked from a browser page. A cloud session reaches wago.tools only once the environment's network allowlist
+  has it (curl with any browser-like user agent then works; checked 21 Dec 2026).
 - Object textures are usually atlases (the poster, its wooden board and the post on one sheet), so an addon shows a
   part of one with `SetTexCoord`. The model's vertices hold the UVs of each part (`vertices` count and offset at
   bytes 60 and 64 after the `MD20` header; 48 bytes per vertex, the first UV at byte 32).
