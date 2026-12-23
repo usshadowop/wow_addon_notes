@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The facts half of ADDON-MAP.md, read from the checkouts so no chat has to read the repositories for them.
+"""The facts behind ADDON-MAP.md (kept in ADDON-FACTS.md, which a chat greps rather than reads), read from the checkouts so no chat has to read the repositories for them.
 
     python3 tools/addon_map.py [folder holding the repositories]    print the facts
-    python3 tools/addon_map.py --write [folder]                     put them into ADDON-MAP.md (between the markers)
+    python3 tools/addon_map.py --write [folder]                     write them to ADDON-FACTS.md
     python3 tools/addon_map.py --check [folder]                     only say whether a link in LINKS has gone
 
 The folder defaults to the one this repository sits in (the checkouts are side by side in a project chat).
@@ -18,7 +18,18 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BEGIN, END = "<!-- facts:begin (tools/addon_map.py --write) -->", "<!-- facts:end -->"
+FACTS_HEAD = """# Addon facts, from the code
+
+Written by `python3 tools/addon_map.py --write`. Do not edit by hand, and do not read whole: `grep -n` for the
+addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up table.
+
+"""
+
+
+def code(s):
+    """Lua without its comments, so that a name in a comment is not counted as a link."""
+    s = re.sub(r"--\[(=*)\[.*?\]\1\]", "", s, flags=re.S)
+    return re.sub(r"--[^\n]*", "", s)
 
 # The calls that send an auction house message (quick start, section 5): they share the one throttle.
 SENDERS = ["SendBrowseQuery", "SearchForItemKeys", "RequestMoreBrowseResults", "SendSearchQuery", "SendSellSearchQuery",
@@ -39,7 +50,9 @@ LINKS = [
     ("Crafting Buddy", "crafting_buddy/CraftingBuddy/Reader.lua", r"IS\.Lowest",
      "Item Sniper", "item_sniper/ItemSniper/Flip.lua", r"Flip\.lowest"),
     ("Crafting Buddy", "crafting_buddy/CraftingBuddy/Recipes.lua", r"ItemSniperDB",
-     "Item Sniper", "item_sniper/ItemSniper/Craft.lua", r"craft"),
+     "Item Sniper", "item_sniper/ItemSniper/Craft.lua", r"craft\.chars"),
+    ("Item Sniper", "item_sniper/ItemSniper/Craft.lua", r"CB\.IsCraftedGood",
+     "Crafting Buddy", "crafting_buddy/CraftingBuddy/Ledger.lua", r"function CB\.IsCraftedGood"),
     ("Item Sniper", "item_sniper/ItemSniper/Other.lua", r"CB\.GetCost",
      "Crafting Buddy", "crafting_buddy/CraftingBuddy/Ledger.lua", r"function CB\.GetCost"),
     ("Item Sniper", "item_sniper/ItemSniper/Craft.lua", r'rawget\(_G, "CraftingBuddy"\)',
@@ -121,7 +134,7 @@ def facts(root):
         for other in names:
             if other == name:
                 continue
-            where = sorted(f for f, s in text.items() if re.search(r"\b%s(DB|_[A-Za-z]+|\b)" % other, s))
+            where = sorted(f for f, s in text.items() if re.search(r"\b%s(DB|_[A-Za-z]+|\b)" % other, code(s)))
             if where:
                 others.append("%s (%s)" % (other, ", ".join(where)))
         detail.append("- **%s** sends to the auction house: %s. Also reaches: %s. Names other addons: %s. Optional deps in the .toc: %s." % (
@@ -172,15 +185,9 @@ def main(argv):
         return 0 if ok else 1
     block = facts(root)
     if "--write" in argv:
-        path = os.path.join(HERE, "ADDON-MAP.md")
-        doc = read(path) or ""
-        if BEGIN not in doc or END not in doc:
-            print("ADDON-MAP.md has no facts markers.")
-            return 1
-        doc = doc[:doc.index(BEGIN) + len(BEGIN)] + "\n" + block + "\n" + doc[doc.index(END):]
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(doc)
-        print("ADDON-MAP.md: facts written.")
+        with open(os.path.join(HERE, "ADDON-FACTS.md"), "w", encoding="utf-8") as f:
+            f.write(FACTS_HEAD + block + "\n")
+        print("ADDON-FACTS.md written.")
     else:
         print(block)
     return 0
