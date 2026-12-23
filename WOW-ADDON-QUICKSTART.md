@@ -794,6 +794,16 @@ where it exists) before using it as a key, comparing it or splitting it.
   (`us.forums.blizzard.com/en/blizzard/t/60334`) lists that API's Forever auction routes. The addon's live scan is
   fresher than either.
 - `AppData.lua` numbers are base 32 (digits 0-9, A-V): `11D` is 1069 copper.
+- **Blizzard's web API for Forever auctions [community posts and one project's code, read 2026-12-23; no call made
+  with credentials, unverified].** Token: POST `oauth.battle.net/token`, client ID and secret as Basic auth,
+  `grant_type=client_credentials`, about 24 hours. Data: `us.api.blizzard.com`, `namespace=dynamic-forever-us`,
+  `/data/wow/ruleset/{id}/auctions/` (house list, trailing slash required, `Last-Modified` is the snapshot time),
+  `.../auctions/{houseId}` and `.../auctions/{houseId}/commodities`. Rulesets 1 PvP, 2 Normal, 3 Roleplay, 15
+  Roleplay PvP; the ruleset does not filter, all 15 houses (110-121, 123-125) come back under each. Sorted by ID
+  inside a faction the order is PvP, Normal, Hardcore, Roleplay, Roleplay PvP, so US PvP Horde should be 113 and its
+  neutral house 116 (inferred; prove against MetaForge `us-pvp-horde`). A snapshot about hourly, 50,000 to 68,000
+  auctions and about 9 MB per busy house, 36,000 requests an hour per client. The item endpoint returns 404 for about
+  4 in 10 auctioned items. An addon cannot reach any of it: a website records it and serves a Lua file to download.
 
 ## 13. Performance
 
