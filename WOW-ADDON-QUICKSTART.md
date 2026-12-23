@@ -350,6 +350,10 @@ end
 - **Batch:** `C_AuctionHouse.SearchForItemKeys(keys, sorts)` takes **up to 100 keys for one throttle slot**.
   - Read the answer at `AUCTION_HOUSE_BROWSE_RESULTS_UPDATED` (also `..._ADDED`) with `GetBrowseResults()`. Each
     row has `itemKey`, `minPrice` and `totalQuantity`: the lowest price and the total listed, nothing more.
+  - **[game, interface 16001, 2026-12-22]** `minPrice` can be 9223372036854775807 (the largest 64-bit number) for an
+    item with units listed: no price. Adding it up and formatting it with `%d` raises "integer overflow attempting to
+    store 9.2233720368548e+18". Drop any price of 1e11 copper or more where it comes in. Why the game sends it is
+    **[unverified]** (perhaps only bids without a buyout).
   - This is the one real speed lever: N items checked per request instead of one.
   - **[unverified]** The first answer may carry zero quantities (another author's report); ask again.
   - **[source]** Blizzard's Browse tab shows whatever browse answer arrives: `AuctionHouseBrowseResultsFrame` listens to
