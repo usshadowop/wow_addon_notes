@@ -6,12 +6,12 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 | Addon folder | Repository | Version | Saved tables | Slash | Lua | Biggest files |
 |---|---|---|---|---|---|---|
 | `AHColdCall` | `AH_cold_call` | 0.4.1 | AHColdCallDB | `/ahcc` `/coldcall` | 57 KB in 6 files | MailPanel.lua 21 KB, Scan.lua 15 KB, Core.lua 10 KB |
-| `CheapCrates` | `cheap_crates` | 0.8.0 | CheapCratesDB | `/cheapcrates` `/crates` | 176 KB in 9 files | UI.lua 48 KB, Core.lua 34 KB, Scan.lua 21 KB |
-| `CraftingBuddy` | `crafting_buddy` | 0.68.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 469 KB in 26 files | Post.lua 46 KB, Order.lua 44 KB, Window.lua 42 KB |
-| `EnchSellerHelper` | `ench_seller_helper` | 0.68.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 468 KB in 20 files | Window.lua 69 KB, EnchSellerHelper.lua 42 KB, Whisper.lua 36 KB |
+| `CheapCrates` | `cheap_crates` | 0.9.0 | CheapCratesDB | `/cheapcrates` `/crates` | 177 KB in 9 files | UI.lua 49 KB, Core.lua 34 KB, Scan.lua 21 KB |
+| `CraftingBuddy` | `crafting_buddy` | 0.69.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 471 KB in 26 files | Post.lua 46 KB, Order.lua 44 KB, Window.lua 42 KB |
+| `EnchSellerHelper` | `ench_seller_helper` | 0.69.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 470 KB in 20 files | Window.lua 71 KB, EnchSellerHelper.lua 43 KB, Whisper.lua 36 KB |
 | `AHScanner` | `item_sniper` | 0.1.0 | AHScannerDB | `/ahs` | 23 KB in 1 files | AHScanner.lua 23 KB |
 | `GoldJournal` | `item_sniper` | 0.2.0 | GoldJournalDB | `/gj` `/goldjournal` | 20 KB in 1 files | GoldJournal.lua 20 KB |
-| `ItemSniper` | `item_sniper` | 1.183.0 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2082 KB in 51 files | ItemSniper.lua 420 KB, Sell.lua 149 KB, Flip.lua 141 KB |
+| `ItemSniper` | `item_sniper` | 1.184.0 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2086 KB in 51 files | ItemSniper.lua 421 KB, Sell.lua 149 KB, Flip.lua 141 KB |
 | `SnipeLite` | `item_sniper` | 0.21.0 | SnipeLiteDB | `/sl` | 64 KB in 2 files | SnipeLite.lua 61 KB, List.lua 3 KB |
 
 - **AHColdCall** sends to the auction house: RequestMoreCommoditySearchResults, RequestMoreItemSearchResults, ReplicateItems. Also reaches: SendMail. Names other addons: none. Optional deps in the .toc: none.
@@ -28,27 +28,28 @@ What the documents cost to read whole (about 4 characters a token):
 | Repository | Document | Size | About |
 |---|---|---|---|
 | `cheap_crates` | `README.md` | 20 KB | 5,200 tokens |
-| `crafting_buddy` | `CHANGELOG.md` | 95 KB | 24,400 tokens |
+| `crafting_buddy` | `CHANGELOG.md` | 96 KB | 24,600 tokens |
 | `crafting_buddy` | `docs/FOUNDATION.md` | 32 KB | 8,300 tokens |
 | `crafting_buddy` | `docs/CODE-OVERVIEW.md` | 16 KB | 4,000 tokens |
 | `crafting_buddy` | `docs/ITEM-SNIPER-HANDOFF.md` | 11 KB | 2,800 tokens |
-| `ench_seller_helper` | `CHANGELOG.md` | 96 KB | 24,700 tokens |
+| `ench_seller_helper` | `CHANGELOG.md` | 98 KB | 25,000 tokens |
 | `ench_seller_helper` | `docs/HANDOFF-ARCHIVE.md` | 37 KB | 9,400 tokens |
 | `ench_seller_helper` | `docs/CODE-OVERVIEW.md` | 36 KB | 9,200 tokens |
-| `item_sniper` | `CHANGELOG.md` | 423 KB | 108,400 tokens |
+| `item_sniper` | `CHANGELOG.md` | 425 KB | 108,800 tokens |
 | `item_sniper` | `README.md` | 108 KB | 27,600 tokens |
 | `item_sniper` | `docs/CODE-OVERVIEW.md` | 57 KB | 14,600 tokens |
 | `item_sniper` | `docs/SPEED.md` | 47 KB | 12,100 tokens |
 | `item_sniper` | `docs/HANDOFF-ARCHIVE.md` | 45 KB | 11,600 tokens |
 | `item_sniper` | `SnipeLite/README.md` | 15 KB | 3,900 tokens |
-| `item_sniper` | `docs/HANDOFF.md` | 10 KB | 2,700 tokens |
+| `item_sniper` | `docs/HANDOFF.md` | 11 KB | 2,700 tokens |
 | `item_sniper` | `docs/ARBITRAGE-GUIDE.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/LATER.md` | 10 KB | 2,500 tokens |
-| `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 71 KB | 18,200 tokens |
+| `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 72 KB | 18,500 tokens |
 | `wow_addon_notes` | `research/AUCTION-HOUSE-SPEED.md` | 17 KB | 4,300 tokens |
 | `wow_addon_notes` | `research/OPTIONS-MENUS.md` | 12 KB | 3,100 tokens |
 | `wow_addon_notes` | `ADDON-MAP.md` | 12 KB | 3,000 tokens |
 | `wow_addon_notes` | `CLAUDE.md` | 12 KB | 3,000 tokens |
 | `wow_addon_notes` | `research/OFF-SWITCH.md` | 11 KB | 2,800 tokens |
+| `wow_addon_notes` | `STANDARDS.md` | 11 KB | 2,700 tokens |
 
 Links between addons (`LINKS` in this script): all 15 found on both sides.

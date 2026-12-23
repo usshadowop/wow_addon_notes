@@ -30,6 +30,9 @@ its API, it goes here, with the same tags (see `README.md`).
   window of the addon to its title bar (they all stay open and keep working); once everything open is collapsed it
   shows + and expands them all. Also `/<cmd> windows minimize | expand`. Section 11's note says how; Item Sniper
   1.168.0 is the worked example. The owner's call, 17 Dec 2026 (S16).
+- **The main window has a Close all button** left of it (every window closes, as Escape does; also
+  `/<cmd> windows close`), **and a button that opens a window closes it on a second click.** Section 11's notes say
+  how. The owner's calls, 23 Dec 2026 (S29, S30).
 - **No window runs off the screen.** A window is never taller than most of the screen; a list that grows (the
   settings above all) scrolls. Section 11 says how. The owner's call, 17 Dec 2026 (S17).
 - **A saved window layout remembers each window minimized or expanded**, and loading it folds or expands each one
@@ -702,6 +705,16 @@ where it exists) before using it as a key, comparing it or splitting it.
     collapsed the button shows the + art and the click expands them all; refresh its look whenever any window
     collapses or expands, and on the same tick that watches windows opening by themselves. Closed windows are left
     alone. Item Sniper 1.168.0, `Windows.lua` "Minimize all" [sim: not yet seen in game].
+  - **Close all** (S29): a third title-bar button, 20 px left of Minimize all: the game's X art
+    (`Interface\Buttons\UI-Panel-MinimizeButton-Up`, `-Down`, `-Highlight`) tinted the same gold. The click hides
+    every shown frame of the addon that `UISpecialFrames` names, stand-ins included, so it does what Escape does and
+    a window with a secure button waits for the end of a fight. Do not build a second list of windows for it. Keep the
+    button on the folded title bar. Item Sniper 1.184.0, `Windows.lua` `Win.closeEverything` [sim: not yet seen in game].
+  - **A second click closes** (S30): wire an open button to the window's toggle, never to its show function. Where one
+    window serves several buttons, remember what it was opened for and close it only when the same button is clicked
+    again. The test that keeps it true clicks every button of the addon twice in the fake client and fails when a
+    window the first click opened is still shown: `tests/toggle_tests.lua` in item_sniper; it runs last, since it
+    leaves the client in any state.
   - **A window never runs off the screen; a long list scrolls** (S17). [game, Crafting Buddy 0.33.0, 2026-12-17:
     its settings window grew with every new option until the last section fell off the bottom of the screen.] Put
     a list that grows (settings, rows) in a `ScrollFrame` with `UIPanelScrollFrameTemplate` and a content frame

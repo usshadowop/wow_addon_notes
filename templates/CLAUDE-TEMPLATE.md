@@ -30,6 +30,8 @@ section 3 and in `LINKS` of `tools/addon_map.py`.
 - **A Minimize all button on the main window**, beside its own minimize button: every open window down to its
   title bar in one click (all stay open); + expands them all once everything open is down. Also
   `/<cmd> windows minimize | expand`. Quick start §11, "Minimize all".
+- **A Close all button** left of it (S29): every open window closes, the main one too, as Escape does. Also
+  `/<cmd> windows close`. **A button that opens a window closes it on a second click** (S30). Quick start §11.
 - **A log window (S25):** a Log button on the main window and `/<cmd> log` open a timed record of everything the
   addon does and everything into or out of it (auction house requests and results, buys, posts, mail and money
   taken, whispers and chat read or written, settings changed, pause/sleep, errors), one kind per line with tick
