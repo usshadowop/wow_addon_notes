@@ -643,6 +643,11 @@ where it exists) before using it as a key, comparing it or splitting it.
 - **Templates:** `UIPanelButtonTemplate` (button), `UICheckButtonTemplate` (tick box), `InputBoxTemplate` (edit
   box), `UIPanelCloseButton` (the X), and `BackdropTemplate` for a frame with a backdrop. Create it with
   `CreateFrame("Frame", name, parent, BackdropTemplateMixin and "BackdropTemplate" or nil)`.
+- **An edit box with a Save button beside it:** the click on the button takes the keyboard focus from the box first,
+  so the box's `OnEditFocusLost` runs before the button's `OnClick` [game, Crafting Buddy 0.66.0]. A box that refills
+  itself on focus loss (with the value in use) hands the button the old value, not what was typed. Refill such a box
+  only on show, or only when it is empty or holds an already-saved value; Enter and the button then read the same
+  text (Crafting Buddy `Layouts.lua`, 0.66.1).
 - **Options:** a cog by the X opening a pop-up menu (`MenuUtil.CreateContextMenu`), and a page under Options >
   AddOns (`Settings.RegisterVerticalLayoutCategory`, `Settings.RegisterAddOnCategory`). Every addon has both; see
   `research/OPTIONS-MENUS.md`. Forever has no `InterfaceOptions_AddCategory` [source].
