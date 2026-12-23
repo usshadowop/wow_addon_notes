@@ -84,7 +84,7 @@ An addon that newly sends to the auction house gets a row in section 1 and a lin
 
 The documents were written to be complete, not to be read whole every time. Sizes are in `ADDON-FACTS.md`.
 
-1. This page. Then only the owner's repository (section 2).
+1. This page. Then only the owner's repository (section 2). The rules common to every addon are in `CLAUDE.md` here, once (S27).
 2. In that repository: `docs/HANDOFF.md` (kept short: the state and the open threads), then the part of
    `docs/CODE-OVERVIEW.md` for the files in hand. Find a file's row with `grep -n "FileName.lua" docs/CODE-OVERVIEW.md`
    rather than reading the page.
@@ -118,12 +118,10 @@ The documents were written to be complete, not to be read whole every time. Size
 
 - `item_sniper` holds four addons. Only `ItemSniper/` follows Item Sniper's version, changelog and speed rules; the
   other three have their own versions.
-- A fresh checkout may sit on an old `claude/...` branch (the GitHub default branch of `crafting_buddy`,
-  `cheap_crates` and this repository has not always been `main`). Always `git fetch origin main` and move to it
-  before reading; a checkout that shows only documents is the sign.
+- A fresh checkout may sit on an old `claude/...` branch (every default branch is `main` since 2026-12-23, but a
+  chat can still start on its own branch). Always `git fetch origin main` and move to it before reading.
 - Work can be waiting on another chat's branch, not yet on `main` (S24). The repository's `docs/HANDOFF.md` and the
   project's memory say what is waiting; `main` alone does not.
-- `ench_seller_helper/docs/WOW-ADDON-QUICKSTART.md` is an old copy of the quick start. Read the one here.
 - The Drive folder (`G:\My Drive\Wow Add Ons`) can hold a newer build than `main` (AH Scanner did on 2026-12-22).
 
 ## Keeping this page true

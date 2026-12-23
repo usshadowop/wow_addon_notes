@@ -28,30 +28,26 @@ What the documents cost to read whole (about 4 characters a token):
 | Repository | Document | Size | About |
 |---|---|---|---|
 | `cheap_crates` | `README.md` | 20 KB | 5,200 tokens |
-| `cheap_crates` | `CLAUDE.md` | 12 KB | 3,000 tokens |
 | `crafting_buddy` | `CHANGELOG.md` | 91 KB | 23,300 tokens |
 | `crafting_buddy` | `docs/FOUNDATION.md` | 32 KB | 8,300 tokens |
 | `crafting_buddy` | `docs/CODE-OVERVIEW.md` | 15 KB | 3,800 tokens |
 | `crafting_buddy` | `docs/ITEM-SNIPER-HANDOFF.md` | 11 KB | 2,800 tokens |
 | `ench_seller_helper` | `CHANGELOG.md` | 96 KB | 24,700 tokens |
-| `ench_seller_helper` | `docs/WOW-ADDON-QUICKSTART.md` | 42 KB | 10,700 tokens |
 | `ench_seller_helper` | `docs/HANDOFF-ARCHIVE.md` | 37 KB | 9,400 tokens |
 | `ench_seller_helper` | `docs/CODE-OVERVIEW.md` | 36 KB | 9,200 tokens |
 | `item_sniper` | `CHANGELOG.md` | 417 KB | 106,700 tokens |
 | `item_sniper` | `README.md` | 108 KB | 27,600 tokens |
 | `item_sniper` | `docs/CODE-OVERVIEW.md` | 55 KB | 14,100 tokens |
 | `item_sniper` | `docs/SPEED.md` | 47 KB | 12,000 tokens |
-| `item_sniper` | `docs/HANDOFF-ARCHIVE.md` | 29 KB | 7,500 tokens |
-| `item_sniper` | `docs/HANDOFF.md` | 22 KB | 5,800 tokens |
+| `item_sniper` | `docs/HANDOFF-ARCHIVE.md` | 45 KB | 11,600 tokens |
 | `item_sniper` | `SnipeLite/README.md` | 15 KB | 3,800 tokens |
-| `item_sniper` | `CLAUDE.md` | 12 KB | 3,000 tokens |
 | `item_sniper` | `docs/ARBITRAGE-GUIDE.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/LATER.md` | 10 KB | 2,500 tokens |
 | `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 70 KB | 17,800 tokens |
 | `wow_addon_notes` | `research/AUCTION-HOUSE-SPEED.md` | 15 KB | 3,900 tokens |
-| `wow_addon_notes` | `templates/CLAUDE-TEMPLATE.md` | 12 KB | 3,100 tokens |
 | `wow_addon_notes` | `research/OPTIONS-MENUS.md` | 12 KB | 3,100 tokens |
-| `wow_addon_notes` | `ADDON-MAP.md` | 11 KB | 2,800 tokens |
+| `wow_addon_notes` | `CLAUDE.md` | 12 KB | 3,000 tokens |
 | `wow_addon_notes` | `research/OFF-SWITCH.md` | 11 KB | 2,800 tokens |
+| `wow_addon_notes` | `ADDON-MAP.md` | 11 KB | 2,800 tokens |
 
 Links between addons (`LINKS` in this script): all 15 found on both sides.
