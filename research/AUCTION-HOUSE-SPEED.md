@@ -146,6 +146,15 @@ quotes within the price, 19 bought (380 units at 3s17c on average, market near 5
 same minutes purchases for a lot that a look had shown: 65 sent, 12 bought (61 units). Single cheap units are
 passed over this way (their average with 19 ordinary units is over the limit).
 
+**The all-items answer (`SearchForItemKeys`) looks refreshed about every 5 seconds, on one clock for every item.**
+[game, 1.60.1; one AH Scanner run of 2026-12-23, 100 items asked for back to back for 9.7 min] 71% of the 1,250
+changes fell in the same half second of a 5-second cycle, the same one for most stackable items; lives of cheap
+prices came out at 5, 10, 15, 20 s. So a scan of the whole list can show a cheap listing up to about 5 s late, and
+asking for the list faster than that mostly gets the same answer. Some rows (gear, a few stackables) also changed
+between the ticks. One item's own book does not seem to follow that clock: in 38 changes of Runecloth's rows (Snipe
+Lite recording) 18 came within 4 s of the one before. [unverified] whether the clock holds in other sessions, and
+whether a scan sent just after the tick plus looks at single items in between finds more; worth a test.
+
 **A cheap listing says another one is coming, for about 5 seconds.** [game, 1.60.1; Snipe Lite recordings of
 2026-12-18 to 21, 49 minutes on one commodity (Runecloth), listings at or below its vendor price, six cheapest
 rows] 45 times a lot of 1 to 4 cheap units appeared where nothing cheap stood (38 of them a single unit). A
