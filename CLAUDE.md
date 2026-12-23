@@ -1,7 +1,17 @@
 # Notes for Claude sessions working in this repository
 
-This repository is documentation only: the shared knowledge base every WoW addon project of this owner reads
-first. `README.md` says what is here and how addon projects use it.
+This repository is documentation only (plus one small script, `tools/addon_map.py`): the shared knowledge base every
+WoW addon project of this owner reads first. `README.md` says what is here and how addon projects use it.
+
+## Start at the map, and read by need (S26)
+
+**Every chat, on any of the owner's addons, starts at `ADDON-MAP.md` here**, before opening an addon's repository:
+it says which addon owns the job, where two addons depend on each other, and which sections of which document the
+job needs. Its section 5 is the reading rule: one repository, the short handoff, the quick start by section, `grep`
+in the big files, never a changelog whole. Where an addon's `CLAUDE.md` says to read a whole document first, the
+map's narrower list is what the owner wants (2026-12-23). A chat that changes what one addon offers another, or adds
+an addon, a saved table or a slash command, fixes the map in the same chat; a chat that raised a version runs
+`python3 tools/addon_map.py --write` at its end.
 
 ## Rules
 

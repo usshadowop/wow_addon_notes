@@ -12,7 +12,8 @@ documentation, Classic forums, Classic addon guides or TradeSkillMaster's Classi
 
 | File | Read it when |
 |---|---|
-| [`WOW-ADDON-QUICKSTART.md`](WOW-ADDON-QUICKSTART.md) | **The core file.** Before any addon work: the client, the addon skeleton, restricted calls, key bindings, the auction house, bank, mailbox, items, chat, UI, Lua 5.1 traps, the fake client for tests, and the way of working. |
+| [`ADDON-MAP.md`](ADDON-MAP.md) | **First, in every chat.** The owner's addons on one page: what each does, which owns a feature, every place one depends on another, the shared auction house throttle, and what to read (and not read) for a job. Its facts table is written by `tools/addon_map.py`. |
+| [`WOW-ADDON-QUICKSTART.md`](WOW-ADDON-QUICKSTART.md) | **The core file.** By section, as the map's table says (whole only for a new addon): the client, the addon skeleton, restricted calls, key bindings, the auction house, bank, mailbox, items, chat, UI, Lua 5.1 traps, the fake client for tests, and the way of working. |
 | [`research/AUCTION-HOUSE-SPEED.md`](research/AUCTION-HOUSE-SPEED.md) | Before building anything that searches or buys at the auction house: the throttle, the request budget, the one real speed lever, and the open questions. |
 | [`research/PROFESSIONS.md`](research/PROFESSIONS.md) | Before touching a profession window: reading recipes (`C_TradeSkillUI`), skill-up difficulty and icons, craftable counts, and the character's profession list without a window. |
 | [`research/ITEM-TEXT-AND-MAP-PINS.md`](research/ITEM-TEXT-AND-MAP-PINS.md) | Before reading books, plaques or letters (`ITEM_TEXT_*`), or putting pins on the world map (MapCanvas data providers, `C_Map`). |
