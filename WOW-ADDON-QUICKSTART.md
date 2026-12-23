@@ -177,6 +177,7 @@ they do nothing. On this client that includes:
 - `C_PartyInfo.UninviteUnit`, `C_PartyInfo.ConvertToRaid`; `AddTradeMoney`, `SetTradeMoney`, `PickupTradeMoney`
   (`C_TradeInfo`). `AcceptTrade` is a global the game's Trade button calls [source]; it is not in the generated
   docs, so treat it as needing a press too [unverified]
+- `C_ChatInfo.PerformEmote` (an emote such as `"STAND"`, also from an addon)
 - `C_ChatInfo.SendChatMessage` (all chat a player sends), `C_ChatInfo.PerformEmote(emoteName, targetName)` (`/wave`
   and every other emote) and `C_Ping.SendMacroPing` (`/ping`); targeting
   (`TargetUnit`) is protected outright and needs a secure button: `research/TARGET-AND-PING.md`
