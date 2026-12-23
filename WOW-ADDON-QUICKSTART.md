@@ -366,6 +366,11 @@ end
     player's browse list with its own keys; tell the player, or send it when the list is empty (as the house opens).
   - **[doc]** `C_AuctionHouse.HasFullBrowseResults()` says whether more pages are due (`RequestMoreBrowseResults`);
     only then can a key missing from the answer be read as "none listed".
+  - **Listen to both events when you page.** The first page comes with `..._UPDATED`; the pages asked for with
+    `RequestMoreBrowseResults` come with `..._ADDED` (payload: the rows added **[doc]**). AH Scanner 0.2.0 registered
+    only `_UPDATED`: every whole-house pass stalled after page one, 2,313 times in 5.5 hours, and nothing was recorded.
+    The game's log fits that and the same stall was reproduced on the fake client; the fix is not yet tried in game
+    **[game, 1.60.1, 2026-12-23, cause inferred]**. A fake client that answers later pages with `_UPDATED` hides it.
 - **Detailed search of one item** (every price row, with units):
   - First time: `SendSearchQuery(itemKey, sorts, separateOwnerItems)`.
   - After that: `RefreshCommoditySearchResults(itemID)` or `RefreshItemSearchResults(itemKey)`. `SendSearchQuery`
