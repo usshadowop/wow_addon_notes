@@ -746,6 +746,14 @@ where it exists) before using it as a key, comparing it or splitting it.
   `DBRegionSaleRate`, `DBRegionSoldPerDay`, `DBMinBuyout`, and the string can be an expression (`DBMarket*0.8`).
 - **[game]** TSM rounds every value to a whole number, as it does copper. A sale rate of 0.94 comes back as 1, or
   as "no value" under 0.5. To get fractions, ask for `source .. "*1000"` and divide by 1000.
+- **[game, saved file read 2026-12-23]** TSM's Accounting keeps its own record of money and item movements, whatever
+  other addons are paused or closed, and a chat can read it out of game from
+  `WTF\Account\<account>\SavedVariables\TradeSkillMaster.lua`. Keys `r@<realm>@internalData@csvSales`, `csvBuys`
+  (columns `itemString,stackSize,quantity,price,otherPlayer,player,time,source`; price is per unit in copper; source
+  is `Auction`, `Vendor` or `Trade`), `csvExpired` and `csvCancelled` (`itemString,stackSize,quantity,player,time`),
+  `csvIncome` and `csvExpense` (`type,amount,otherPlayer,player,time`; postage, repair bills, money transfers). Each
+  value is one string with `\n` between rows. It does not record crafts, disenchants, loot or bank moves. Use it to
+  check another addon's ledger before building a new recorder.
 
 ## 13. Performance
 
