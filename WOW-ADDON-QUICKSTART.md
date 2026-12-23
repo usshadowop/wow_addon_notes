@@ -483,6 +483,13 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
   before its mail is taken.
 - Cancelling: `C_AuctionHouse.CanCancelAuction(id)`, then `C_AuctionHouse.CancelAuction(id)` (restricted, one
   per press). The units come back by mail.
+- **[game, Forever 2026-12-21/23]** The list read in the first second after the house opens, and the one that
+  comes a second after a post, can be short: auctions up for sale were missing from the first (5 Heavy Woolen
+  Cloaks, 3 Dreamweave Vests), the auction just posted from the second. Anything that acts on "this item is not
+  up" (writing off stock, counting units as gone) should wait for two reads a minute apart that agree, or for a
+  read that no open or post preceded within a few seconds. Crafting Buddy 0.67.0 does the former (`Sales.lua`).
+  Whether the short list is the client's cached list of the last visit or an answer that arrived before the
+  server knew the post is not known.
 - **[game]** The game can report an auction as cancelled that nobody cancelled: right after a post of the same
   item at the same price, presumably folding the new post into the old auction. Track which cancels were really
   asked for (hook `CancelAuction`).

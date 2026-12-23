@@ -7,7 +7,7 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 |---|---|---|---|---|---|---|
 | `AHColdCall` | `AH_cold_call` | 0.4.1 | AHColdCallDB | `/ahcc` `/coldcall` | 57 KB in 6 files | MailPanel.lua 21 KB, Scan.lua 15 KB, Core.lua 10 KB |
 | `CheapCrates` | `cheap_crates` | 0.8.0 | CheapCratesDB | `/cheapcrates` `/crates` | 176 KB in 9 files | UI.lua 48 KB, Core.lua 34 KB, Scan.lua 21 KB |
-| `CraftingBuddy` | `crafting_buddy` | 0.66.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 455 KB in 25 files | Post.lua 46 KB, Order.lua 44 KB, Window.lua 42 KB |
+| `CraftingBuddy` | `crafting_buddy` | 0.67.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 461 KB in 25 files | Post.lua 46 KB, Order.lua 44 KB, Window.lua 42 KB |
 | `EnchSellerHelper` | `ench_seller_helper` | 0.68.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 468 KB in 20 files | Window.lua 69 KB, EnchSellerHelper.lua 42 KB, Whisper.lua 36 KB |
 | `AHScanner` | `item_sniper` | 0.1.0 | AHScannerDB | `/ahs` | 23 KB in 1 files | AHScanner.lua 23 KB |
 | `GoldJournal` | `item_sniper` | 0.2.0 | GoldJournalDB | `/gj` `/goldjournal` | 20 KB in 1 files | GoldJournal.lua 20 KB |
@@ -28,9 +28,9 @@ What the documents cost to read whole (about 4 characters a token):
 | Repository | Document | Size | About |
 |---|---|---|---|
 | `cheap_crates` | `README.md` | 20 KB | 5,200 tokens |
-| `crafting_buddy` | `CHANGELOG.md` | 91 KB | 23,300 tokens |
+| `crafting_buddy` | `CHANGELOG.md` | 94 KB | 24,000 tokens |
 | `crafting_buddy` | `docs/FOUNDATION.md` | 32 KB | 8,300 tokens |
-| `crafting_buddy` | `docs/CODE-OVERVIEW.md` | 15 KB | 3,800 tokens |
+| `crafting_buddy` | `docs/CODE-OVERVIEW.md` | 15 KB | 3,900 tokens |
 | `crafting_buddy` | `docs/ITEM-SNIPER-HANDOFF.md` | 11 KB | 2,800 tokens |
 | `ench_seller_helper` | `CHANGELOG.md` | 96 KB | 24,700 tokens |
 | `ench_seller_helper` | `docs/HANDOFF-ARCHIVE.md` | 37 KB | 9,400 tokens |
@@ -43,7 +43,7 @@ What the documents cost to read whole (about 4 characters a token):
 | `item_sniper` | `SnipeLite/README.md` | 15 KB | 3,800 tokens |
 | `item_sniper` | `docs/ARBITRAGE-GUIDE.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/LATER.md` | 10 KB | 2,500 tokens |
-| `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 70 KB | 17,800 tokens |
+| `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 70 KB | 18,000 tokens |
 | `wow_addon_notes` | `research/AUCTION-HOUSE-SPEED.md` | 15 KB | 3,900 tokens |
 | `wow_addon_notes` | `research/OPTIONS-MENUS.md` | 12 KB | 3,100 tokens |
 | `wow_addon_notes` | `CLAUDE.md` | 12 KB | 3,000 tokens |
