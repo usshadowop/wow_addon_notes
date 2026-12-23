@@ -54,6 +54,8 @@ opening the other side too; nothing else crosses a repository line.
 | Crafting Buddy `Prices.lua`, `Reader.lua` | `ItemSniper.Lowest(itemID)` returns price, age | Item Sniper `ItemSniper.lua` (`Flip.lowest`) | reuse a fresh reading instead of a second request |
 | Crafting Buddy `Recipes.lua` (`/cb import`) | saved table `ItemSniperDB.craft.chars` | Item Sniper `Craft.lua` | one-time copy of recipes read by the old Crafting window |
 | Item Sniper `Other.lua`, `Sell.lua` (`craftWarn`), `Craft.lua` | `CraftingBuddy.GetCost(itemID)`, `CraftingBuddy.IsCraftedGood(itemID)` | Crafting Buddy `Ledger.lua` | cost of a crafted unit for profit and the sell warning |
+| Item Sniper `Leftovers.lua` (its window, and auto post for the taken items) | `CraftingBuddy.Leftovers()`; an older Crafting Buddy: `CraftingBuddyDB.ledger.lots` | Crafting Buddy `Leftovers.lua` (0.68.0; the row's fields are at its top) | what a crafting session left to sell, less what the queue keeps |
+| Crafting Buddy `Leftovers.lua` | `ItemSniper.ShowLeftovers()`, `ItemSniper.Leftovers.isShown`, `.hide` | Item Sniper `Leftovers.lua` (1.183.0) | the "Sell in Item Sniper" buttons and `/cb leftovers` |
 | Item Sniper `Craft.lua` | `CraftingBuddy.Window.Toggle` | Crafting Buddy `Window.lua` | `/snipe craft` opens Crafting Buddy's window |
 | Item Sniper `ItemSniper.lua` (Pause section) | `SnipeLite_SetPaused`, `SnipeLiteDB.paused`, `AHScanner_SetPaused`, `AHScannerDB.paused` | Snipe Lite, AH Scanner | pause boxes for the small tools in Item Sniper's settings |
 | Snipe Lite (`/sl pull`) | `ItemSniperDB.items` (`itemID`, `maxPrice`) | Item Sniper | fill its list from the watch list |
