@@ -32,6 +32,17 @@ rather than a game tag; claims about what the game's data means carry the usual 
 - The human check: driving a real Chrome, it tripped after about 27 page fetches; in an earlier run it took about 90
   fetches at one per 0.35 s. Once it trips, every later fetch fails until the tab navigates to a page, which clears it
   by itself. Go slowly, or ask the owner.
+- Whole lists by ID range (23 Dec 2026): `/forever/objects?filter=15:15;2:4;A:B` and
+  `/forever/items?filter=151:151;2:4;A:B` list the IDs between A and B, so narrow ranges get past the cap on one list.
+  All 5,318 Forever objects were read this way.
+- [unverified] An item's status on the Forever pages: "unchanged", "updated" and "new" are taken as seen in Forever;
+  "unconfirmed" as not seen yet (many are Season of Discovery leftovers in the client files). It is a warning, not
+  proof: the library book The Liminal and the Arcane (220347) reads "unconfirmed" too.
+- Human check on 23 Dec 2026: it tripped after about 22 object pages at one per 3.5 s and about 25 at one per 9 s;
+  after a wait, opening pages one by one in the tab worked again.
+- Warcraft Wiki (warcraft.wiki.gg) refuses nothing in a real browser, and its `api.php` answers a page on another site
+  when the query has `origin=*`. It has the text of Forever-only objects such as the Zephras Isle audio crystals.
+- WoWDB showed no Forever section (23 Dec 2026).
 - Many Forever objects appear twice, under the old ID ("unchanged") and a new Forever ID ("new"), often at different
   spots. Trust Wowhead's Forever coordinates over the old ones, and the game over both.
 
