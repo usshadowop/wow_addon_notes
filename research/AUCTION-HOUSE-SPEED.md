@@ -93,6 +93,22 @@ source before relying on a detail.
   the limit before confirming.
 - **Client-side work is negligible** (well under 4% of a cycle). The only free wins were evaluating each server
   answer once instead of two to four times, and keeping the client in the foreground at a high frame rate.
+- **An addon can lift the frame-rate cap and lower the graphics itself [source: `Blizzard_SettingsDefinitions_Shared/
+  Graphics.lua` and `Blizzard_Settings_Shared/Mainline/GraphicsOverrides.lua`, forever branch; [sim] in Item Sniper
+  1.182.0, not yet seen in game].** The game's Graphics page is plain `GetCVar` / `SetCVar` on these: the foreground
+  cap is the pair `useMaxFPS` (0/1) and `maxFPS` (slider 8 to 200), the background cap `useMaxFPSBk` / `maxFPSBk`;
+  the quality slider is `graphicsQuality`, and the page does **not** rely on that CVar alone: its OnGCChanged
+  callback sets every child (`graphicsShadowQuality`, `graphicsLiquidDetail`, `graphicsPBRLiquidDetail`,
+  `graphicsParticleDensity`, `graphicsSSAO`, `graphicsDepthEffects`, `graphicsComputeEffects`, `graphicsOutlineMode`,
+  `graphicsTextureResolution`, `graphicsSpellDensity`, `graphicsProjectedTextures`, `graphicsLightMode`,
+  `graphicsViewDistance`, `graphicsEnvironmentDetail`, `graphicsGroundClutter`) to
+  `GetGraphicsCVarValueForQualityLevel(child, level, raid)`, with particle density never below 1; a `raidGraphics*`
+  twin of each applies inside raids and battlegrounds when `RAIDsettingsEnabled` is on. None of these is protected
+  (no hardware event or combat rule), and the client saves CVars itself, so an addon that changes them must save the
+  player's values in its own saved table and put them back (after a /reload or a crash too), and leave a value the
+  player changed meanwhile alone. Open: whether a child set from an addon applies at once (the page sets them the
+  same way and tags them "Apply"), and V-Sync (`vsync`) still holds the frame rate at the monitor's rate.
+  Worked example: `ItemSniper/Graphics.lua` in `item_sniper`.
 - **Gear only:** after your own buyout the server re-sends that item's results for free
   (`ITEM_SEARCH_RESULTS_UPDATED` with `newAuctionID`); skip your own refresh when that push has already landed.
   Commodities get no such push.

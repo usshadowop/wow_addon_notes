@@ -57,6 +57,7 @@ opening the other side too; nothing else crosses a repository line.
 | Item Sniper `Craft.lua` | `CraftingBuddy.Window.Toggle` | Crafting Buddy `Window.lua` | `/snipe craft` opens Crafting Buddy's window |
 | Item Sniper `ItemSniper.lua` (Pause section) | `SnipeLite_SetPaused`, `SnipeLiteDB.paused`, `AHScanner_SetPaused`, `AHScannerDB.paused` | Snipe Lite, AH Scanner | pause boxes for the small tools in Item Sniper's settings |
 | Snipe Lite (`/sl pull`) | `ItemSniperDB.items` (`itemID`, `maxPrice`) | Item Sniper | fill its list from the watch list |
+| Snipe Lite (Start, Stop) | `ItemSniper_FastGraphics("lite", running)` | Item Sniper `Graphics.lua` | the frame-rate cap off and the lowest graphics preset while either sniper runs at the auction house (1.182.0 / 0.21.0) |
 | AH Scanner (list drop-downs) | `ItemSniperDB.items`, `ItemSniperDB.lists`, `SnipeLiteDB.list`, `SnipeLite_List` | Item Sniper, Snipe Lite | pick what to record |
 | Gold Journal (`/gj tsm`) | `CraftingBuddyDB.ledger.lots`, `CraftingBuddy.CharKey`, `CraftingBuddy.Recipes.IsCraftedGood`, `ItemSniperDB.flip`, `ItemSniperDB.other` (lots: `qty`, `cost`), `TradeSkillMasterDB`, `TSM_API` | Crafting Buddy, Item Sniper, TSM | the reconcile test |
 
