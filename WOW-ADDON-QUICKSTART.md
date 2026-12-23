@@ -785,6 +785,15 @@ where it exists) before using it as a key, comparing it or splitting it.
   `csvIncome` and `csvExpense` (`type,amount,otherPlayer,player,time`; postage, repair bills, money transfers). Each
   value is one string with `\n` between rows. It does not record crafts, disenchants, loot or bank moves. Use it to
   check another addon's ledger before building a new recorder.
+- **TSM and price websites show the same hourly auction data [files and site read 2026-12-23, 8 items, one market].**
+  MetaForge (`metaforge.app/api/wow-forever/auctions/us-pvp-horde/items/<id>`, copper, no key) and TSM's app file
+  (`TradeSkillMaster_AppHelper\AppData.lua`, `minBuyout` and `numAuctions`) agreed to the copper and to the auction
+  for the same hour's snapshot. Compare the same market and the same hour, or they look different. Its "market
+  price" sits near TSM's `marketValueRecent` (0 to 7% under), not `marketValue`, which moves slower. The shared source is most likely
+  Blizzard's web API; MetaForge does not say so [unverified]. A community post
+  (`us.forums.blizzard.com/en/blizzard/t/60334`) lists that API's Forever auction routes. The addon's live scan is
+  fresher than either.
+- `AppData.lua` numbers are base 32 (digits 0-9, A-V): `11D` is 1069 copper.
 
 ## 13. Performance
 
