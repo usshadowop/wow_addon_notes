@@ -11,7 +11,7 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 | `EnchSellerHelper` | `ench_seller_helper` | 0.69.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 470 KB in 20 files | Window.lua 71 KB, EnchSellerHelper.lua 43 KB, Whisper.lua 36 KB |
 | `AHScanner` | `item_sniper` | 0.1.0 | AHScannerDB | `/ahs` | 23 KB in 1 files | AHScanner.lua 23 KB |
 | `GoldJournal` | `item_sniper` | 0.2.0 | GoldJournalDB | `/gj` `/goldjournal` | 20 KB in 1 files | GoldJournal.lua 20 KB |
-| `ItemSniper` | `item_sniper` | 1.184.0 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2086 KB in 51 files | ItemSniper.lua 421 KB, Sell.lua 149 KB, Flip.lua 141 KB |
+| `ItemSniper` | `item_sniper` | 1.185.0 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2090 KB in 51 files | ItemSniper.lua 421 KB, Sell.lua 149 KB, Flip.lua 141 KB |
 | `SnipeLite` | `item_sniper` | 0.21.0 | SnipeLiteDB | `/sl` | 64 KB in 2 files | SnipeLite.lua 61 KB, List.lua 3 KB |
 
 - **AHColdCall** sends to the auction house: RequestMoreCommoditySearchResults, RequestMoreItemSearchResults, ReplicateItems. Also reaches: SendMail. Names other addons: none. Optional deps in the .toc: none.
@@ -35,13 +35,13 @@ What the documents cost to read whole (about 4 characters a token):
 | `ench_seller_helper` | `CHANGELOG.md` | 98 KB | 25,000 tokens |
 | `ench_seller_helper` | `docs/HANDOFF-ARCHIVE.md` | 37 KB | 9,400 tokens |
 | `ench_seller_helper` | `docs/CODE-OVERVIEW.md` | 36 KB | 9,200 tokens |
-| `item_sniper` | `CHANGELOG.md` | 425 KB | 108,800 tokens |
-| `item_sniper` | `README.md` | 108 KB | 27,600 tokens |
-| `item_sniper` | `docs/CODE-OVERVIEW.md` | 57 KB | 14,600 tokens |
-| `item_sniper` | `docs/SPEED.md` | 47 KB | 12,100 tokens |
+| `item_sniper` | `CHANGELOG.md` | 427 KB | 109,300 tokens |
+| `item_sniper` | `README.md` | 108 KB | 27,700 tokens |
+| `item_sniper` | `docs/CODE-OVERVIEW.md` | 57 KB | 14,700 tokens |
+| `item_sniper` | `docs/SPEED.md` | 48 KB | 12,200 tokens |
 | `item_sniper` | `docs/HANDOFF-ARCHIVE.md` | 45 KB | 11,600 tokens |
 | `item_sniper` | `SnipeLite/README.md` | 15 KB | 3,900 tokens |
-| `item_sniper` | `docs/HANDOFF.md` | 11 KB | 2,700 tokens |
+| `item_sniper` | `docs/HANDOFF.md` | 11 KB | 2,800 tokens |
 | `item_sniper` | `docs/ARBITRAGE-GUIDE.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/LATER.md` | 10 KB | 2,500 tokens |
 | `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 72 KB | 18,500 tokens |
