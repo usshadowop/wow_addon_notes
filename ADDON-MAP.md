@@ -62,8 +62,9 @@ opening the other side too; nothing else crosses a repository line.
 | Snipe Lite (Start, Stop) | `ItemSniper_FastGraphics("lite", running)` | Item Sniper `Graphics.lua` | the frame-rate cap off and the lowest graphics preset while either sniper runs at the auction house (1.182.0 / 0.21.0) |
 | AH Scanner (list drop-downs) | `ItemSniperDB.items`, `ItemSniperDB.lists`, `SnipeLiteDB.list`, `SnipeLite_List` | Item Sniper, Snipe Lite | pick what to record |
 | Gold Journal (`/gj tsm`) | `CraftingBuddyDB.ledger.lots`, `CraftingBuddy.CharKey`, `CraftingBuddy.Recipes.IsCraftedGood`, `ItemSniperDB.flip`, `ItemSniperDB.other` (lots: `qty`, `cost`), `TradeSkillMasterDB`, `TSM_API` | Crafting Buddy, Item Sniper, TSM | the reconcile test |
+| Cheap Crates `Owned.lua` (the Sell tick on My crates) | `ItemSniper.AutoPost.pick(id, on, name, link)`, `.on()`, `ItemSniper.Flip.db().autoItems`, `ItemSniper.Sell.refresh()` | Item Sniper `AutoPost.lua`, `Flip.lua`, `Sell.lua` | put a crate you own on the sell list (Cheap Crates 0.12.0) |
 
-AH Cold Call, Ench Seller Helper and Cheap Crates touch no other addon of the owner's. Ench Seller Helper reads
+AH Cold Call and Ench Seller Helper touch no other addon of the owner's. Ench Seller Helper reads
 TSM prices.
 
 Changing the shape of a saved table named above (`ItemSniperDB.items`, `.lists`, `.flip`, `.other`, `.craft`,

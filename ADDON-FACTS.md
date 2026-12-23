@@ -6,7 +6,7 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 | Addon folder | Repository | Version | Saved tables | Slash | Lua | Biggest files |
 |---|---|---|---|---|---|---|
 | `AHColdCall` | `AH_cold_call` | 0.4.1 | AHColdCallDB | `/ahcc` `/coldcall` | 57 KB in 6 files | MailPanel.lua 21 KB, Scan.lua 15 KB, Core.lua 10 KB |
-| `CheapCrates` | `cheap_crates` | 0.10.0 | CheapCratesDB | `/cheapcrates` `/crates` | 203 KB in 11 files | UI.lua 60 KB, Core.lua 34 KB, Main.lua 23 KB |
+| `CheapCrates` | `cheap_crates` | 0.12.0 | CheapCratesDB | `/cheapcrates` `/crates` | 209 KB in 11 files | UI.lua 63 KB, Core.lua 34 KB, Main.lua 23 KB |
 | `CraftingBuddy` | `crafting_buddy` | 0.69.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 471 KB in 26 files | Post.lua 46 KB, Order.lua 44 KB, Window.lua 42 KB |
 | `EnchSellerHelper` | `ench_seller_helper` | 0.69.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 470 KB in 20 files | Window.lua 71 KB, EnchSellerHelper.lua 43 KB, Whisper.lua 36 KB |
 | `AHScanner` | `item_sniper` | 0.2.1 | AHScannerDB | `/ahs` | 40 KB in 1 files | AHScanner.lua 40 KB |
@@ -15,7 +15,7 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 | `SnipeLite` | `item_sniper` | 0.21.0 | SnipeLiteDB | `/sl` | 64 KB in 2 files | SnipeLite.lua 61 KB, List.lua 3 KB |
 
 - **AHColdCall** sends to the auction house: RequestMoreCommoditySearchResults, RequestMoreItemSearchResults, ReplicateItems. Also reaches: SendMail. Names other addons: none. Optional deps in the .toc: none.
-- **CheapCrates** sends to the auction house: SearchForItemKeys, RequestMoreBrowseResults, SendSearchQuery, RefreshCommoditySearchResults, RefreshItemSearchResults, StartCommoditiesPurchase, ConfirmCommoditiesPurchase, PlaceBid. Also reaches: nothing. Names other addons: none. Optional deps in the .toc: none.
+- **CheapCrates** sends to the auction house: SearchForItemKeys, RequestMoreBrowseResults, SendSearchQuery, RefreshCommoditySearchResults, RefreshItemSearchResults, StartCommoditiesPurchase, ConfirmCommoditiesPurchase, PlaceBid. Also reaches: nothing. Names other addons: ItemSniper (Owned.lua). Optional deps in the .toc: none.
 - **CraftingBuddy** sends to the auction house: SendBrowseQuery, SearchForItemKeys, RequestMoreBrowseResults, SendSearchQuery, SendSellSearchQuery, RefreshCommoditySearchResults, RefreshItemSearchResults, RequestMoreCommoditySearchResults, RequestMoreItemSearchResults, StartCommoditiesPurchase, ConfirmCommoditiesPurchase, PlaceBid, PostCommodity, PostItem, CancelAuction, QueryOwnedAuctions, ReplicateItems. Also reaches: TakeInboxItem, TakeInboxMoney, BuyMerchantItem, TSM_API. Names other addons: ItemSniper (Core.lua, Gate.lua, Leftovers.lua, Prices.lua, Reader.lua, Recipes.lua). Optional deps in the .toc: ItemSniper, TradeSkillMaster.
 - **EnchSellerHelper** sends to the auction house: SearchForItemKeys. Also reaches: SendChatMessage, SendWho, InviteUnit, TSM_API. Names other addons: none. Optional deps in the .toc: none.
 - **AHScanner** sends to the auction house: SendBrowseQuery, SearchForItemKeys, RequestMoreBrowseResults, SendSearchQuery, RefreshCommoditySearchResults, RequestMoreCommoditySearchResults. Also reaches: TSM_API. Names other addons: ItemSniper (AHScanner.lua); SnipeLite (AHScanner.lua). Optional deps in the .toc: ItemSniper, SnipeLite.
@@ -46,10 +46,10 @@ What the documents cost to read whole (about 4 characters a token):
 | `item_sniper` | `docs/LATER.md` | 10 KB | 2,500 tokens |
 | `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 73 KB | 18,600 tokens |
 | `wow_addon_notes` | `research/AUCTION-HOUSE-SPEED.md` | 17 KB | 4,300 tokens |
+| `wow_addon_notes` | `ADDON-MAP.md` | 12 KB | 3,100 tokens |
 | `wow_addon_notes` | `research/OPTIONS-MENUS.md` | 12 KB | 3,100 tokens |
-| `wow_addon_notes` | `ADDON-MAP.md` | 12 KB | 3,000 tokens |
 | `wow_addon_notes` | `CLAUDE.md` | 12 KB | 3,000 tokens |
 | `wow_addon_notes` | `research/OFF-SWITCH.md` | 11 KB | 2,800 tokens |
 | `wow_addon_notes` | `STANDARDS.md` | 11 KB | 2,700 tokens |
 
-Links between addons (`LINKS` in this script): all 15 found on both sides.
+Links between addons (`LINKS` in this script): all 17 found on both sides.
