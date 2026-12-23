@@ -16,7 +16,7 @@ from the checkouts: `grep` it, do not read it. This page is kept by hand ("Keepi
 | **Crafting Buddy** (`/cb`) | `crafting_buddy`, `CraftingBuddy/` | Recipes, what they cost and earn, a shopping order bought a press at a time, a crafting window, the cost ledger, posting and cancelling crafted goods. | yes: reads, buys, posts, cancels | `docs/CODE-OVERVIEW.md`; the plan is `docs/FOUNDATION.md` |
 | **AH Cold Call** (`/coldcall`) | `AH_cold_call`, `AHColdCall/` | Lists an item's sellers, then prefills a "sell it to me COD" mail to each. Never sends a mail itself. | yes: reads only | `docs/CODE-OVERVIEW.md` |
 | **Ench Seller Helper** (`/esh`) | `ench_seller_helper`, `EnchSellerHelper/` | Lists the player's enchants and announces them by click (say, yell, Trade, whisper), with a never-twice check. | one price lookup call | `docs/CODE-OVERVIEW.md` |
-| **Cheap Crates** (`/crates`) | `cheap_crates`, `CheapCrates/` | Prices Waylaid Crates and their fill bundles, ranks by cost per Merchant's Favor, buys the cheapest set a press at a time. | yes: reads, buys | `docs/CODE-OVERVIEW.md` |
+| **Cheap Crates** (`/crates`) | `cheap_crates`, `CheapCrates/` | Prices Waylaid Crates and their fill bundles, ranks by cost per Merchant's Favor, buys the cheapest set a press at a time; fill or sell for crates you own; crafts bundles bought as base materials. | yes: reads, buys | `docs/CODE-OVERVIEW.md` |
 
 Not in these repositories: TradeSkillMaster (third party; prices through `TSM_API`, its accounting in
 `TradeSkillMasterDB`; quick start section 12).
@@ -39,7 +39,7 @@ Open only the owner's repository unless section 3 names a link.
 | Gold and item movement records, comparing ledgers | Gold Journal | `GoldJournal.lua` |
 | Asking sellers by mail | AH Cold Call | `Scan.lua`, `MailPanel.lua` |
 | Selling enchants in chat, buyer tracking, whispers, invites | Ench Seller Helper | `Whisper.lua`, `Window.lua` |
-| Waylaid Crates and Merchant's Favor | Cheap Crates | `Scan.lua`, `Buy.lua` |
+| Waylaid Crates and Merchant's Favor | Cheap Crates | `Scan.lua`, `Buy.lua`, `Owned.lua`, `Craft.lua` |
 | A rule for every addon (Pause, layouts, options, log window) | `STANDARDS.md` here | the research file the entry names |
 
 ## 3. Where one addon depends on another
