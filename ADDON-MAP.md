@@ -18,6 +18,10 @@ from the checkouts: `grep` it, do not read it. This page is kept by hand ("Keepi
 | **Ench Seller Helper** (`/esh`) | `ench_seller_helper`, `EnchSellerHelper/` | Lists the player's enchants and announces them by click (say, yell, Trade, whisper), with a never-twice check. | one price lookup call | `docs/CODE-OVERVIEW.md` |
 | **Cheap Crates** (`/crates`) | `cheap_crates`, `CheapCrates/` | Prices Waylaid Crates and their fill bundles, ranks by cost per Merchant's Favor, buys the cheapest set a press at a time; fill or sell for crates you own; crafts bundles bought as base materials. | yes: reads, buys | `docs/CODE-OVERVIEW.md` |
 
+Not an addon with code, and not in these repositories: **AH Web Data** (`AHWebData/`, global table `AHWebData`), a
+data-only folder written every 15 minutes by the PC script in `usshadowop/AH_data`, `pc/` (AH Feed; its `README.md`
+has the 16 columns and the SQLite history at `C:\AHFeed`). Built 2026-12-24, not yet running; no addon reads it yet.
+
 Not in these repositories: TradeSkillMaster (third party; prices through `TSM_API`, its accounting in
 `TradeSkillMasterDB`; quick start section 12).
 
