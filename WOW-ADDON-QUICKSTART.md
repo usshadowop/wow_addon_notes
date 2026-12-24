@@ -807,8 +807,12 @@ where it exists) before using it as a key, comparing it or splitting it.
   `.../auctions/{houseId}` and `.../auctions/{houseId}/commodities`. Rulesets 1 PvP, 2 Normal, 3 Roleplay, 15
   Roleplay PvP; the ruleset does not filter, all 15 houses (110-121, 123-125) come back under each. Sorted by ID
   inside a faction the order is PvP, Normal, Hardcore, Roleplay, Roleplay PvP, so US PvP Horde should be 113 and its
-  neutral house 116 (inferred; prove against MetaForge `us-pvp-horde`). A snapshot about hourly, 50,000 to 68,000
-  auctions and about 9 MB per busy house, 36,000 requests an hour per client. The item endpoint returns 404 for about
+  neutral house 116 (inferred). Checked 2026-12-24 with credentials, through the owner's recorder
+  (`usshadowop/AH_data`): the routes work, and the house it records as Horde matched MetaForge `us-pvp-horde` on 10
+  of 10 busy commodities, lowest price and units to the copper, same hour (the house ID itself is in the recorder's
+  config, not read here). A snapshot about hourly; the first real one had 241,087 Horde auctions (14.7 MB items +
+  8.7 MB commodities) and 27,146 neutral (2.5 MB), far above the 50,000 to 68,000 first read. The house list's
+  `Last-Modified` is a few seconds before each house file's own. 36,000 requests an hour per client. The item endpoint returns 404 for about
   4 in 10 auctioned items. An addon cannot reach any of it: a website records it and serves a Lua file to download.
 
 ## 13. Performance
