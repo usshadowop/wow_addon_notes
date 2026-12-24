@@ -34,7 +34,7 @@ Open only the owner's repository unless section 3 names a link.
 | Sniping speed, the scan, the request budget, the buy key | Item Sniper | `ItemSniper.lua` (`ItemSniper.Budget`, the scan), `tests/speed.py`; `research/AUCTION-HOUSE-SPEED.md` first |
 | A stripped test of a buying idea before it goes into Item Sniper | Snipe Lite | `SnipeLite/SnipeLite.lua` |
 | Flips, flip stock, lots and what a unit cost | Item Sniper | `Flip.lua`, `Other.lua` |
-| Selling, vendor-or-auction rule, posting, undercutting, cancelling (bought goods) | Item Sniper | `Sell.lua`, `QuickSell.lua`, `AutoPost.lua`, `AutoCancel.lua`, `Auctions.lua` |
+| Selling, vendor-or-auction rule, posting, undercutting, cancelling (bought goods; crafted goods too since 1.191.0, by Crafting Buddy's rule) | Item Sniper | `Sell.lua`, `QuickSell.lua`, `AutoPost.lua`, `AutoCancel.lua`, `Auctions.lua` |
 | Disenchant deals | Item Sniper | the `Enchant*.lua` files |
 | Mailbox, bank, bag check | Item Sniper | `Record.lua` (the mailbox), `Bank.lua`, `BagCheck.lua` |
 | Recipes, reagent prices, the shopping order, crafting, cost of crafted goods, posting crafted goods | Crafting Buddy | `Recipes.lua`, `Prices.lua`, `Order.lua`, `Crafter.lua`, `Ledger.lua`, `Post.lua` |
@@ -60,6 +60,8 @@ opening the other side too; nothing else crosses a repository line.
 | Item Sniper `Other.lua`, `Sell.lua` (`craftWarn`), `Craft.lua` | `CraftingBuddy.GetCost(itemID)`, `CraftingBuddy.IsCraftedGood(itemID)` | Crafting Buddy `Ledger.lua` | cost of a crafted unit for profit and the sell warning |
 | Item Sniper `Leftovers.lua` (its window, and auto post for the taken items) | `CraftingBuddy.Leftovers()`; an older Crafting Buddy: `CraftingBuddyDB.ledger.lots` | Crafting Buddy `Leftovers.lua` (0.68.0; the row's fields are at its top) | what a crafting session left to sell, less what the queue keeps |
 | Crafting Buddy `Leftovers.lua` | `ItemSniper.ShowLeftovers()`, `ItemSniper.Leftovers.isShown`, `.hide` | Item Sniper `Leftovers.lua` (1.183.0) | the "Sell in Item Sniper" buttons and `/cb leftovers` |
+| Item Sniper `AutoCancel.lua`, `Leftovers.lua` | `CraftingBuddy.CancelInfo(id)`, `.JudgeListings(id, rows, commodity)`, `.CraftPays(id)`, `.IsNewFloor(id, low)` | Crafting Buddy `Cancel.lua` (0.72.0) | auto cancel and relisting of crafted goods by Crafting Buddy's rule |
+| Crafting Buddy `Cancel.lua` | `ItemSniper.AutoCancel.coversCrafted()` | Item Sniper `AutoCancel.lua` (1.191.0) | Crafting Buddy cancels nothing while Item Sniper does |
 | Item Sniper `Craft.lua` | `CraftingBuddy.Window.Toggle` | Crafting Buddy `Window.lua` | `/snipe craft` opens Crafting Buddy's window |
 | Item Sniper `AHMode.lua` (the AH mode switch) | `CraftingBuddy.SetIdle(on, house)`, `.UserPaused()`, `.SetPaused`, `.Awake`, `.Window.Show` | Crafting Buddy `Core.lua` (0.71.0) | at the auction house the addon not chosen is idle |
 | Crafting Buddy `Core.lua`, `Minimap.lua` | `ItemSniper.AHMode`: `.house`, `.apply`, `.set`, `.slash`, `.available`, `.get`, `.TEXT` | Item Sniper `AHMode.lua` (1.188.0) | the same switch from its side; the choice is saved in `ItemSniperDB.ahMode` |
