@@ -766,6 +766,12 @@ where it exists) before using it as a key, comparing it or splitting it.
   `LOOT_WINDOW_COIN_SOUND`. **Never use `SOUNDKIT.TELL_MESSAGE`** (the whisper "pst"): it makes the player think
   a whisper came in.
 - **Flash the taskbar icon:** `(C_Client and C_Client.FlashClientIcon or FlashClientIcon)()`.
+- **A shift-clicked item into your own edit box:** the game's modified-click handler ends in
+  `ChatFrameUtil.InsertLink(link)` (`Blizzard_ChatFrameBase/Shared/ChatFrameUtil.lua`) [source]; the old global
+  `ChatEdit_InsertLink` is only in the deprecation fallbacks. `hooksecurefunc(ChatFrameUtil, "InsertLink", fn)` and
+  take the link when your box `HasFocus()` [unverified in game; worked example `SnipeLite/SnipeLite.lua`, the Add
+  row]. A dropped item: `GetCursorInfo()` gives `"item", itemID, link` in the box's `OnReceiveDrag` and
+  `OnMouseDown`, then `ClearCursor()`.
 - **Money text:** amounts are in copper (1g = 10000). `GetMoneyString(copper)` gives the game's own coin text.
 - **Repaint on a timer, not inside hot events.** Update windows a few times a second from `OnUpdate` or
   `C_Timer`, never from inside a search answer handler.
