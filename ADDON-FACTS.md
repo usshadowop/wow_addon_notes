@@ -11,7 +11,7 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 | `EnchSellerHelper` | `ench_seller_helper` | 0.69.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 470 KB in 20 files | Window.lua 71 KB, EnchSellerHelper.lua 43 KB, Whisper.lua 36 KB |
 | `AHScanner` | `item_sniper` | 0.4.0 | AHScannerDB | `/ahs` | 52 KB in 2 files | AHScanner.lua 50 KB, Lists.lua 2 KB |
 | `GoldJournal` | `item_sniper` | 0.2.0 | GoldJournalDB | `/gj` `/goldjournal` | 20 KB in 1 files | GoldJournal.lua 20 KB |
-| `ItemSniper` | `item_sniper` | 1.186.0 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2094 KB in 52 files | ItemSniper.lua 421 KB, Sell.lua 149 KB, Flip.lua 141 KB |
+| `ItemSniper` | `item_sniper` | 1.187.0 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2097 KB in 52 files | ItemSniper.lua 421 KB, Sell.lua 149 KB, Flip.lua 141 KB |
 | `SnipeLite` | `item_sniper` | 0.22.0 | SnipeLiteDB | `/sl` | 69 KB in 2 files | SnipeLite.lua 66 KB, List.lua 3 KB |
 
 - **AHColdCall** sends to the auction house: RequestMoreCommoditySearchResults, RequestMoreItemSearchResults, ReplicateItems. Also reaches: SendMail. Names other addons: none. Optional deps in the .toc: none.
@@ -35,7 +35,7 @@ What the documents cost to read whole (about 4 characters a token):
 | `ench_seller_helper` | `CHANGELOG.md` | 98 KB | 25,000 tokens |
 | `ench_seller_helper` | `docs/HANDOFF-ARCHIVE.md` | 37 KB | 9,400 tokens |
 | `ench_seller_helper` | `docs/CODE-OVERVIEW.md` | 36 KB | 9,200 tokens |
-| `item_sniper` | `CHANGELOG.md` | 428 KB | 109,600 tokens |
+| `item_sniper` | `CHANGELOG.md` | 429 KB | 109,900 tokens |
 | `item_sniper` | `README.md` | 108 KB | 27,700 tokens |
 | `item_sniper` | `docs/CODE-OVERVIEW.md` | 58 KB | 14,900 tokens |
 | `item_sniper` | `docs/SPEED.md` | 48 KB | 12,300 tokens |
