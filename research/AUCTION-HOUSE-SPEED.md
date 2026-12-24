@@ -166,6 +166,17 @@ by hundreds of units between refreshes (Runecloth: units leaving the total came 
 sold per day), so falls in the total are not sales; [unverified] whether that is post-and-cancel churn or a count
 that flickers.
 
+**One item's book read beside a list scan [game, 1.60.1; AH Scanner 0.3.0, 2026-12-23 22:00 to 2026-12-24 07:30
+local, Runecloth].** `RefreshCommoditySearchResults` brought no rows within 3 s when `SearchForItemKeys` requests
+for other items went out between the first search and the refresh (seen on two runs, the only two tries); a full
+`SendSearchQuery` for the item each time worked 2,052 times in a row, one every 15.6 s. So an addon that mixes list
+scans with single-item reads should not rely on the refresh. Every commodity row carried a numeric `auctionID` and a
+`timeLeftSeconds` (97% of new rows showed just under 2, 8 or 24 hours at first sight). The id names a seller's row
+at one price, not one auction: 327 of 1,647 rows grew in quantity under the same id. A row that shrinks was bought
+in part; a row that vanishes whole between two reads can be a purchase or a cancel. Auction house activity by hour
+(lowest prices 12% or more under the half-hour median, 100 busiest items): 350 to 580 an hour from 2 PM to 1 AM
+local, 40 to 56 an hour from 4 AM to 7:30 AM; the cheap prices did not last longer at night.
+
 **A cheap listing says another one is coming, for about 5 seconds.** [game, 1.60.1; Snipe Lite recordings of
 2026-12-18 to 21, 49 minutes on one commodity (Runecloth), listings at or below its vendor price, six cheapest
 rows] 45 times a lot of 1 to 4 cheap units appeared where nothing cheap stood (38 of them a single unit). A
