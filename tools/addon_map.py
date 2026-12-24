@@ -43,6 +43,10 @@ OUTSIDE = ["SendMail", "TakeInboxItem", "TakeInboxMoney", "SendChatMessage", "Se
 # Where one addon depends on a name another addon owns: (who depends, file, pattern there, who owns, file, pattern).
 # Paths are from the folder holding the repositories. Add a row when a new link is built; --check keeps them honest.
 LINKS = [
+    ("Item Sniper", "item_sniper/ItemSniper/AHMode.lua", r"CB\.SetIdle",
+     "Crafting Buddy", "crafting_buddy/CraftingBuddy/Core.lua", r"function CB\.SetIdle"),
+    ("Crafting Buddy", "crafting_buddy/CraftingBuddy/Core.lua", r"mode\.house",
+     "Item Sniper", "item_sniper/ItemSniper/AHMode.lua", r"function M\.house"),
     ("Cheap Crates", "cheap_crates/CheapCrates/Owned.lua", r"IS\.AutoPost\.pick",
      "Item Sniper", "item_sniper/ItemSniper/AutoPost.lua", r"function AP\.pick"),
     ("Cheap Crates", "cheap_crates/CheapCrates/Owned.lua", r"f\.autoItems",

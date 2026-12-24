@@ -11,8 +11,8 @@ What "does nothing" means, exactly:
 - No game event reaches a handler, except the ones a paused addon must still take (below).
 - No `OnUpdate` ticks, no timer fires (they wait; what was due runs once the addon resumes).
 - No key binding and no mouse wheel press does anything.
-- No `hooksecurefunc` body records anything (a sale taken from the mailbox while paused is not counted: the
-  changelog tells the owner to take mail after resuming).
+- **The records are the exception (S31, below):** what only writes down what happened goes on. (Until 2026-12-24 a
+  paused addon recorded nothing, and its books went wrong; AH Cold Call and Ench Seller Helper still work that way.)
 - Every window of the addon closes when the pause begins, and none opens while it lasts: not by an event (a vendor
   opening), not by a command, not by a button. Resuming brings back the windows that were open.
 - Anything the addon was in the middle of stops first (a scan, a shopping order) the way its own Stop does.
@@ -78,6 +78,26 @@ Worked examples: Item Sniper 1.166.0 (`ItemSniper/Pause.lua`, 46 files swept), C
 (`CraftingBuddy/Core.lua`, "Pause") and AH Cold Call 0.4.0 (`AHColdCall/Pause.lua`; an addon with one central
 dispatcher, `CC.On`, so the guard sits there and only its button, a deep-scan `OnUpdate`, a `hooksecurefunc` and the
 panel needed their own). All [sim]: the owner has not yet tried them in game.
+
+## Records go on while paused, and one addon idle at the auction house (S31)
+
+Jon, 2026-12-24: with Item Sniper and Crafting Buddy both enabled he wants to use one or the other without pausing by
+hand, and with the records kept. Built in Item Sniper 1.188.0 and Crafting Buddy 0.71.0, [sim] only.
+
+- **Records:** a handler that only writes down what happened (a purchase already confirmed, mail taken, a post or cancel
+  by anyone, a craft, a vendor buy, the bank) runs while paused, quietly: a log line, no chat, no sound. It must not
+  send anything: check what the handler calls last (a success handler often asks for the next search), and put a refusal
+  at the one place that sends. Mark it with a `pause-exempt: a record` comment, or give the dispatcher a record flag.
+- **A request in flight when the pause begins:** one not yet confirmed is dropped (its price answer must not confirm it);
+  a confirmed one stays, so its success is recorded. While paused no timer gives up an unanswered one, so look at its age
+  before crediting a success to it: the success event does not say whose purchase it was.
+- **Idle:** `paused = the player's saved Pause or idle`, so every guard already written serves both. Idle is never
+  saved, shows a grey minimap icon instead of the red X, and holds only while the auction house is open.
+- **Who is idle** is decided in one file, for both addons (`ItemSniper/AHMode.lua`). Both event frames tell it that the
+  auction house opened before running their own handlers, and it acts once, so the order the game calls them in does not
+  matter. The addon going idle is switched off before the other is switched on.
+- **Coming back on while the auction house is open:** if it opened while the addon was off, the handlers of
+  `AUCTION_HOUSE_SHOW` that were held back are run then.
 
 ## Asleep: no window open, no auction house, no chat (S20)
 

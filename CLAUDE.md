@@ -51,7 +51,7 @@ before working in an addon repository.
 - **Never use the whisper / "pst" sound (`SOUNDKIT.TELL_MESSAGE`).** It makes the owner think a whisper came in. Use
   another sound (a coin, the alarm clock, the raid warning). The tests fail if an addon file names it.
 - **A Pause switch (S13)**, the first option in the settings and the slash command's `pause` word: the whole addon
-  off (no events, ticks, keys, hooks or windows) without the AddOns list and without a /reload; the settings stay
+  off (no events, ticks, keys, hooks or windows; the records go on, S31) without the AddOns list and without a /reload; the settings stay
   within reach. `research/OFF-SWITCH.md`; the addon's pause tests fail when a handler is not guarded.
 - **Ask before altering a feature that already exists (S22).** A change that only adds (an option, window or
   command) needs no word from the owner. A change that would break or alter what the addon already does (how a
