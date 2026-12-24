@@ -152,8 +152,19 @@ changes fell in the same half second of a 5-second cycle, the same one for most 
 prices came out at 5, 10, 15, 20 s. So a scan of the whole list can show a cheap listing up to about 5 s late, and
 asking for the list faster than that mostly gets the same answer. Some rows (gear, a few stackables) also changed
 between the ticks. One item's own book does not seem to follow that clock: in 38 changes of Runecloth's rows (Snipe
-Lite recording) 18 came within 4 s of the one before. [unverified] whether the clock holds in other sessions, and
-whether a scan sent just after the tick plus looks at single items in between finds more; worth a test.
+Lite recording) 18 came within 4 s of the one before. [unverified] whether a scan sent just after the tick plus
+looks at single items in between finds more; worth a test.
+
+Second run **[game, 1.60.1; AH Scanner, 2026-12-23 20:40 to 2026-12-24 02:57 UTC, 6.07 h of the 100-item list in 13
+lists]**: the clock held in a second session, and it is exactly 5.000 s (the best-fitting period stayed at 5.000 with
+no drift over six hours). It governs the **lowest price only**: of 34,157 lowest-price changes 82% came in one
+0.75 s window of the cycle. The **total quantity in the same answer does not follow it**: 9,761 total-only changes
+were spread over the whole cycle, with a weaker 1 s rhythm. So one answer holds a lowest price up to 5 s old beside
+a total that is close to live. Lives of cheap prices (12% or more under the half-hour median; 2,666 of them): 50%
+gone at the next refresh, 22% at the second, median 6.0 s, 90% gone within 25 s. The total of a busy stackable moves
+by hundreds of units between refreshes (Runecloth: units leaving the total came to about 85 times TradeSkillMaster's
+sold per day), so falls in the total are not sales; [unverified] whether that is post-and-cancel churn or a count
+that flickers.
 
 **A cheap listing says another one is coming, for about 5 seconds.** [game, 1.60.1; Snipe Lite recordings of
 2026-12-18 to 21, 49 minutes on one commodity (Runecloth), listings at or below its vendor price, six cheapest
