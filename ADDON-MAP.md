@@ -62,7 +62,7 @@ opening the other side too; nothing else crosses a repository line.
 | Crafting Buddy `Leftovers.lua` | `ItemSniper.ShowLeftovers()`, `ItemSniper.Leftovers.isShown`, `.hide` | Item Sniper `Leftovers.lua` (1.183.0) | the "Sell in Item Sniper" buttons and `/cb leftovers` |
 | Item Sniper `Craft.lua` | `CraftingBuddy.Window.Toggle` | Crafting Buddy `Window.lua` | `/snipe craft` opens Crafting Buddy's window |
 | Item Sniper `AHMode.lua` (the AH mode switch) | `CraftingBuddy.SetIdle(on, house)`, `.UserPaused()`, `.SetPaused`, `.Awake`, `.Window.Show` | Crafting Buddy `Core.lua` (0.71.0) | at the auction house the addon not chosen is idle |
-| Crafting Buddy `Core.lua`, `Minimap.lua` | `ItemSniper.AHMode`: `.house`, `.apply`, `.set`, `.attach`, `.slash`, `.available`, `.get`, `.TEXT` | Item Sniper `AHMode.lua` (1.188.0) | the same switch from its side; the choice is saved in `ItemSniperDB.ahMode` |
+| Crafting Buddy `Core.lua`, `Minimap.lua` | `ItemSniper.AHMode`: `.house`, `.apply`, `.set`, `.slash`, `.available`, `.get`, `.TEXT` | Item Sniper `AHMode.lua` (1.188.0) | the same switch from its side; the choice is saved in `ItemSniperDB.ahMode` |
 | Item Sniper `ItemSniper.lua` (Pause section) | `SnipeLite_SetPaused`, `SnipeLiteDB.paused`, `AHScanner_SetPaused`, `AHScannerDB.paused` | Snipe Lite, AH Scanner | pause boxes for the small tools in Item Sniper's settings |
 | Snipe Lite (`/sl pull`) | `ItemSniperDB.items` (`itemID`, `maxPrice`) | Item Sniper | fill its list from the watch list |
 | Snipe Lite (Start, Stop) | `ItemSniper_FastGraphics("lite", running)` | Item Sniper `Graphics.lua` | the frame-rate cap off and the lowest graphics preset while either sniper runs at the auction house (1.182.0 / 0.21.0) |
@@ -83,7 +83,7 @@ and the owner's rule is that sniping never gets slower. How each one stands back
 
 - **Item Sniper:** `ItemSniper.Budget` (its own request budget) and the throttle check; it is the one the others yield to.
 - **The AH mode switch** (Item Sniper `AHMode.lua`): Sniper or Crafting chosen, the other of the two sends nothing at
-  the auction house. On Both (the start value) they share it as below.
+  the auction house. On Both (the start value) they share it as below. Its bar is always on screen there (1.190.0).
 - **Crafting Buddy:** `Gate.lua` `G.Busy()`: the throttle, `ItemSniper.IsScanning()`, and a watch on every sending
   call by anyone in the last 3 s. The fullest gate; the model for a new addon.
 - **Snipe Lite, AH Scanner, Cheap Crates (`ns.ThrottleReady()`), AH Cold Call:** only

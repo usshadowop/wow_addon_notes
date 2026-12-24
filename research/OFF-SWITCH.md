@@ -96,6 +96,9 @@ hand, and with the records kept. Built in Item Sniper 1.188.0 and Crafting Buddy
 - **Who is idle** is decided in one file, for both addons (`ItemSniper/AHMode.lua`). Both event frames tell it that the
   auction house opened before running their own handlers, and it acts once, so the order the game calls them in does not
   matter. The addon going idle is switched off before the other is switched on.
+- **The switch between two addons is a frame of its own on `UIParent`**, shown whenever the auction house is open, with no
+  X, not in `UISpecialFrames`, and outside the list of windows Pause closes. On the addons' windows it went away with
+  them, and Jon could not find it again (Item Sniper 1.188.0, seen in game; a bar since 1.190.0 [sim]).
 - **Coming back on while the auction house is open:** if it opened while the addon was off, the handlers of
   `AUCTION_HOUSE_SHOW` that were held back are run then.
 
