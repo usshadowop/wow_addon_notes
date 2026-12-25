@@ -34,8 +34,10 @@ window as minimized or expanded. Crafting Buddy 0.35.0 (`CraftingBuddy/Layouts.l
 [sim, tests only, not yet seen in game].
 
 Saving takes an open window where it stands and a closed one where it is remembered. Loading moves every window
-to its place (remembered, as a drag would be), opens the ones that were open and closes the ones that were not; the
-main window is moved but neither opened nor closed. A "lock windows" option, where the addon has one, stops drags
+to its place (remembered, as a drag would be), opens the ones that were open and closes the ones that were not, the
+main window included: with Escape (S21) and Close all (S29) closing it too, a default layout that only moves it brings
+back every window but that one [sim; the owner reported it on Item Sniper 1.191.0, fixed in 1.191.1]. Clamp a place to the screen by
+the height the window will have (folded or expanded in the layout), not the one it has before the load. A "lock windows" option, where the addon has one, stops drags
 but not a load. [sim] (Item Sniper 1.155.0, its tests; the owner uses Save and Load layout in game [game, 1.155.0+].)
 
 The default layout (2) applies when the context's "show" event comes (`AUCTION_HOUSE_SHOW`, `MAIL_SHOW`,
