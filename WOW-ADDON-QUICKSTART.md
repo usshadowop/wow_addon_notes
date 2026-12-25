@@ -795,9 +795,12 @@ where it exists) before using it as a key, comparing it or splitting it.
   double.** Snipe Lite's own win log had 623 Runecloth bought in one stretch where `csvBuys` said 1,227 (its
   `stackSize` column added up to 623). Sales that another addon read once from the mailbox show 1 to 8 times over.
   Adding up `stackSize` is not exact either: it came to 1,871 where 2,513 were bought, since a row can stand for
-  several mails. The likely cause is one mail counted again each time the inbox is read [unverified]. So use these
-  rows for which item and roughly when, never to set another ledger's units or gold right. The character's own
-  gold changes (Gold Journal) are the check to use.
+  several mails. The mechanism [source, TSM's `LibTSMService/Source/Ledger/Mail.lua` and `Transactions.lua`]: it
+  writes the row when `TakeInboxMoney`, `TakeInboxItem` or `AutoLootMailItem` is called, before the mail leaves the
+  inbox, never checks whether that mail was counted already, and adds a second row with the same item, price, seller and
+  stack size to the first one's `quantity`. So every repeated take of one mail counts it again; what repeats it (most
+  likely a mail opener's retry) is [unverified]. Use these rows for which item and roughly when, never to set another
+  ledger's units or gold right. The character's own gold changes (Gold Journal) are the check to use.
 - **TSM and price websites show the same hourly auction data [files and site read 2026-12-23, 8 items, one market].**
   MetaForge (`metaforge.app/api/wow-forever/auctions/us-pvp-horde/items/<id>`, copper, no key) and TSM's app file
   (`TradeSkillMaster_AppHelper\AppData.lua`, `minBuyout` and `numAuctions`) agreed to the copper and to the auction
