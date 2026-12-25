@@ -791,6 +791,13 @@ where it exists) before using it as a key, comparing it or splitting it.
   `csvIncome` and `csvExpense` (`type,amount,otherPlayer,player,time`; postage, repair bills, money transfers). Each
   value is one string with `\n` between rows. It does not record crafts, disenchants, loot or bank moves. Use it to
   check another addon's ledger before building a new recorder.
+- **[game, saved files read 2026-12-25] Do not trust the `quantity` column of those TSM rows on Forever: it runs about
+  double.** Snipe Lite's own win log had 623 Runecloth bought in one stretch where `csvBuys` said 1,227 (its
+  `stackSize` column added up to 623). Sales that another addon read once from the mailbox show 1 to 8 times over.
+  Adding up `stackSize` is not exact either: it came to 1,871 where 2,513 were bought, since a row can stand for
+  several mails. The likely cause is one mail counted again each time the inbox is read [unverified]. So use these
+  rows for which item and roughly when, never to set another ledger's units or gold right. The character's own
+  gold changes (Gold Journal) are the check to use.
 - **TSM and price websites show the same hourly auction data [files and site read 2026-12-23, 8 items, one market].**
   MetaForge (`metaforge.app/api/wow-forever/auctions/us-pvp-horde/items/<id>`, copper, no key) and TSM's app file
   (`TradeSkillMaster_AppHelper\AppData.lua`, `minBuyout` and `numAuctions`) agreed to the copper and to the auction
