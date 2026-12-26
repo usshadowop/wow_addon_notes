@@ -552,6 +552,16 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
   sale when `PLAYER_MONEY` shows the gold, and returned items when `BAG_UPDATE_DELAYED` shows them in the bags.
   A refused take (bags full) then counts nothing, a double click counts once, and three identical mails count
   three times.
+- **One mail can be taken several times in a row [game, saved files read 2026-12-26].** The take call repeats while the
+  mail is still in the inbox, also after its gold has come. A record that starts a new claim on each call counts the
+  sale again, and the second claim then uses up the next mail's gold, so later sales are lost. Remember each mail
+  already counted until the inbox shows it gone; or count from the inbox itself: read it on every
+  `MAIL_INBOX_UPDATE` and before a take, and book what left it (Crafting Buddy's `Sales.lua`, Item Sniper's
+  `Record.lua`).
+- **Match a sale to one already seen by price as well as units.** Two auctions of the same item and stack at different
+  prices are otherwise taken for one another, and one of them is never booked.
+- **Items taken from a mail also print the "You receive item" loot line [game, saved files read 2026-12-26]**: a record
+  of loot has to leave out what the mailbox gave.
 - **[source] Filling in a mail** (forever branch, `Blizzard_MailFrame/MailFrame.lua`): `MailFrameTab_OnClick(nil, 2)`
   opens the Send Mail tab; the boxes are `SendMailNameEditBox`, `SendMailSubjectEditBox` and `SendMailBodyEditBox`.
   Its Send button calls `SendMail(name, subject, body)`, then `MAIL_SEND_SUCCESS` or `MAIL_FAILED`. Hook `SendMail`
@@ -806,8 +816,11 @@ where it exists) before using it as a key, comparing it or splitting it.
   writes the row when `TakeInboxMoney`, `TakeInboxItem` or `AutoLootMailItem` is called, before the mail leaves the
   inbox, never checks whether that mail was counted already, and adds a second row with the same item, price, seller and
   stack size to the first one's `quantity`. So every repeated take of one mail counts it again; what repeats it (most
-  likely a mail opener's retry) is [unverified]. Use these rows for which item and roughly when, never to set another
-  ledger's units or gold right. The character's own gold changes (Gold Journal) are the check to use.
+  likely a mail opener's retry) is [unverified]. Never use `quantity` to set another ledger right. In `csvSales`, one
+  row per distinct sale (its `stackSize` units at its `price`, `quantity` ignored) matched the units bought or crafted
+  for most items over a month, and its `time` is when the item sold, not when the mail was taken [files compared
+  2026-12-26]. It can still be short where two mails share one row, so check it against the character's own gold
+  changes (Gold Journal): 80 mails decoded that way were right to the copper.
 - **TSM and price websites show the same hourly auction data [files and site read 2026-12-23, 8 items, one market].**
   MetaForge (`metaforge.app/api/wow-forever/auctions/us-pvp-horde/items/<id>`, copper, no key) and TSM's app file
   (`TradeSkillMaster_AppHelper\AppData.lua`, `minBuyout` and `numAuctions`) agreed to the copper and to the auction
