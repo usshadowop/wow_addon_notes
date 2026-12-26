@@ -18,6 +18,11 @@ rather than a game tag; claims about what the game's data means carry the usual 
   [game] The Damp Note (item 16790, quest 6564) is one: its tooltip says "This Item Begins a Quest", and using it
   opens the quest offer, whose text is the note (Jon's screenshot, 21 Dec 2026, build not noted). Worked example:
   `tools/gen_items.py` in usshadowop/my_little_library.
+- `MailTemplate` (114 rows in build 1.60.1.71619) has the text of the letters that quests and events send (`Body_lang`, with `$N`
+  for the name and `$B` for a line break), Forever's new ones included. No sender, subject or quest: those are the server's.
+  [game] Greatfather Winter's letter reads word for word as row 118 (Jon's screenshot, 26 Dec 2026).
+- A client file such as `Blizzard_MailFrame/MailFrame.lua` can be read from wago.tools too: find its ID with
+  `/api/files?search=<name>&product=wowf`, then `/api/casc/<ID>?download&version=<build>`.
 - [unverified] What is not there: `PageText` (the text of books) is kept by the server, not the client; wago answered
   400 for it. Server-spawned game objects (world books, plaques) are not in `GameObjects.db2` either, which holds
   only client-side spawns. Use Wowhead for those.

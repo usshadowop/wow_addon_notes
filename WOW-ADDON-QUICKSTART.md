@@ -534,6 +534,13 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
 - `GetInboxNumItems()` gives the mail count.
 - `GetInboxHeaderInfo(i)` returns
   `_, _, sender, subject, money, CODAmount, daysLeft, itemCount, wasRead, wasReturned, textCreated, canReply`.
+  A 13th value is `isGM`.
+- **[source]** `GetInboxText(i)` returns `bodyText, stationeryID1, stationeryID2, isTakeable, isInvoice, isConsortium` (client file
+  `Blizzard_MailFrame/MailFrame.lua`, build 1.60.1.71619). The mail window calls it when a mail is opened and on each redraw, so
+  `hooksecurefunc("GetInboxText", ...)` sees every opened letter without the addon opening one itself.
+- **Letters from people and events** (Greatfather Winter): [game] the Reply button is grey and the subject can be blank (Jon's
+  screenshot, 26 Dec 2026), which by the source means `canReply` is false. [unverified] A mail from a player has `canReply`
+  true or `CanComplainInboxItem(i)` true. Worked example: `Mail.lua` in usshadowop/my_little_library.
 - `GetInboxInvoiceInfo(i)` returns `invoiceType, itemName, playerName, bid, buyout, deposit, consignment, ..., count`.
   `invoiceType` is `"seller"` for your sale and `"buyer"` for something you won.
 - `GetInboxItem(i, attachment)` returns `name, itemID, texture, count, ...`.
