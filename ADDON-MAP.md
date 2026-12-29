@@ -15,7 +15,7 @@ from the checkouts: `grep` it, do not read it. This page is kept by hand ("Keepi
 | **Gold Journal** (`/gj`) | `item_sniper`, `GoldJournal/` | Always-on record of gold and bag changes; `/gj tsm` compares TSM, Crafting Buddy and Item Sniper records. | no | the head of `GoldJournal.lua` |
 | **Crafting Buddy** (`/cb`) | `crafting_buddy`, `CraftingBuddy/` | Recipes, what they cost and earn, a shopping order bought a press at a time, a crafting window, the cost ledger, posting and cancelling crafted goods. | yes: reads, buys, posts, cancels | `docs/CODE-OVERVIEW.md`; the plan is `docs/FOUNDATION.md` |
 | **AH Cold Call** (`/coldcall`) | `AH_cold_call`, `AHColdCall/` | Lists an item's sellers, then prefills a "sell it to me COD" mail to each. Never sends a mail itself. | yes: reads only | `docs/CODE-OVERVIEW.md` |
-| **Ench Seller Helper** (`/esh`) | `ench_seller_helper`, `EnchSellerHelper/` | Lists the player's enchants and announces them by click (say, yell, Trade, whisper), with a never-twice check. | one price lookup call | `docs/CODE-OVERVIEW.md` |
+| **Ench Seller Helper** (`/esh`) | `ench_seller_helper`, `EnchSellerHelper/` | Lists the player's enchants and announces them by click (say, yell, Trade, whisper), with a never-twice check. The Restock window (0.74.0) buys enchanting materials a press at a time. | yes: one price lookup call; reads and buys while the Restock window is open | `docs/CODE-OVERVIEW.md` |
 | **Cheap Crates** (`/crates`) | `cheap_crates`, `CheapCrates/` | Prices Waylaid Crates and their fill bundles, ranks by cost per Merchant's Favor, buys the cheapest set a press at a time; fill or sell for crates you own; crafts bundles bought as base materials. | yes: reads, buys | `docs/CODE-OVERVIEW.md` |
 
 Not an addon with code, and not in these repositories: **AH Web Data** (`AHWebData/`, global table `AHWebData`), a
@@ -47,6 +47,7 @@ Open only the owner's repository unless section 3 names a link.
 | Gold and item movement records, comparing ledgers | Gold Journal | `GoldJournal.lua` |
 | Asking sellers by mail | AH Cold Call | `Scan.lua`, `MailPanel.lua` |
 | Selling enchants in chat, buyer tracking, whispers, invites | Ench Seller Helper | `Whisper.lua`, `Window.lua` |
+| Restocking enchanting materials (casts wanted, the shortfall, one-press buying under a most) | Ench Seller Helper | `Restock.lua` (modelled on Crafting Buddy's `Order.lua`) |
 | Waylaid Crates and Merchant's Favor | Cheap Crates | `Scan.lua`, `Buy.lua`, `Owned.lua`, `Craft.lua` |
 | A rule for every addon (Pause, layouts, options, log window) | `STANDARDS.md` here | the research file the entry names |
 
@@ -59,6 +60,7 @@ opening the other side too; nothing else crosses a repository line.
 | Who asks | What it uses | Owned by | Why |
 |---|---|---|---|
 | Crafting Buddy `Gate.lua` | `ItemSniper.IsScanning()` | Item Sniper `ItemSniper.lua` | Crafting Buddy stands back while the sniper scans |
+| Ench Seller Helper `Restock.lua` (0.74.0) | `ItemSniper.IsScanning()` | Item Sniper `ItemSniper.lua` | the Restock window reads and buys nothing while the sniper scans |
 | Crafting Buddy `Prices.lua`, `Reader.lua` | `ItemSniper.Lowest(itemID)` returns price, age | Item Sniper `ItemSniper.lua` (`Flip.lowest`) | reuse a fresh reading instead of a second request |
 | Crafting Buddy `Recipes.lua` (`/cb import`) | saved table `ItemSniperDB.craft.chars` | Item Sniper `Craft.lua` | one-time copy of recipes read by the old Crafting window |
 | Item Sniper `Other.lua`, `Sell.lua` (`craftWarn`), `Craft.lua` | `CraftingBuddy.GetCost(itemID)`, `CraftingBuddy.IsCraftedGood(itemID)` | Crafting Buddy `Ledger.lua` | cost of a crafted unit for profit and the sell warning |
@@ -77,8 +79,8 @@ opening the other side too; nothing else crosses a repository line.
 | Gold Journal (`/gj tsm`) | `CraftingBuddyDB.ledger.lots`, `CraftingBuddy.CharKey`, `CraftingBuddy.Recipes.IsCraftedGood`, `ItemSniperDB.flip`, `ItemSniperDB.other` (lots: `qty`, `cost`), `TradeSkillMasterDB`, `TSM_API` | Crafting Buddy, Item Sniper, TSM | the reconcile test |
 | Cheap Crates `Owned.lua` (the Sell tick on My crates) | `ItemSniper.AutoPost.pick(id, on, name, link)`, `.on()`, `ItemSniper.Flip.db().autoItems`, `ItemSniper.Sell.refresh()` | Item Sniper `AutoPost.lua`, `Flip.lua`, `Sell.lua` | put a crate you own on the sell list (Cheap Crates 0.12.0) |
 
-AH Cold Call and Ench Seller Helper touch no other addon of the owner's. Ench Seller Helper reads
-TSM prices.
+AH Cold Call touches no other addon of the owner's. Ench Seller Helper reads TSM prices and, since 0.74.0, asks Item
+Sniper whether it is scanning (the row above).
 
 Changing the shape of a saved table named above (`ItemSniperDB.items`, `.lists`, `.flip`, `.other`, `.craft`,
 `CraftingBuddyDB.ledger.lots`, `SnipeLiteDB.list`) is a cross-addon change.
@@ -93,6 +95,9 @@ and the owner's rule is that sniping never gets slower. How each one stands back
   the auction house. On Both (the start value) they share it as below. Its bar is always on screen there (1.190.0).
 - **Crafting Buddy:** `Gate.lua` `G.Busy()`: the throttle, `ItemSniper.IsScanning()`, and a watch on every sending
   call by anyone in the last 3 s. The fullest gate; the model for a new addon.
+- **Ench Seller Helper (the Restock window, 0.74.0):** `Restock.busy()`: the throttle, `ItemSniper.IsScanning()`, its own
+  AH mats scan, and for its own reads the mouse on the game's window. It sends only while its Restock window is open.
+  The AH mode switch does not cover it.
 - **Snipe Lite, AH Scanner, Cheap Crates (`ns.ThrottleReady()`), AH Cold Call:** only
   `C_AuctionHouse.IsThrottledMessageSystemReady()`. They do not know Item Sniper is scanning. Item Sniper can pause
   Snipe Lite and AH Scanner from its settings; nothing pauses the other two but their own Pause.
