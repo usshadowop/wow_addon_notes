@@ -357,6 +357,13 @@ end
     raised `Blizzard_AuctionHouseUtil.lua:53: attempt to index local 'rowData' (a nil value)` [game, Crafting Buddy
     0.45.4]. While `AuctionHouseFrame.AuctionsFrame` / `ItemBuyFrame` is shown and `HasSearchResults(key)` is true,
     read the rows the client already holds instead of searching again.
+  - **The same `rowData` error on the Buy tab's item page** [game, 1.60.1, 2026-12-29]: scrolling an item's listings, the
+    list showed blank striped rows and errored on each one crossed. The list makes its rows from a count, `TableBuilder`
+    leaves a row empty when `GetItemSearchResultInfo` answers nil, and the tooltip code indexes it without looking
+    [source, `forever`]. What made the client drop the listings is **[unverified]** (another request is the suspect).
+    An addon can stop the error, not the blank list: wrap `lineOnEnterCallback` with the list's own
+    `SetLineOnEnterCallback` and skip a nil row; only the tooltip path reads it. Worked example: `G.GuardLists` in
+    crafting_buddy `Gate.lua` (0.73.2) [sim]. The list's refresh arrow searches again [source].
 - **Batch:** `C_AuctionHouse.SearchForItemKeys(keys, sorts)` takes **up to 100 keys for one throttle slot**.
   - Read the answer at `AUCTION_HOUSE_BROWSE_RESULTS_UPDATED` (also `..._ADDED`) with `GetBrowseResults()`. Each
     row has `itemKey`, `minPrice` and `totalQuantity`: the lowest price and the total listed, nothing more.
