@@ -5,7 +5,7 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 
 | Addon folder | Repository | Version | Saved tables | Slash | Lua | Biggest files |
 |---|---|---|---|---|---|---|
-| `AHColdCall` | `AH_cold_call` | 0.4.1 | AHColdCallDB | `/ahcc` `/coldcall` | 57 KB in 6 files | MailPanel.lua 21 KB, Scan.lua 15 KB, Core.lua 10 KB |
+| `AHColdCall` | `AH_cold_call` | 0.5.0 | AHColdCallDB | `/ahcc` `/coldcall` | 58 KB in 6 files | MailPanel.lua 22 KB, Scan.lua 15 KB, Core.lua 10 KB |
 | `CheapCrates` | `cheap_crates` | 0.13.0 | CheapCratesDB | `/cheapcrates` `/crates` | 210 KB in 11 files | UI.lua 63 KB, Core.lua 35 KB, Main.lua 23 KB |
 | `CraftingBuddy` | `crafting_buddy` | 0.73.1 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 493 KB in 27 files | Post.lua 50 KB, Order.lua 44 KB, Window.lua 42 KB |
 | `EnchSellerHelper` | `ench_seller_helper` | 0.76.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 535 KB in 21 files | Window.lua 72 KB, Restock.lua 44 KB, EnchSellerHelper.lua 43 KB |

@@ -573,6 +573,9 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
   Its Send button calls `SendMail(name, subject, body)`, then `MAIL_SEND_SUCCESS` or `MAIL_FAILED`. Hook `SendMail`
   and wait for `MAIL_SEND_SUCCESS` to know a mail really went out. Not yet checked in game (AH Cold Call
   [`MailPanel.lua`](https://github.com/usshadowop/AH_cold_call/blob/main/AHColdCall/MailPanel.lua)).
+- **[source] A button on the mail window** (forever branch, `Blizzard_MailFrame`): the mail window is not load on demand, so
+  `MailFrame` exists at `PLAYER_LOGIN`. By the XML, the strip under its bottom edge, right of the two tabs, is free on
+  both tabs: `SetPoint("TOPRIGHT", MailFrame, "BOTTOMRIGHT", -4, -2)`. Not yet seen in game (AH Cold Call 0.5.0).
 - Events: `MAIL_SHOW`, `MAIL_INBOX_UPDATE`, `MAIL_CLOSED`. The inbox is only readable while the mailbox is open,
   and a mail taken with the addon off is never seen.
 
