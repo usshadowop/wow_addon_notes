@@ -22,6 +22,10 @@ Not an addon with code, and not in these repositories: **AH Web Data** (`AHWebDa
 data-only folder written every 15 minutes by the PC script in `usshadowop/AH_data`, `pc/` (AH Feed; its `README.md`
 has the 16 columns and the SQLite history at `C:\AHFeed`). Built 2026-12-24, not yet running; no addon reads it yet.
 
+Small and one-off addons live together in `usshadowop/wow_addon`, one folder each under `addons/` (S32); its `README.md`
+lists them. They are not in the table above: one gets its row here when it moves to a repository of its own, or
+sooner if it sends to the auction house or uses another addon's names.
+
 Not in these repositories: TradeSkillMaster (third party; prices through `TSM_API`, its accounting in
 `TradeSkillMasterDB`; quick start section 12).
 
