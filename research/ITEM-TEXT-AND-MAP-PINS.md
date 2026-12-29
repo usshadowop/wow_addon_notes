@@ -15,8 +15,14 @@ is in the quick start, section 1.
 - [source] The same events fire for a world object (a book on a table, a plaque) and for a readable item in the
   bags. Nothing in them says which one it was. A way round it: look in the bags for an item with the same name
   (My Little Library does this).
-- [unverified] An addon can turn the pages itself to keep the whole text, then turn back to page one, without
-  upsetting the player's view.
+- **[game, 1.60.1.71619] Never call `ItemTextNextPage()` / `ItemTextPrevPage()` from inside an `ITEM_TEXT_READY`
+  handler.** READY for the new page can fire inside the call itself, so every page nests in the one before, and a long text
+  crashes the whole client (`0xC00000FD STACK_OVERFLOW`, not a Lua error that `pcall` could catch). Seen twice on
+  page 14 of the 19-page Belamoore's Research Journal; the crash log's Lua stack showed the 14 nested calls. An
+  addon that turns the pages itself should do one turn per `C_Timer.After`, and check that the same text is still
+  open before each turn [unverified: the deferred way has not been tried in game yet].
+- [game, 1.60.1.71619] The client writes crash logs to `_forever_\Errors\*_Crash_*.txt`. Their "Lua Stack" section names the
+  addon file and line, and `<Set.Addons.All.Loaded>` lists addon versions: read it first when the game itself crashes.
 - [source] Text may be plain or simple HTML (`<HTML><BODY><P>`). Strip the tags to show it in a FontString.
 
 ## World map pins (MapCanvas)
