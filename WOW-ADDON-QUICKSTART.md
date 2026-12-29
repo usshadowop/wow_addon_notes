@@ -79,6 +79,12 @@ shows what).
 - **AddOns folder:** `World of Warcraft\_forever_\Interface\AddOns\<AddonName>\`. The folder name must equal the
   `.toc` file's name. On the owner's PC that AddOns folder is a junction to `G:\My Drive\Wow Add Ons`, so writing
   an addon folder there installs it [game].
+- **A `/reload` is enough after installing: no full game restart.** The owner, 2026-12-28: "You don't need a full
+  game restart for a new addon, /reload works" **[game, the owner's report]**. He said it in answer to a chat that
+  asked for a restart because an addon had gained a new file listed in its `.toc`, so do not ask him to restart for
+  a new file or a new addon folder either; say "/reload". The general belief that the client reads `.toc` files only
+  at startup is for other clients and does not hold here by his report. If a /reload ever does not pick something
+  up, that is a finding to write down here with what it was.
 - **Lua 5.1.** There is no `goto` and no integer division `//`. Bit operations are in the `bit` library.
 - **Reference source:** the `forever` branch of `Gethe/wow-ui-source` on GitHub. It holds Blizzard's own UI code
   and the generated API documentation (`Blizzard_APIDocumentationGenerated`). Look there before guessing a
@@ -937,7 +943,8 @@ To use it for another addon:
     code, and fast-forwards `main` after each commit, so `main` always has every finished change.
   - These sessions may not push git tags (HTTP 403), so a changelog entry's Build line names the commit instead.
   - Speed is tracked per release: every release has a row in [`docs/SPEED.md`](https://github.com/usshadowop/item_sniper/blob/main/docs/SPEED.md) from `tests/speed.py`.
-- **Install for the player:** delete the old folder, copy the new one into `Interface\AddOns`, then `/reload`.
+- **Install for the player:** delete the old folder, copy the new one into `Interface\AddOns`, then `/reload`
+  (enough for a new addon or a new file too: section 1).
   Saved settings live in `WTF\Account\<account>\SavedVariables\<Addon>.lua`, not in the addon folder.
 - **Things only a live server can settle** (Item Sniper's open questions; worth a small in-game test before
   building on them):
