@@ -20,7 +20,7 @@ from the checkouts: `grep` it, do not read it. This page is kept by hand ("Keepi
 
 Not an addon with code, and not in these repositories: **AH Web Data** (`AHWebData/`, global table `AHWebData`), a
 data-only folder written every 15 minutes by the PC script in `usshadowop/AH_data`, `pc/` (AH Feed; its `README.md`
-has the 16 columns and the SQLite history at `C:\AHFeed`). Built 2026-12-24, not yet running; no addon reads it yet.
+has the 16 columns and the SQLite history at `C:\AHFeed`). Running since 2026-12-24, both houses hourly; Item Sniper reads its two arbitrage lists (section 3).
 
 Small and one-off addons live together in `usshadowop/wow_addon`, one folder each under `addons/` (S32); its `README.md`
 lists them. They are not in the table above: one gets its row here when it moves to a repository of its own, or
@@ -75,6 +75,7 @@ opening the other side too; nothing else crosses a repository line.
 | Snipe Lite (`/sl pull`) | `ItemSniperDB.items` (`itemID`, `maxPrice`) | Item Sniper | fill its list from the watch list |
 | Snipe Lite (Start, Stop) | `ItemSniper_FastGraphics("lite", running)` | Item Sniper `Graphics.lua` | the frame-rate cap off and the lowest graphics preset while either sniper runs at the auction house (1.182.0 / 0.21.0) |
 | Snipe Lite (each win) | `ItemSniper.Flip.wonElsewhere(itemID, qty, price, by)` | Item Sniper `Flip.lua` (1.192.0) | the win is a flip in Item Sniper's record, also while that addon is paused (Snipe Lite 0.23.0) |
+| Item Sniper `WebLists.lua` (1.194.0) | `AHWebData.snapshot`, `AHWebData.arbitrage.faction` / `.neutral` (rows: item, most to pay, ...) | AH Feed 0.3.0, `AH_data` `pc/ahfeed/arbitrage.py` | two ranked arbitrage lists among the saved lists, filled again at login |
 | AH Scanner (list drop-downs) | `ItemSniperDB.items`, `ItemSniperDB.lists`, `SnipeLiteDB.list`, `SnipeLite_List` | Item Sniper, Snipe Lite | pick what to record |
 | Gold Journal (`/gj tsm`) | `CraftingBuddyDB.ledger.lots`, `CraftingBuddy.CharKey`, `CraftingBuddy.Recipes.IsCraftedGood`, `ItemSniperDB.flip`, `ItemSniperDB.other` (lots: `qty`, `cost`), `TradeSkillMasterDB`, `TSM_API` | Crafting Buddy, Item Sniper, TSM | the reconcile test |
 | Cheap Crates `Owned.lua` (the Sell tick on My crates) | `ItemSniper.AutoPost.pick(id, on, name, link)`, `.on()`, `ItemSniper.Flip.db().autoItems`, `ItemSniper.Sell.refresh()` | Item Sniper `AutoPost.lua`, `Flip.lua`, `Sell.lua` | put a crate you own on the sell list (Cheap Crates 0.12.0) |
