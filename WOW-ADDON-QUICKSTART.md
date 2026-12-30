@@ -190,6 +190,11 @@ they do nothing. On this client that includes:
 - `C_ChatInfo.SendChatMessage` (all chat a player sends), `C_ChatInfo.PerformEmote(emoteName, targetName)` (`/wave`
   and every other emote) and `C_Ping.SendMacroPing` (`/ping`); targeting
   (`TargetUnit`) is protected outright and needs a secure button: `research/TARGET-AND-PING.md`
+  To send on something the game reports during a click (`TRADE_REPLACE_ENCHANT(existing, replacement)`: their item in
+  the trade window already has an enchant, a `SynchronousEvent` [source]), note it in the event and send from a
+  `HookScript("OnClick")` on the button clicked (`TradeRecipientItem7ItemButton`), which is still inside the click; keep a
+  box with a button for an event that comes later. [unverified] for that slot; the same hook on
+  `TradeFrameTradeButton` does send [game]. Worked example: Ench Seller Helper `Given.lua`.
 
 `ConfirmCommoditiesPurchase` is **not** restricted, so it can run from the quote event.
 
