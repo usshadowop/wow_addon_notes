@@ -55,6 +55,8 @@ LINKS = [
      "Item Sniper", "item_sniper/ItemSniper/ItemSniper.lua", r"function ItemSniper\.IsScanning"),
     ("Ench Seller Helper", "ench_seller_helper/EnchSellerHelper/Restock.lua", r"IS\.IsScanning",
      "Item Sniper", "item_sniper/ItemSniper/ItemSniper.lua", r"function ItemSniper\.IsScanning"),
+    ("Recipe Deals", "wow_addon/addons/RecipeDeals/RecipeDeals/Scan.lua", r"sniper\.IsScanning",
+     "Item Sniper", "item_sniper/ItemSniper/ItemSniper.lua", r"function ItemSniper\.IsScanning"),
     ("Crafting Buddy", "crafting_buddy/CraftingBuddy/Prices.lua", r"IS\.Lowest",
      "Item Sniper", "item_sniper/ItemSniper/ItemSniper.lua", r"function ItemSniper\.Lowest"),
     ("Crafting Buddy", "crafting_buddy/CraftingBuddy/Reader.lua", r"IS\.Lowest",
