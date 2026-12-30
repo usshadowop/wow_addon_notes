@@ -193,8 +193,9 @@ they do nothing. On this client that includes:
   To send on something the game reports during a click (`TRADE_REPLACE_ENCHANT(existing, replacement)`: their item in
   the trade window already has an enchant, a `SynchronousEvent` [source]), note it in the event and send from a
   `HookScript("OnClick")` on the button clicked (`TradeRecipientItem7ItemButton`), which is still inside the click; keep a
-  box with a button for an event that comes later. [unverified] for that slot; the same hook on
-  `TradeFrameTradeButton` does send [game]. Worked example: Ench Seller Helper `Given.lua`.
+  box with a button for an event that comes later. The whisper goes out with the click [game, the owner's log,
+  2026-12-30]; the two strings read as effects ("Agility +4"), not enchant names. The same hook works on
+  `TradeFrameTradeButton` [game]. Worked example: Ench Seller Helper `Given.lua`.
 
 `ConfirmCommoditiesPurchase` is **not** restricted, so it can run from the quote event.
 
