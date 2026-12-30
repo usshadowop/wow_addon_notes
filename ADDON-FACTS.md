@@ -8,7 +8,7 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 | `AHColdCall` | `AH_cold_call` | 0.5.0 | AHColdCallDB | `/ahcc` `/coldcall` | 58 KB in 6 files | MailPanel.lua 22 KB, Scan.lua 15 KB, Core.lua 10 KB |
 | `CheapCrates` | `cheap_crates` | 0.13.0 | CheapCratesDB | `/cheapcrates` `/crates` | 210 KB in 11 files | UI.lua 63 KB, Core.lua 35 KB, Main.lua 23 KB |
 | `CraftingBuddy` | `crafting_buddy` | 0.73.2 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 495 KB in 27 files | Post.lua 50 KB, Order.lua 44 KB, Window.lua 42 KB |
-| `EnchSellerHelper` | `ench_seller_helper` | 0.85.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 555 KB in 21 files | Window.lua 73 KB, Restock.lua 44 KB, EnchSellerHelper.lua 43 KB |
+| `EnchSellerHelper` | `ench_seller_helper` | 0.86.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 558 KB in 21 files | Window.lua 74 KB, Restock.lua 44 KB, EnchSellerHelper.lua 44 KB |
 | `AHScanner` | `item_sniper` | 0.4.0 | AHScannerDB | `/ahs` | 52 KB in 2 files | AHScanner.lua 50 KB, Lists.lua 2 KB |
 | `GoldJournal` | `item_sniper` | 0.2.0 | GoldJournalDB | `/gj` `/goldjournal` | 20 KB in 1 files | GoldJournal.lua 20 KB |
 | `ItemSniper` | `item_sniper` | 1.193.0 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2160 KB in 54 files | ItemSniper.lua 427 KB, Sell.lua 150 KB, Flip.lua 142 KB |
@@ -32,10 +32,10 @@ What the documents cost to read whole (about 4 characters a token):
 | `crafting_buddy` | `docs/FOUNDATION.md` | 32 KB | 8,300 tokens |
 | `crafting_buddy` | `docs/CODE-OVERVIEW.md` | 17 KB | 4,300 tokens |
 | `crafting_buddy` | `docs/ITEM-SNIPER-HANDOFF.md` | 11 KB | 2,800 tokens |
-| `ench_seller_helper` | `CHANGELOG.md` | 114 KB | 29,300 tokens |
-| `ench_seller_helper` | `docs/CODE-OVERVIEW.md` | 40 KB | 10,200 tokens |
+| `ench_seller_helper` | `CHANGELOG.md` | 115 KB | 29,600 tokens |
+| `ench_seller_helper` | `docs/CODE-OVERVIEW.md` | 40 KB | 10,300 tokens |
 | `ench_seller_helper` | `docs/HANDOFF-ARCHIVE.md` | 37 KB | 9,400 tokens |
-| `ench_seller_helper` | `docs/HANDOFF.md` | 14 KB | 3,600 tokens |
+| `ench_seller_helper` | `docs/HANDOFF.md` | 15 KB | 3,700 tokens |
 | `item_sniper` | `CHANGELOG.md` | 443 KB | 113,300 tokens |
 | `item_sniper` | `README.md` | 107 KB | 27,500 tokens |
 | `item_sniper` | `docs/CODE-OVERVIEW.md` | 61 KB | 15,700 tokens |
