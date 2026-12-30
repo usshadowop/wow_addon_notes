@@ -17,7 +17,7 @@ from the checkouts: `grep` it, do not read it. This page is kept by hand ("Keepi
 | **AH Cold Call** (`/coldcall`) | `AH_cold_call`, `AHColdCall/` | Lists an item's sellers, then prefills a "sell it to me COD" mail to each. Never sends a mail itself. | yes: reads only | `docs/CODE-OVERVIEW.md` |
 | **Ench Seller Helper** (`/esh`) | `ench_seller_helper`, `EnchSellerHelper/` | Lists the player's enchants and announces them by click (say, yell, Trade, whisper), with a never-twice check. The Restock window (0.74.0) buys enchanting materials a press at a time. | yes: one price lookup call; reads and buys while the Restock window is open | `docs/CODE-OVERVIEW.md` |
 | **Cheap Crates** (`/crates`) | `cheap_crates`, `CheapCrates/` | Prices Waylaid Crates and their fill bundles, ranks by cost per Merchant's Favor, buys the cheapest set a press at a time; fill or sell for crates you own; crafts bundles bought as base materials. | yes: reads, buys | `docs/CODE-OVERVIEW.md` |
-| **Recipe Deals** (`/rd`) | `wow_addon`, `addons/RecipeDeals/RecipeDeals/` | Searches for the recipes of the ticked professions and lists the good buys against a server average. Buys nothing. | yes: reads only, on a click | its `CLAUDE.md`; the rule is `docs/FORMULA.md` |
+| **Recipe Deals** (`/rd`) | `wow_addon`, `addons/RecipeDeals/RecipeDeals/` | Searches for the recipes of the ticked professions and lists those close to their lowest recorded price, to buy and learn. Buys nothing. | yes: reads only, on a click | its `CLAUDE.md`; the rule is `docs/FORMULA.md` |
 
 Not an addon with code, and not in these repositories: **AH Web Data** (`AHWebData/`, global table `AHWebData`), a
 data-only folder written every 15 minutes by the PC script in `usshadowop/AH_data`, `pc/` (AH Feed; its `README.md`
@@ -49,7 +49,7 @@ Open only the owner's repository unless section 3 names a link.
 | Asking sellers by mail | AH Cold Call | `Scan.lua`, `MailPanel.lua` |
 | Selling enchants in chat, buyer tracking, whispers, invites | Ench Seller Helper | `Whisper.lua`, `Window.lua` |
 | Restocking enchanting materials (casts wanted, the shortfall, one-press buying under a most) | Ench Seller Helper | `Restock.lua` (modelled on Crafting Buddy's `Order.lua`) |
-| Good buys on recipes, by profession | Recipe Deals | `Price.lua`, `Scan.lua` |
+| Recipes to learn that are cheap now, by profession | Recipe Deals | `Price.lua`, `Scan.lua` |
 | Waylaid Crates and Merchant's Favor | Cheap Crates | `Scan.lua`, `Buy.lua`, `Owned.lua`, `Craft.lua` |
 | A rule for every addon (Pause, layouts, options, log window) | `STANDARDS.md` here | the research file the entry names |
 
@@ -79,7 +79,7 @@ opening the other side too; nothing else crosses a repository line.
 | Snipe Lite (each win) | `ItemSniper.Flip.wonElsewhere(itemID, qty, price, by)` | Item Sniper `Flip.lua` (1.192.0) | the win is a flip in Item Sniper's record, also while that addon is paused (Snipe Lite 0.23.0) |
 | Item Sniper `WebLists.lua` (1.194.0) | `AHWebData.snapshot`, `AHWebData.arbitrage.faction` / `.neutral` (rows: item, most to pay, ...) | AH Feed 0.3.0, `AH_data` `pc/ahfeed/arbitrage.py` | two ranked arbitrage lists among the saved lists, filled again at login |
 | Recipe Deals `Scan.lua` (0.1.0) | `ItemSniper.IsScanning()` | Item Sniper `ItemSniper.lua` | its search waits while the sniper scans |
-| Recipe Deals `Price.lua` (0.1.0) | `AHWebData.snapshot`, `.historyHours`, `.items[id]` columns 1, 6 and 8 | AH Feed, `AH_data` `pc/ahfeed/output.py` | the week's usual price of a recipe |
+| Recipe Deals `Price.lua` (0.2.0) | `AHWebData.snapshot`, `.historyHours`, `.items[id]` columns 6 and 7 | AH Feed, `AH_data` `pc/ahfeed/output.py` | the usual and the lowest price of a recipe this week |
 | AH Scanner (list drop-downs) | `ItemSniperDB.items`, `ItemSniperDB.lists`, `SnipeLiteDB.list`, `SnipeLite_List` | Item Sniper, Snipe Lite | pick what to record |
 | Gold Journal (`/gj tsm`) | `CraftingBuddyDB.ledger.lots`, `CraftingBuddy.CharKey`, `CraftingBuddy.Recipes.IsCraftedGood`, `ItemSniperDB.flip`, `ItemSniperDB.other` (lots: `qty`, `cost`), `TradeSkillMasterDB`, `TSM_API` | Crafting Buddy, Item Sniper, TSM | the reconcile test |
 | Cheap Crates `Owned.lua` (the Sell tick on My crates) | `ItemSniper.AutoPost.pick(id, on, name, link)`, `.on()`, `ItemSniper.Flip.db().autoItems`, `ItemSniper.Sell.refresh()` | Item Sniper `AutoPost.lua`, `Flip.lua`, `Sell.lua` | put a crate you own on the sell list (Cheap Crates 0.12.0) |
