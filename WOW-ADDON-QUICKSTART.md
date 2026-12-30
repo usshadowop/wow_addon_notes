@@ -187,6 +187,9 @@ they do nothing. On this client that includes:
   (`C_TradeInfo`). `AcceptTrade` is a global the game's Trade button calls [source]; it is not in the generated
   docs, so treat it as needing a press too [unverified]
 - `C_ChatInfo.PerformEmote` (an emote such as `"STAND"`, also from an addon)
+  A typed emote becomes its token through the global `hash_EmoteTokenList["/BOW"]` (upper case, with the slash), filled
+  from `EMOTE<n>_CMD<m>` / `EMOTE<n>_TOKEN`; the chat box passes the typed name as `targetName` [source:
+  `ChatFrameUtil.lua`, `ChatFrameEditBox.lua`]
 - `C_ChatInfo.SendChatMessage` (all chat a player sends), `C_ChatInfo.PerformEmote(emoteName, targetName)` (`/wave`
   and every other emote) and `C_Ping.SendMacroPing` (`/ping`); targeting
   (`TargetUnit`) is protected outright and needs a secure button: `research/TARGET-AND-PING.md`
