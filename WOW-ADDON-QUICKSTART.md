@@ -498,8 +498,8 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
 - **An item the house does not take is refused inside the call:** `AUCTION_HOUSE_SHOW_ERROR(err)` fires before
   `PostItem` returns, the return is not truthy, and no `AUCTION_CREATED` follows **[game, 1.60.1]**. Ask
   `IsSellItemValid` first (it said no for the same items **[game]**) and clear what you noted as posted. Seen on
-  every piece of armour from one character's bags while stackables went up; damaged gear is the likely reason
-  **[unverified]** (`C_Container.GetContainerItemDurability(bag, slot)` tells).
+  every piece of armour from one character's bags while stackables went up; it was damaged, and damaged
+  gear cannot be auctioned until repaired **[game, 1.60.1]** (`C_Container.GetContainerItemDurability(bag, slot)` tells).
 - **The house's cut is 5%** of a sale at your faction's house, **15% at the neutral one** (Booty Bay, Gadgetzan,
   Everlook, one shared market) **[unverified: owner and Forever guides]**. The game does not say which house is open:
   `AUCTION_HOUSE_SHOW` has no payload and `C_AuctionHouse` no call for it **[doc]**; tell it from the zone (Item
