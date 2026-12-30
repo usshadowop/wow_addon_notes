@@ -851,6 +851,17 @@ where it exists) before using it as a key, comparing it or splitting it.
   Blizzard's web API; MetaForge does not say so [unverified]. A community post
   (`us.forums.blizzard.com/en/blizzard/t/60334`) lists that API's Forever auction routes. The addon's live scan is
   fresher than either.
+- **All three houses of a realm can be compared from MetaForge's listing pages [site read 2026-12-30].**
+  `metaforge.app/api/wow-forever/auctions/<market>?page=N` returns 50 items a page with `min`, `market`, `median`,
+  `units`, `listings` and `vendorBuy`; markets `us-pvp-alliance`, `us-pvp-horde`, `us-pvp-neutral` (7,512, 7,435 and
+  4,093 items). One snapshot, US PvP: the two faction houses are at parity overall (median Alliance/Horde ratio 0.96
+  to 1.07 in every category), and the neutral lowest price is above both houses on 76% of items listed in all three,
+  below both on 5%. Asking prices only, no sales.
+- **Item sources on Forever are not vanilla's [Wowhead Forever, one item, 2026-12-30].** Pattern: Black Whelp Cloak
+  (7289) drops from Redridge Mongrels and has no vendor. Check a source on `wowhead.com/forever/item=<id>` before
+  reasoning from where an item came from in vanilla. Wowhead refuses bulk lookups (HTTP 405 after about 100 item
+  pages, three at a time): look up a handful, do not crawl. Item tables for names and classes: `wago.tools/db2/<Table>/csv?build=<version>`,
+  product `wowf` in `wago.tools/api/builds` (ItemSparse there is partial; Item is whole).
 - `AppData.lua` numbers are base 32 (digits 0-9, A-V): `11D` is 1069 copper.
 - **Blizzard's web API for Forever auctions [community posts and one project's code, read 2026-12-23; no call made
   with credentials, unverified].** Token: POST `oauth.battle.net/token`, client ID and secret as Basic auth,
