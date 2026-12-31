@@ -13,6 +13,10 @@ rather than a game tag; claims about what the game's data means carry the usual 
 - [unverified] `ItemSparse` (19,403 items for Forever) has `Display_lang` (name), `Description_lang` (flavour text),
   `PageID` (above 0 means readable), `Bonding` (4 = quest), `StartQuestID`, `ExpansionID` and more. `Item` has
   `ClassID` and `SubclassID` (class 12 = quest item).
+- [source, 1.60.1.71619] `ItemSparse` there is partial: 12,610 of the 32,080 items in `Item` have no row, mostly gear (the
+  Solid Gold Band, 279845), so an item missing from it can still exist in the game. Wowhead's Forever lists fill the gap:
+  `www.wowhead.com/forever/items/armor?filter=7;1;0` (also `weapons`, `containers`) is "has a flavor text", its rows are in
+  `g_listviews`, and `nether.wowhead.com/forever/tooltip/item/<id>` gives one item's tooltip as JSON (31 Dec 2026).
 - [unverified] Quest-starting items: 560 rows of build 1.60.1.71542's `ItemSparse` have `StartQuestID` set (21 Dec 2026).
   Many written ones have `PageID` 0 and no `Description_lang`, so a filter on pages or flavour text misses them.
   [game] The Damp Note (item 16790, quest 6564) is one: its tooltip says "This Item Begins a Quest", and using it
