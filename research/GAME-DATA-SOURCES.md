@@ -71,3 +71,6 @@ Seen while adding wanted posters to My Little Library (2026-12-19, build 1.60.1.
 - [unverified] With a quest offer open from an object, `UnitGUID("questnpc")` / `UnitGUID("npc")` reads
   `GameObject-0-<server>-<instance>-<zone>-<objectID>-<spawn>` (it may be secret; see the quick start, section 10).
 - Wowhead's human check tripped again after about 10 object pages at one per 2.5 s; one every 7 s got 28 pages through.
+  At one per 0.7 s about 40 item pages came through first (31 Dec 2026). Who sells an item is the `sold-by` Listview on
+  `/forever/item=<id>`, in the page's source only (fetch it; the live DOM drops it); `location` holds zone ids (Orgrimmar
+  1637, Undercity 1497, Thunder Bluff 1638, Stormwind 1519, Ironforge 1537, Darnassus 1657).
