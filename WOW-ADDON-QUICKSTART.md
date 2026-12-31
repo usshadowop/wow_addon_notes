@@ -830,6 +830,8 @@ where it exists) before using it as a key, comparing it or splitting it.
   `DBRegionSaleRate`, `DBRegionSoldPerDay`, `DBMinBuyout`, and the string can be an expression (`DBMarket*0.8`).
 - **[game]** TSM rounds every value to a whole number, as it does copper. A sale rate of 0.94 comes back as 1, or
   as "no value" under 0.5. To get fractions, ask for `source .. "*1000"` and divide by 1000.
+- **[game, seen 2026-12-30]** TSM adds its price lines to another addon's tooltip too: `GameTooltip:SetHyperlink("item:" .. itemID)`
+  is enough.
 - **[game, saved file read 2026-12-23]** TSM's Accounting keeps its own record of money and item movements, whatever
   other addons are paused or closed, and a chat can read it out of game from
   `WTF\Account\<account>\SavedVariables\TradeSkillMaster.lua`. Keys `r@<realm>@internalData@csvSales`, `csvBuys`
