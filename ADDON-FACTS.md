@@ -55,4 +55,4 @@ What the documents cost to read whole (about 4 characters a token):
 | `wow_addon_notes` | `STANDARDS.md` | 12 KB | 3,100 tokens |
 | `wow_addon_notes` | `CLAUDE.md` | 12 KB | 3,000 tokens |
 
-Links between addons (`LINKS` in this script): all 36 found on both sides.
+Links between addons (`LINKS` in this script): all 37 found on both sides.

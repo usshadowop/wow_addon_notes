@@ -76,3 +76,9 @@ What the Forever client hands an addon about recipes and professions, learned bu
 - `SKILL_LINES_CHANGED` fires when a profession is learned or unlearned (Blizzard's professions book redraws on it).
   [source] Right after login the list can be empty for a moment: treat "no profession listed" as "not loaded yet",
   not as "none". [unverified]
+
+## Recipes sold for Merchant's Favor
+
+- The crate vendors sell 308 recipes for Merchant's Favor; by the item tables of build 1.60.1.71619, 300 bind when
+  picked up. Only 8 can be traded, all Engineering schematics (items 264201 to 264206, 264209, 264211; 45 or 180 Favor).
+  Prices from a player guide (wow-professions.com), not read from the vendor. [doc, 2027-01-01]
