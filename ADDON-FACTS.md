@@ -55,17 +55,4 @@ What the documents cost to read whole (about 4 characters a token):
 | `wow_addon_notes` | `STANDARDS.md` | 12 KB | 3,100 tokens |
 | `wow_addon_notes` | `CLAUDE.md` | 12 KB | 3,000 tokens |
 
-Links between addons (`LINKS` in this script): 
-- GONE: Recipe Deals, `wow_addon/addons/RecipeDeals/RecipeDeals/Scan.lua` no longer has /sniper\.IsScanning/ (link Recipe Deals -> Item Sniper)
-- GONE: Recipe Deals, `wow_addon/addons/RecipeDeals/RecipeDeals/Favor.lua` no longer has /ns\.PlanFavor/ (link Recipe Deals -> Cheap Crates)
-- GONE: AH Suite, `wow_addon/addons/AHSuite/AHSuite/AHSuite.lua` no longer has /ItemSniper\.Pause\.set/ (link AH Suite -> Item Sniper)
-- GONE: AH Suite, `wow_addon/addons/AHSuite/AHSuite/AHSuite.lua` no longer has /SnipeLite_SetPaused/ (link AH Suite -> Snipe Lite)
-- GONE: AH Suite, `wow_addon/addons/AHSuite/AHSuite/AHSuite.lua` no longer has /AHScanner_SetPaused/ (link AH Suite -> AH Scanner)
-- GONE: AH Suite, `wow_addon/addons/AHSuite/AHSuite/AHSuite.lua` no longer has /CraftingBuddy\.SetPaused/ (link AH Suite -> Crafting Buddy)
-- GONE: AH Suite, `wow_addon/addons/AHSuite/AHSuite/AHSuite.lua` no longer has /CheapCrates\.ns\.SetPaused/ (link AH Suite -> Cheap Crates)
-- GONE: AH Suite, `wow_addon/addons/AHSuite/AHSuite/AHSuite.lua` no longer has /CheapCrates\.ns/ (link AH Suite -> Cheap Crates)
-- GONE: AH Suite, `wow_addon/addons/AHSuite/AHSuite/AHSuite.lua` no longer has /RecipeDeals\.SetPaused/ (link AH Suite -> Recipe Deals)
-- GONE: Recipe Deals, `wow_addon/addons/RecipeDeals/RecipeDeals/RecipeDeals.lua` no longer has /function A\.SetPaused/ (link AH Suite -> Recipe Deals)
-- GONE: AH Suite, `wow_addon/addons/AHSuite/AHSuite/AHSuite.lua` no longer has /EnchSellerHelper\.setPaused/ (link AH Suite -> Ench Seller Helper)
-- GONE: AH Suite, `wow_addon/addons/AHSuite/AHSuite/AHSuite.lua` no longer has /AHColdCall\.SetPaused/ (link AH Suite -> AH Cold Call)
-- GONE: AH Suite, `wow_addon/addons/AHSuite/AHSuite/AHSuite.lua` no longer has /GoldJournal_SetPaused/ (link AH Suite -> Gold Journal)
+Links between addons (`LINKS` in this script): all 37 found on both sides.
