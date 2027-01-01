@@ -301,11 +301,15 @@ end
   250 when full (`research/AUCTION-HOUSE-SPEED.md`, the third run), so scanning flat out empties it in about
   seven minutes; after that even a purchase waits the long second. Pace routine scanning to about
   one request per second and keep a reserve for what cannot wait.
-- **[game, 1.60.1]** The gate can stay shut for minutes. On 2027-01-01 Crafting Buddy's price reads stopped at 21:20 UTC and none
-  got through by 21:43; every attempt it logged from 21:24 to 21:38 found `IsThrottledMessageSystemReady()` false, through three
-  reopens of the auction house and a /reload, with Item Sniper idle. What shut it is not known, nor whether another message
-  sets it going **[unverified]**. So an addon that waits for the gate must say so on screen and for how long: a bare
-  "checking..." looks like a hang.
+- **[game, 1.60.1]** The auction house can stop answering a player, and the gate then stays shut. On 2027-01-01 no request was
+  answered from about 21:20 to at least 21:48 UTC, through reopens of the auction house and two /reloads. The game's own
+  Auctions tab hung on "Searching..." too. After each opening the first request (one `QueryOwnedAuctions`) already got no
+  answer, and ten searches sent into the shut gate, one every 20 s, got none either: no addon was flooding it, and retrying
+  does not help. The cause, and whether a relog clears it, are **[unverified]**. Say so on screen: a bare "checking..."
+  looks like a hang.
+- **[game, 1.60.1]** In that state `OWNED_AUCTIONS_UPDATED` still fires, with a list that lacks auctions the Auctions tab
+  names. Do not count from it until something has been answered since `AUCTION_HOUSE_SHOW`
+  (`AUCTION_HOUSE_THROTTLED_MESSAGE_RESPONSE_RECEIVED`, or the gate seen open); Crafting Buddy's `G.Answering`, Gate.lua.
 - No event ever pushes other players' new listings. **Seeing a new listing always costs a request.**
 - **[source] The game's own Sell tab greys Create Auction while the gate is closed.** `AuctionHouseSellFrameMixin:CanPostItem`
   (Blizzard_AuctionHouseSellFrame.lua, `forever` branch) returns false with `ERR_GENERIC_THROTTLE` ("doing that too
