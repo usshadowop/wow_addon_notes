@@ -7,11 +7,11 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 |---|---|---|---|---|---|---|
 | `AHColdCall` | `AH_cold_call` | 0.5.0 | AHColdCallDB | `/ahcc` `/coldcall` | 58 KB in 6 files | MailPanel.lua 22 KB, Scan.lua 15 KB, Core.lua 10 KB |
 | `CheapCrates` | `cheap_crates` | 0.13.0 | CheapCratesDB | `/cheapcrates` `/crates` | 210 KB in 11 files | UI.lua 63 KB, Core.lua 35 KB, Main.lua 23 KB |
-| `CraftingBuddy` | `crafting_buddy` | 0.80.1 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 533 KB in 28 files | Post.lua 57 KB, Order.lua 45 KB, Window.lua 44 KB |
+| `CraftingBuddy` | `crafting_buddy` | 0.81.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 539 KB in 28 files | Post.lua 59 KB, Order.lua 45 KB, Window.lua 44 KB |
 | `EnchSellerHelper` | `ench_seller_helper` | 0.94.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 604 KB in 23 files | Window.lua 75 KB, Restock.lua 48 KB, EnchSellerHelper.lua 45 KB |
 | `AHScanner` | `item_sniper` | 0.4.0 | AHScannerDB | `/ahs` | 52 KB in 2 files | AHScanner.lua 50 KB, Lists.lua 2 KB |
 | `GoldJournal` | `item_sniper` | 0.2.0 | GoldJournalDB | `/gj` `/goldjournal` | 20 KB in 1 files | GoldJournal.lua 20 KB |
-| `ItemSniper` | `item_sniper` | 1.196.1 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2159 KB in 54 files | ItemSniper.lua 426 KB, Sell.lua 150 KB, Flip.lua 143 KB |
+| `ItemSniper` | `item_sniper` | 1.197.0 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2160 KB in 54 files | ItemSniper.lua 426 KB, Sell.lua 150 KB, Flip.lua 143 KB |
 | `SnipeLite` | `item_sniper` | 0.23.1 | SnipeLiteDB | `/sl` | 69 KB in 2 files | SnipeLite.lua 66 KB, List.lua 3 KB |
 
 - **AHColdCall** sends to the auction house: RequestMoreCommoditySearchResults, RequestMoreItemSearchResults, ReplicateItems. Also reaches: SendMail. Names other addons: none. Optional deps in the .toc: none.
@@ -28,16 +28,16 @@ What the documents cost to read whole (about 4 characters a token):
 | Repository | Document | Size | About |
 |---|---|---|---|
 | `cheap_crates` | `README.md` | 21 KB | 5,400 tokens |
-| `crafting_buddy` | `CHANGELOG.md` | 116 KB | 29,800 tokens |
+| `crafting_buddy` | `CHANGELOG.md` | 118 KB | 30,100 tokens |
 | `crafting_buddy` | `docs/FOUNDATION.md` | 32 KB | 8,300 tokens |
-| `crafting_buddy` | `docs/CODE-OVERVIEW.md` | 18 KB | 4,500 tokens |
+| `crafting_buddy` | `docs/CODE-OVERVIEW.md` | 18 KB | 4,600 tokens |
 | `crafting_buddy` | `docs/ITEM-SNIPER-HANDOFF.md` | 11 KB | 2,800 tokens |
 | `ench_seller_helper` | `CHANGELOG.md` | 125 KB | 32,000 tokens |
 | `ench_seller_helper` | `docs/CODE-OVERVIEW.md` | 41 KB | 10,600 tokens |
 | `ench_seller_helper` | `docs/HANDOFF-ARCHIVE.md` | 37 KB | 9,400 tokens |
 | `ench_seller_helper` | `docs/HANDOFF.md` | 17 KB | 4,300 tokens |
 | `ench_seller_helper` | `README.md` | 10 KB | 2,500 tokens |
-| `item_sniper` | `CHANGELOG.md` | 448 KB | 114,600 tokens |
+| `item_sniper` | `CHANGELOG.md` | 448 KB | 114,800 tokens |
 | `item_sniper` | `README.md` | 107 KB | 27,500 tokens |
 | `item_sniper` | `docs/CODE-OVERVIEW.md` | 61 KB | 15,600 tokens |
 | `item_sniper` | `docs/SPEED.md` | 51 KB | 13,000 tokens |
