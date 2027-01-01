@@ -7,11 +7,11 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 |---|---|---|---|---|---|---|
 | `AHColdCall` | `AH_cold_call` | 0.5.0 | AHColdCallDB | `/ahcc` `/coldcall` | 58 KB in 6 files | MailPanel.lua 22 KB, Scan.lua 15 KB, Core.lua 10 KB |
 | `CheapCrates` | `cheap_crates` | 0.13.0 | CheapCratesDB | `/cheapcrates` `/crates` | 210 KB in 11 files | UI.lua 63 KB, Core.lua 35 KB, Main.lua 23 KB |
-| `CraftingBuddy` | `crafting_buddy` | 0.76.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 501 KB in 27 files | Post.lua 54 KB, Order.lua 44 KB, Window.lua 43 KB |
-| `EnchSellerHelper` | `ench_seller_helper` | 0.93.1 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 601 KB in 23 files | Window.lua 75 KB, EnchSellerHelper.lua 45 KB, Restock.lua 44 KB |
+| `CraftingBuddy` | `crafting_buddy` | 0.76.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 513 KB in 27 files | Post.lua 54 KB, Order.lua 44 KB, Window.lua 43 KB |
+| `EnchSellerHelper` | `ench_seller_helper` | 0.94.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 604 KB in 23 files | Window.lua 75 KB, Restock.lua 48 KB, EnchSellerHelper.lua 45 KB |
 | `AHScanner` | `item_sniper` | 0.4.0 | AHScannerDB | `/ahs` | 52 KB in 2 files | AHScanner.lua 50 KB, Lists.lua 2 KB |
 | `GoldJournal` | `item_sniper` | 0.2.0 | GoldJournalDB | `/gj` `/goldjournal` | 20 KB in 1 files | GoldJournal.lua 20 KB |
-| `ItemSniper` | `item_sniper` | 1.194.0 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2162 KB in 55 files | ItemSniper.lua 427 KB, Sell.lua 150 KB, Flip.lua 142 KB |
+| `ItemSniper` | `item_sniper` | 1.194.1 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2164 KB in 55 files | ItemSniper.lua 427 KB, Sell.lua 150 KB, Flip.lua 143 KB |
 | `SnipeLite` | `item_sniper` | 0.23.0 | SnipeLiteDB | `/sl` | 69 KB in 2 files | SnipeLite.lua 67 KB, List.lua 3 KB |
 
 - **AHColdCall** sends to the auction house: RequestMoreCommoditySearchResults, RequestMoreItemSearchResults, ReplicateItems. Also reaches: SendMail. Names other addons: none. Optional deps in the .toc: none.
@@ -28,30 +28,32 @@ What the documents cost to read whole (about 4 characters a token):
 | Repository | Document | Size | About |
 |---|---|---|---|
 | `cheap_crates` | `README.md` | 21 KB | 5,400 tokens |
-| `crafting_buddy` | `CHANGELOG.md` | 104 KB | 26,500 tokens |
+| `crafting_buddy` | `CHANGELOG.md` | 108 KB | 27,700 tokens |
 | `crafting_buddy` | `docs/FOUNDATION.md` | 32 KB | 8,300 tokens |
 | `crafting_buddy` | `docs/CODE-OVERVIEW.md` | 17 KB | 4,300 tokens |
 | `crafting_buddy` | `docs/ITEM-SNIPER-HANDOFF.md` | 11 KB | 2,800 tokens |
-| `ench_seller_helper` | `CHANGELOG.md` | 124 KB | 31,800 tokens |
+| `ench_seller_helper` | `CHANGELOG.md` | 125 KB | 32,000 tokens |
 | `ench_seller_helper` | `docs/CODE-OVERVIEW.md` | 41 KB | 10,600 tokens |
 | `ench_seller_helper` | `docs/HANDOFF-ARCHIVE.md` | 37 KB | 9,400 tokens |
-| `ench_seller_helper` | `docs/HANDOFF.md` | 17 KB | 4,200 tokens |
-| `item_sniper` | `CHANGELOG.md` | 444 KB | 113,600 tokens |
+| `ench_seller_helper` | `docs/HANDOFF.md` | 17 KB | 4,300 tokens |
+| `ench_seller_helper` | `README.md` | 10 KB | 2,500 tokens |
+| `item_sniper` | `CHANGELOG.md` | 445 KB | 113,900 tokens |
 | `item_sniper` | `README.md` | 107 KB | 27,500 tokens |
 | `item_sniper` | `docs/CODE-OVERVIEW.md` | 62 KB | 15,800 tokens |
-| `item_sniper` | `docs/SPEED.md` | 50 KB | 12,800 tokens |
+| `item_sniper` | `docs/SPEED.md` | 50 KB | 12,900 tokens |
 | `item_sniper` | `docs/HANDOFF-ARCHIVE.md` | 45 KB | 11,600 tokens |
 | `item_sniper` | `SnipeLite/README.md` | 16 KB | 4,200 tokens |
-| `item_sniper` | `docs/HANDOFF.md` | 13 KB | 3,400 tokens |
+| `item_sniper` | `docs/HANDOFF.md` | 14 KB | 3,500 tokens |
 | `item_sniper` | `AHScanner/README.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/ARBITRAGE-GUIDE.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/LATER.md` | 10 KB | 2,500 tokens |
-| `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 83 KB | 21,300 tokens |
+| `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 84 KB | 21,500 tokens |
 | `wow_addon_notes` | `research/AUCTION-HOUSE-SPEED.md` | 20 KB | 5,100 tokens |
-| `wow_addon_notes` | `ADDON-MAP.md` | 15 KB | 3,900 tokens |
+| `wow_addon_notes` | `ADDON-MAP.md` | 16 KB | 4,200 tokens |
 | `wow_addon_notes` | `research/OFF-SWITCH.md` | 13 KB | 3,400 tokens |
 | `wow_addon_notes` | `research/OPTIONS-MENUS.md` | 12 KB | 3,100 tokens |
 | `wow_addon_notes` | `STANDARDS.md` | 12 KB | 3,000 tokens |
 | `wow_addon_notes` | `CLAUDE.md` | 12 KB | 3,000 tokens |
 
-Links between addons (`LINKS` in this script): all 25 found on both sides.
+Links between addons (`LINKS` in this script): 
+- GONE: Recipe Deals, `wow_addon/addons/RecipeDeals/RecipeDeals/Scan.lua` no longer has /sniper\.IsScanning/ (link Recipe Deals -> Item Sniper)
