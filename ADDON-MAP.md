@@ -75,7 +75,6 @@ opening the other side too; nothing else crosses a repository line.
 | Crafting Buddy `Core.lua`, `Minimap.lua` | `ItemSniper.AHMode`: `.house`, `.apply`, `.set`, `.slash`, `.available`, `.get`, `.TEXT` | Item Sniper `AHMode.lua` (1.188.0) | the same switch from its side; the choice is saved in `ItemSniperDB.ahMode` |
 | Item Sniper `ItemSniper.lua` (Pause section) | `SnipeLite_SetPaused`, `SnipeLiteDB.paused`, `AHScanner_SetPaused`, `AHScannerDB.paused` | Snipe Lite, AH Scanner | pause boxes for the small tools in Item Sniper's settings |
 | Snipe Lite (`/sl pull`) | `ItemSniperDB.items` (`itemID`, `maxPrice`) | Item Sniper | fill its list from the watch list |
-| Snipe Lite (Start, Stop) | `ItemSniper_FastGraphics("lite", running)` | Item Sniper `Graphics.lua` | the frame-rate cap off and the lowest graphics preset while either sniper runs at the auction house (1.182.0 / 0.21.0) |
 | Snipe Lite (each win) | `ItemSniper.Flip.wonElsewhere(itemID, qty, price, by)` | Item Sniper `Flip.lua` (1.192.0) | the win is a flip in Item Sniper's record, also while that addon is paused (Snipe Lite 0.23.0) |
 | Item Sniper `WebLists.lua` (1.194.0) | `AHWebData.snapshot`, `AHWebData.arbitrage.faction` / `.neutral` (rows: item, most to pay, ...) | AH Feed 0.3.0, `AH_data` `pc/ahfeed/arbitrage.py` | two ranked arbitrage lists among the saved lists, filled again at login |
 | Recipe Deals `Scan.lua` (0.1.0) | `ItemSniper.IsScanning()` | Item Sniper `ItemSniper.lua` | its search waits while the sniper scans |
