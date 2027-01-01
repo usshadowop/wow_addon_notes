@@ -42,7 +42,7 @@ Open only the owner's repository unless section 3 names a link.
 | Selling, vendor-or-auction rule, posting, undercutting, cancelling (bought goods; crafted goods too since 1.191.0, by Crafting Buddy's rule) | Item Sniper | `Sell.lua`, `QuickSell.lua`, `AutoPost.lua`, `AutoCancel.lua`, `Auctions.lua` |
 | Disenchant deals | Item Sniper | the `Enchant*.lua` files |
 | Mailbox, bank, bag check | Item Sniper | `Record.lua` (the mailbox), `Bank.lua`, `BagCheck.lua` |
-| Recipes, reagent prices, the shopping order, crafting, cost of crafted goods, posting crafted goods | Crafting Buddy | `Recipes.lua`, `Prices.lua`, `Order.lua`, `Crafter.lua`, `Ledger.lua`, `Post.lua` |
+| Recipes, reagent prices, the shopping order, crafting, cost of crafted goods, posting crafted goods | Crafting Buddy | `Recipes.lua`, `Prices.lua`, `Order.lua`, `Crafter.lua`, `CraftOrder.lua`, `Ledger.lua`, `Post.lua` |
 | The old Crafting window inside Item Sniper (`Craft.lua`) | Item Sniper, switched off by default since 1.165.0; Crafting Buddy replaced it | do not build on it |
 | Market recording and study data | AH Scanner | `AHScanner.lua` |
 | Gold and item movement records, comparing ledgers | Gold Journal | `GoldJournal.lua` |
