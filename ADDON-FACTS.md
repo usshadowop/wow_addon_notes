@@ -7,7 +7,7 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 |---|---|---|---|---|---|---|
 | `AHColdCall` | `AH_cold_call` | 0.5.0 | AHColdCallDB | `/ahcc` `/coldcall` | 58 KB in 6 files | MailPanel.lua 22 KB, Scan.lua 15 KB, Core.lua 10 KB |
 | `CheapCrates` | `cheap_crates` | 0.13.0 | CheapCratesDB | `/cheapcrates` `/crates` | 210 KB in 11 files | UI.lua 63 KB, Core.lua 35 KB, Main.lua 23 KB |
-| `CraftingBuddy` | `crafting_buddy` | 0.81.2 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 540 KB in 28 files | Post.lua 59 KB, Order.lua 45 KB, Window.lua 44 KB |
+| `CraftingBuddy` | `crafting_buddy` | 0.82.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 540 KB in 28 files | Post.lua 59 KB, Order.lua 45 KB, Window.lua 44 KB |
 | `EnchSellerHelper` | `ench_seller_helper` | 0.94.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 604 KB in 23 files | Window.lua 75 KB, Restock.lua 48 KB, EnchSellerHelper.lua 45 KB |
 | `AHScanner` | `item_sniper` | 0.4.0 | AHScannerDB | `/ahs` | 52 KB in 2 files | AHScanner.lua 50 KB, Lists.lua 2 KB |
 | `GoldJournal` | `item_sniper` | 0.2.0 | GoldJournalDB | `/gj` `/goldjournal` | 20 KB in 1 files | GoldJournal.lua 20 KB |
