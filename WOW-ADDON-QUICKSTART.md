@@ -301,6 +301,10 @@ end
   250 when full (`research/AUCTION-HOUSE-SPEED.md`, the third run), so scanning flat out empties it in about
   seven minutes; after that even a purchase waits the long second. Pace routine scanning to about
   one request per second and keep a reserve for what cannot wait.
+- **[game, 1.60.1]** The gate can stay shut for minutes. On 2027-01-01 every auction house request Crafting Buddy logged
+  from 21:24 to 21:29 UTC found `IsThrottledMessageSystemReady()` false, before and after a close and reopen of the auction
+  house, with Item Sniper idle. What shut it is not known, nor whether another message sets it going **[unverified]**. So an addon that
+  waits for the gate must say so on screen and for how long: a bare "checking..." looks like a hang.
 - No event ever pushes other players' new listings. **Seeing a new listing always costs a request.**
 - **[source] The game's own Sell tab greys Create Auction while the gate is closed.** `AuctionHouseSellFrameMixin:CanPostItem`
   (Blizzard_AuctionHouseSellFrame.lua, `forever` branch) returns false with `ERR_GENERIC_THROTTLE` ("doing that too
