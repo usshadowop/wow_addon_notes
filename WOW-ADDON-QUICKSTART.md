@@ -876,6 +876,13 @@ where it exists) before using it as a key, comparing it or splitting it.
   pages, three at a time): look up a handful, do not crawl. Item tables for names and classes: `wago.tools/db2/<Table>/csv?build=<version>`,
   product `wowf` in `wago.tools/api/builds` (ItemSparse there is partial; Item is whole).
 - `AppData.lua` numbers are base 32 (digits 0-9, A-V): `11D` is 1069 copper.
+- **[source and files read 2027-01-01] TSM 4.15.16 no longer reads `TradeSkillMaster_AppHelper\AppData.lua`.** It loads
+  its own `TradeSkillMaster\AppData.lua` (through `ADDON_TABLE.LoadAppData`), and nothing in it defines
+  `TSM_APPHELPER_LOAD_DATA`, which the old helper calls, so the helper's data is dropped without an error. Until the TSM
+  desktop app writes the new file, every AuctionDB source (`DBMarket`, `DBMinBuyout`, `DBRegion...`) has no value while
+  `TSM_API` itself still works. Seen with the new file a 47-byte stub and the app still writing the old one. Check:
+  the size of both files; `TSM_API.GetAuctionDBUpdateTimes()` returns nil, nil when no data is loaded. A script that
+  reads TSM's prices out of game should take the newer of the two files.
 - **Blizzard's web API for Forever auctions [community posts and one project's code, read 2026-12-23; no call made
   with credentials, unverified].** Token: POST `oauth.battle.net/token`, client ID and secret as Basic auth,
   `grant_type=client_credentials`, about 24 hours. Data: `us.api.blizzard.com`, `namespace=dynamic-forever-us`,
