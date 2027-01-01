@@ -651,6 +651,9 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
   - Crafted: `LOOT_ITEM_CREATED_SELF`, `LOOT_ITEM_CREATED_SELF_MULTIPLE`.
   - `QUEST_TURNED_IN` fires when a quest is handed in.
 - Soulbound items (bind on pickup, quest items) cannot be sold: check `bindType` and `C_AuctionHouse.IsSellItemValid`.
+- **Ask `IsSellItemValid` per slot, not per item id.** Two of one item need not be alike: one slot can be refused while
+  another holding the same item is taken. Seen with Minor Wizard Oil, an item with charges **[game]**; that the refused
+  one had charges used is worked out, not seen **[unverified]**. Pick the first slot that is taken, and count only those.
 
 ## 9. Chat
 
