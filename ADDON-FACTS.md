@@ -7,12 +7,12 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 |---|---|---|---|---|---|---|
 | `AHColdCall` | `AH_cold_call` | 0.5.0 | AHColdCallDB | `/ahcc` `/coldcall` | 58 KB in 6 files | MailPanel.lua 22 KB, Scan.lua 15 KB, Core.lua 10 KB |
 | `CheapCrates` | `cheap_crates` | 0.13.0 | CheapCratesDB | `/cheapcrates` `/crates` | 210 KB in 11 files | UI.lua 63 KB, Core.lua 35 KB, Main.lua 23 KB |
-| `CraftingBuddy` | `crafting_buddy` | 0.83.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 542 KB in 28 files | Post.lua 59 KB, Order.lua 45 KB, Window.lua 44 KB |
+| `CraftingBuddy` | `crafting_buddy` | 0.84.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 549 KB in 28 files | Post.lua 59 KB, Window.lua 46 KB, Order.lua 45 KB |
 | `EnchSellerHelper` | `ench_seller_helper` | 0.94.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 604 KB in 23 files | Window.lua 75 KB, Restock.lua 48 KB, EnchSellerHelper.lua 45 KB |
 | `AHScanner` | `item_sniper` | 0.4.0 | AHScannerDB | `/ahs` | 52 KB in 2 files | AHScanner.lua 50 KB, Lists.lua 2 KB |
 | `GoldJournal` | `item_sniper` | 0.2.0 | GoldJournalDB | `/gj` `/goldjournal` | 20 KB in 1 files | GoldJournal.lua 20 KB |
-| `ItemSniper` | `item_sniper` | 1.194.1 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2164 KB in 55 files | ItemSniper.lua 427 KB, Sell.lua 150 KB, Flip.lua 143 KB |
-| `SnipeLite` | `item_sniper` | 0.23.0 | SnipeLiteDB | `/sl` | 69 KB in 2 files | SnipeLite.lua 67 KB, List.lua 3 KB |
+| `ItemSniper` | `item_sniper` | 1.197.0 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2160 KB in 54 files | ItemSniper.lua 426 KB, Sell.lua 150 KB, Flip.lua 143 KB |
+| `SnipeLite` | `item_sniper` | 0.23.1 | SnipeLiteDB | `/sl` | 69 KB in 2 files | SnipeLite.lua 66 KB, List.lua 3 KB |
 
 - **AHColdCall** sends to the auction house: RequestMoreCommoditySearchResults, RequestMoreItemSearchResults, ReplicateItems. Also reaches: SendMail. Names other addons: none. Optional deps in the .toc: none.
 - **CheapCrates** sends to the auction house: SearchForItemKeys, RequestMoreBrowseResults, SendSearchQuery, RefreshCommoditySearchResults, RefreshItemSearchResults, StartCommoditiesPurchase, ConfirmCommoditiesPurchase, PlaceBid. Also reaches: nothing. Names other addons: ItemSniper (Owned.lua). Optional deps in the .toc: none.
@@ -28,7 +28,7 @@ What the documents cost to read whole (about 4 characters a token):
 | Repository | Document | Size | About |
 |---|---|---|---|
 | `cheap_crates` | `README.md` | 21 KB | 5,400 tokens |
-| `crafting_buddy` | `CHANGELOG.md` | 121 KB | 30,900 tokens |
+| `crafting_buddy` | `CHANGELOG.md` | 123 KB | 31,400 tokens |
 | `crafting_buddy` | `docs/FOUNDATION.md` | 32 KB | 8,300 tokens |
 | `crafting_buddy` | `docs/CODE-OVERVIEW.md` | 18 KB | 4,600 tokens |
 | `crafting_buddy` | `docs/ITEM-SNIPER-HANDOFF.md` | 11 KB | 2,800 tokens |
@@ -37,13 +37,13 @@ What the documents cost to read whole (about 4 characters a token):
 | `ench_seller_helper` | `docs/HANDOFF-ARCHIVE.md` | 37 KB | 9,400 tokens |
 | `ench_seller_helper` | `docs/HANDOFF.md` | 17 KB | 4,300 tokens |
 | `ench_seller_helper` | `README.md` | 10 KB | 2,500 tokens |
-| `item_sniper` | `CHANGELOG.md` | 445 KB | 113,900 tokens |
+| `item_sniper` | `CHANGELOG.md` | 448 KB | 114,800 tokens |
 | `item_sniper` | `README.md` | 107 KB | 27,500 tokens |
-| `item_sniper` | `docs/CODE-OVERVIEW.md` | 62 KB | 15,800 tokens |
-| `item_sniper` | `docs/SPEED.md` | 50 KB | 12,900 tokens |
+| `item_sniper` | `docs/CODE-OVERVIEW.md` | 61 KB | 15,600 tokens |
+| `item_sniper` | `docs/SPEED.md` | 51 KB | 13,000 tokens |
 | `item_sniper` | `docs/HANDOFF-ARCHIVE.md` | 45 KB | 11,600 tokens |
-| `item_sniper` | `SnipeLite/README.md` | 16 KB | 4,200 tokens |
-| `item_sniper` | `docs/HANDOFF.md` | 14 KB | 3,500 tokens |
+| `item_sniper` | `SnipeLite/README.md` | 16 KB | 4,100 tokens |
+| `item_sniper` | `docs/HANDOFF.md` | 14 KB | 3,600 tokens |
 | `item_sniper` | `AHScanner/README.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/ARBITRAGE-GUIDE.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/LATER.md` | 10 KB | 2,500 tokens |
