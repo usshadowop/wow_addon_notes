@@ -651,6 +651,10 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
 - **Selling to a vendor:** with the merchant window open, `C_Container.UseContainerItem(bag, slot)` sells the slot's
   stack, as a right-click does. **[doc]** It has no `HasRestrictions` in Forever's API documentation; Item Sniper
   still starts selling from a click and sells one stack every quarter second **[unverified in game]**.
+- **A button on the vendor window:** Forever loads the Mainline `MerchantFrame.xml`; the free strip is at the top, 106 wide, from
+  the portrait (x 62) to the filter drop-down (152 wide, right edge -11), y -32, above the items at -69 [source, forever
+  branch, 1.60.1.71619; not yet seen in game]. TSM's own vendor window moves `MerchantFrame` off the screen and its children with it
+  [source, TSM `Move.lua`]. Item Sniper's `VS.merchantButton` is the example.
 - **Vendor purchases:** `hooksecurefunc("BuyMerchantItem", function(index, qty) ... end)` together with
   `C_MerchantFrame.GetItemInfo(index)` and `GetMerchantItemID(index)`.
 - **Reading a vendor's items: `C_MerchantFrame.GetItemInfo(index)`, never `GetMerchantItemInfo`.** It returns a

@@ -75,6 +75,8 @@ LINKS = [
      "Crafting Buddy", "crafting_buddy/CraftingBuddy/Cancel.lua", r"function CB\.CraftPays"),
     ("Item Sniper", "item_sniper/ItemSniper/Leftovers.lua", r'"IsNewFloor"',
      "Crafting Buddy", "crafting_buddy/CraftingBuddy/Cancel.lua", r"function CB\.IsNewFloor"),
+    ("Item Sniper", "item_sniper/ItemSniper/VendorSell.lua", r"CB\.VendorGoods",
+     "Crafting Buddy", "crafting_buddy/CraftingBuddy/Leftovers.lua", r"function CB\.VendorGoods"),
     ("Crafting Buddy", "crafting_buddy/CraftingBuddy/Cancel.lua", r"AC\.coversCrafted",
      "Item Sniper", "item_sniper/ItemSniper/AutoCancel.lua", r"function AC\.coversCrafted"),
     ("Item Sniper", "item_sniper/ItemSniper/Other.lua", r"CB\.GetCost",
