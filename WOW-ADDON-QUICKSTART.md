@@ -564,6 +564,12 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
   bags as in Classic.
 - An addon sees the bank only while it is open (`BANKFRAME_OPENED` to `BANKFRAME_CLOSED`); keep a reading if you need
   it later (Item Sniper: `Bank.lua`). Never let a reading that found no slots replace a good one.
+- **Taking items out** (Crafting Buddy 0.92.0: `BankPull.lua`): `C_Container.SplitContainerItem(bag, slot, n)` for part of a
+  stack or `PickupContainerItem(bag, slot)` for all of it, then `PickupContainerItem` on the target slot. Neither lists
+  a restriction [doc, 1.60.1], so no key press should be needed [unverified in game]. One move at a time: wait until the
+  target shows the units unlocked. Do not use `UseContainerItem`: with the bank gone it uses the item. Containers:
+  character tabs 6 to 14, account tabs 15 on (`Enum.BagIndex`) [doc]. A profession bag takes its own kind only
+  (`GetContainerNumFreeSlots`' second value against `C_Item.GetItemFamily`).
 
 ## 7. The mailbox
 
