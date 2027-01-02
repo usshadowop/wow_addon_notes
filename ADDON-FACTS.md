@@ -7,7 +7,7 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 |---|---|---|---|---|---|---|
 | `AHColdCall` | `AH_cold_call` | 0.6.0 | AHColdCallDB | `/ahcc` `/coldcall` | 70 KB in 7 files | MailPanel.lua 23 KB, Scan.lua 15 KB, Columns.lua 11 KB |
 | `CheapCrates` | `cheap_crates` | 0.14.0 | CheapCratesDB | `/cheapcrates` `/crates` | 222 KB in 12 files | UI.lua 64 KB, Core.lua 35 KB, Main.lua 24 KB |
-| `CraftingBuddy` | `crafting_buddy` | 0.92.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 613 KB in 33 files | Post.lua 60 KB, Window.lua 49 KB, Order.lua 45 KB |
+| `CraftingBuddy` | `crafting_buddy` | 0.94.0 | CraftingBuddyDB, CraftingBuddyPricesDB | `/cb` `/craftingbuddy` | 615 KB in 33 files | Post.lua 60 KB, Window.lua 49 KB, Order.lua 45 KB |
 | `EnchSellerHelper` | `ench_seller_helper` | 0.95.0 | EnchSellerHelperDB, EnchSellerHelperCharDB | `/enchseller` `/esh` | 619 KB in 24 files | Window.lua 76 KB, Restock.lua 49 KB, EnchSellerHelper.lua 46 KB |
 | `AHScanner` | `item_sniper` | 0.4.0 | AHScannerDB | `/ahs` | 52 KB in 2 files | AHScanner.lua 50 KB, Lists.lua 2 KB |
 | `GoldJournal` | `item_sniper` | 0.2.0 | GoldJournalDB | `/gj` `/goldjournal` | 20 KB in 1 files | GoldJournal.lua 20 KB |
@@ -29,7 +29,7 @@ What the documents cost to read whole (about 4 characters a token):
 |---|---|---|---|
 | `cheap_crates` | `README.md` | 21 KB | 5,400 tokens |
 | `cheap_crates` | `CHANGELOG.md` | 10 KB | 2,500 tokens |
-| `crafting_buddy` | `CHANGELOG.md` | 131 KB | 33,700 tokens |
+| `crafting_buddy` | `CHANGELOG.md` | 134 KB | 34,300 tokens |
 | `crafting_buddy` | `docs/FOUNDATION.md` | 32 KB | 8,300 tokens |
 | `crafting_buddy` | `docs/CODE-OVERVIEW.md` | 20 KB | 5,100 tokens |
 | `crafting_buddy` | `docs/ITEM-SNIPER-HANDOFF.md` | 11 KB | 2,800 tokens |
@@ -48,7 +48,7 @@ What the documents cost to read whole (about 4 characters a token):
 | `item_sniper` | `AHScanner/README.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/ARBITRAGE-GUIDE.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/LATER.md` | 10 KB | 2,500 tokens |
-| `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 86 KB | 22,100 tokens |
+| `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 87 KB | 22,200 tokens |
 | `wow_addon_notes` | `research/AUCTION-HOUSE-SPEED.md` | 20 KB | 5,100 tokens |
 | `wow_addon_notes` | `ADDON-MAP.md` | 18 KB | 4,600 tokens |
 | `wow_addon_notes` | `research/OFF-SWITCH.md` | 13 KB | 3,400 tokens |

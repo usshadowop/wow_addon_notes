@@ -682,7 +682,9 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
   whose arguments addons may not read (`canaccessvalue`).
 - **[source]** Forever's UI code never prints "A buyer has been found for your auction of ..." itself
   (`ChatFrameUtil.GetAuctionHouseNotificationText` is defined but unused), so it most likely comes as
-  `CHAT_MSG_SYSTEM`. **[source]** The "You won an auction for ..." line for a commodity is the game's own
+  `CHAT_MSG_SYSTEM`. **[unverified]** In one owner's log (25 Dec 2026 to 2 Jan 2027, over 100 sales) an addon matching it
+  there by the bare item name never recorded one: it may come with an item link or another way. Do not rely on it alone;
+  the Sold rows of the owned auctions list do work. **[source]** The "You won an auction for ..." line for a commodity is the game's own
   AuctionHouseFrame: on the event `AUCTION_HOUSE_SHOW_COMMODITY_WON_NOTIFICATION` (args: name, quantity) it writes
   `ERR_AUCTION_COMMODITY_WON_S` with `ChatFrameUtil.AddSystemMessage`, which is `DEFAULT_CHAT_FRAME:AddMessage`
   (`Blizzard_AuctionHouseFrame.lua`, `AuctionHouseFrameMixin:OnEvent`). That event is in the frame's OnShow list
