@@ -27,6 +27,7 @@ section 3 and in `LINKS` of `tools/addon_map.py`.
   options places; turning it off hides the button at once and is saved.
 - **Every window can always be dragged and minimized:** drag by the title bar, a minimize button that collapses
   it to the title bar; position and minimized state saved; never optional.
+- **Show and hide columns in every list (S34)**: `templates/Columns.lua`, with its test. `research/COLUMNS.md`.
 - **A Minimize all button on the main window**, beside its own minimize button: every open window down to its
   title bar in one click (all stay open); + expands them all once everything open is down. Also
   `/<cmd> windows minimize | expand`. Quick start §11, "Minimize all".
