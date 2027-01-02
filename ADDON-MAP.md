@@ -22,7 +22,7 @@ from the checkouts: `grep` it, do not read it. This page is kept by hand ("Keepi
 
 Not an addon with code, and not in these repositories: **AH Web Data** (`AHWebData/`, global table `AHWebData`), a
 data-only folder written every 15 minutes by the PC script in `usshadowop/AH_data`, `pc/` (AH Feed; its `README.md`
-has the 16 columns and the SQLite history at `C:\AHFeed`). Running since 2026-12-24, both houses hourly; Item Sniper reads its two arbitrage lists (section 3).
+has the 16 columns and the SQLite history at `C:\AHFeed`). Running since 2026-12-24, both houses hourly; since 0.5.0 a second file, `AHWebHistory.lua` (global `AHWebHistory`), has the hourly prices of Crafting Buddy's items; Item Sniper reads its two arbitrage lists (section 3).
 
 Small and one-off addons live together in `usshadowop/wow_addon`, one folder each under `addons/` (S32); its `README.md`
 lists them. Most are not in the table above: one gets its row here when it moves to a repository of its own, or
@@ -80,6 +80,8 @@ opening the other side too; nothing else crosses a repository line.
 | Snipe Lite (each win) | `ItemSniper.Flip.wonElsewhere(itemID, qty, price, by)` | Item Sniper `Flip.lua` (1.192.0) | the win is a flip in Item Sniper's record, also while that addon is paused (Snipe Lite 0.23.0) |
 | Item Sniper `WebLists.lua` (1.194.0) | `AHWebData.snapshot`, `AHWebData.arbitrage.faction` / `.neutral` (rows: item, most to pay, ...) | AH Feed 0.3.0, `AH_data` `pc/ahfeed/arbitrage.py` | two ranked arbitrage lists among the saved lists, filled again at login |
 | Recipe Deals `Scan.lua` (0.1.0) | `ItemSniper.IsScanning()` | Item Sniper `ItemSniper.lua` | its search waits while the sniper scans |
+| Crafting Buddy `WebHistory.lua` (0.89.0) | `AHWebHistory.markets.faction` / `.neutral`: `side`, `times`, `items[id]` ("lowest,units;...") | AH Feed 0.5.0, `AH_data` `pc/ahfeed/hourly.py` | the price history window's hours it did not read itself |
+| AH Feed `hourly.py` (0.5.0) | Crafting Buddy's saved file: the item ids in `CraftingBuddyPricesDB` | Crafting Buddy `History.lua`, `Reader.lua` | which items get hourly prices |
 | Recipe Deals `Price.lua` (0.5.0) | `AHWebData.snapshot`, `.historyHours`, `.items[id]` columns 1, 6, 7, 17 and 18 | AH Feed, `AH_data` `pc/ahfeed/output.py` | the usual and the lowest price of a recipe this week, and its trend |
 | Recipe Deals `Profit.lua` (0.4.0) | `AHWebData.items[id]` columns 1, 4 and 6; `CraftingBuddyDB.vendorBuy[id].unit`; `TSM_API` | AH Feed, Crafting Buddy `Prices.lua`, TSM | what one craft of an unlearned recipe earns now, and the crafted item's sale rate |
 | Recipe Deals `Favor.lua` (0.6.0) | `CheapCrates.ns.PlanFavor(favor, false)` returns a plan (`cost`, `short`), `CheapCrates.ns.db.lastScan` | Cheap Crates `Core.lua`, `Scan.lua` | what a recipe's Merchant's Favor price costs in gold |
