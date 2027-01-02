@@ -12,7 +12,7 @@ addon or the document. `ADDON-MAP.md` is the page to read; this is its look-up t
 | `AHScanner` | `item_sniper` | 0.4.0 | AHScannerDB | `/ahs` | 52 KB in 2 files | AHScanner.lua 50 KB, Lists.lua 2 KB |
 | `GoldJournal` | `item_sniper` | 0.2.0 | GoldJournalDB | `/gj` `/goldjournal` | 20 KB in 1 files | GoldJournal.lua 20 KB |
 | `ItemSniper` | `item_sniper` | 1.198.0 | ItemSniperDB, ItemSniperScanLog, ItemSniperMinListed, ItemSniperTrace | `/itemsniper` `/snipe` | 2179 KB in 56 files | ItemSniper.lua 427 KB, Sell.lua 150 KB, Flip.lua 143 KB |
-| `SnipeLite` | `item_sniper` | 0.24.0 | SnipeLiteDB | `/sl` | 82 KB in 3 files | SnipeLite.lua 68 KB, Columns.lua 11 KB, List.lua 3 KB |
+| `SnipeLite` | `item_sniper` | 0.24.1 | SnipeLiteDB | `/sl` | 83 KB in 3 files | SnipeLite.lua 69 KB, Columns.lua 11 KB, List.lua 3 KB |
 
 - **AHColdCall** sends to the auction house: RequestMoreCommoditySearchResults, RequestMoreItemSearchResults, ReplicateItems. Also reaches: SendMail. Names other addons: none. Optional deps in the .toc: none.
 - **CheapCrates** sends to the auction house: SearchForItemKeys, RequestMoreBrowseResults, SendSearchQuery, RefreshCommoditySearchResults, RefreshItemSearchResults, StartCommoditiesPurchase, ConfirmCommoditiesPurchase, PlaceBid. Also reaches: nothing. Names other addons: ItemSniper (Owned.lua). Optional deps in the .toc: none.
@@ -43,12 +43,12 @@ What the documents cost to read whole (about 4 characters a token):
 | `item_sniper` | `docs/CODE-OVERVIEW.md` | 61 KB | 15,700 tokens |
 | `item_sniper` | `docs/SPEED.md` | 51 KB | 13,100 tokens |
 | `item_sniper` | `docs/HANDOFF-ARCHIVE.md` | 45 KB | 11,600 tokens |
-| `item_sniper` | `SnipeLite/README.md` | 16 KB | 4,200 tokens |
+| `item_sniper` | `SnipeLite/README.md` | 17 KB | 4,200 tokens |
 | `item_sniper` | `docs/HANDOFF.md` | 14 KB | 3,700 tokens |
 | `item_sniper` | `AHScanner/README.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/ARBITRAGE-GUIDE.md` | 10 KB | 2,600 tokens |
 | `item_sniper` | `docs/LATER.md` | 10 KB | 2,500 tokens |
-| `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 87 KB | 22,200 tokens |
+| `wow_addon_notes` | `WOW-ADDON-QUICKSTART.md` | 87 KB | 22,300 tokens |
 | `wow_addon_notes` | `research/AUCTION-HOUSE-SPEED.md` | 20 KB | 5,100 tokens |
 | `wow_addon_notes` | `ADDON-MAP.md` | 18 KB | 4,600 tokens |
 | `wow_addon_notes` | `research/OFF-SWITCH.md` | 13 KB | 3,400 tokens |

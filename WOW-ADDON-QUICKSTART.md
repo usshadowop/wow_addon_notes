@@ -618,6 +618,9 @@ local needsConfirmation = C_AuctionHouse.PostCommodity(loc, duration, qty, unitP
 ## 8. Items, bags, vendors, loot
 
 - **`C_Item.GetItemInfo(id)`** returns nil until the client has the item.
+  - **[game, 2027-01-02]** A window reopened at login (from `ADDON_LOADED`) can find no names even for items seen many
+    times before. Ask for the missing ones and redraw on `ITEM_DATA_LOAD_RESULT`; ask again at
+    `PLAYER_ENTERING_WORLD`, since a request made while loading may get no answer [unverified].
   - Returns in order: `name, link, quality, itemLevel, minLevel, type, subType, stackCount, equipLoc, texture,`
     **`sellPrice` (11th)**`, classID, subclassID,` **`bindType` (14th)**`, ...`
   - Ask for it with `C_Item.RequestLoadItemDataByID(id)`; it answers with `ITEM_DATA_LOAD_RESULT(itemID, success)`.
